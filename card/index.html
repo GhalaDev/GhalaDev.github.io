@@ -55,21 +55,22 @@ html[data-lang="en"] h1{font-size:44px;letter-spacing:-.02em}
 
 .quote{margin-top:30px;font-size:19px;font-weight:500}
 .box{position:relative;display:inline-block;padding:0 7px;margin-inline-end:6px}
-.box::before{content:"";position:absolute;inset:-1px 0 -3px;border:2px solid var(--acc);border-radius:3px}
+.box::before{content:"";position:absolute;inset:-1px 0 -3px;border:1px solid var(--acc);border-radius:3px}
 .tag{position:absolute;bottom:calc(100% + 1px);right:0;font-family:PlexMono,monospace;font-size:10.5px;font-weight:500;line-height:1;background:var(--acc);color:#0d1d3b;padding:4px 6px 3px;border-radius:3px 3px 0 0;white-space:nowrap;direction:ltr}
 html[dir="ltr"] .tag{right:auto;left:0}
 .quote small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 
-.bb{position:relative;border:2px solid var(--acc);border-radius:3px}
-.bb>.tag{bottom:100%;right:-2px}
-html[dir="ltr"] .bb>.tag{right:auto;left:-2px}
+.bb{position:relative;border:1px solid var(--acc);border-radius:3px}
+.bb>.tag{bottom:100%;right:-1px}
+html[dir="ltr"] .bb>.tag{right:auto;left:-1px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
 .links a{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;font-weight:500;font-size:15px;background:rgba(127,193,255,.06);transition:background .2s ease}
 .links a:hover{background:rgba(127,193,255,.14)}
 .links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .links svg{width:17px;height:17px;flex:none}
 
-main{padding:0 22px calc(36px + env(safe-area-inset-bottom))}
+main{padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.panel{max-width:460px;margin:0 auto;padding:6px 20px 26px;background:rgba(5,12,28,.72);border:1px solid rgba(185,196,214,.12);border-radius:20px;box-shadow:0 20px 50px rgba(3,8,20,.45)}
 section{margin-top:30px}
 .label{display:inline-block;margin-bottom:10px!important;font-family:PlexMono,monospace;font-size:12px;font-weight:500;color:#0d1d3b;background:var(--acc);padding:4px 8px 3px;border-radius:3px;margin-bottom:14px;direction:ltr}
 .about p{font-size:16.5px;color:#dbe1ea;line-height:1.85}
@@ -145,7 +146,7 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="panel">
     <section class="about">
       <span class="label">about</span>
       <p class="ar">طالبة علوم حاسب أركّز على الذكاء الاصطناعي ورؤية الحاسب ونماذج اللغة الكبيرة، أحب أبني حلولًا عملية وأطوّر مهاراتي باستمرار من خلال المشاريع والتعلّم الذاتي</p>
