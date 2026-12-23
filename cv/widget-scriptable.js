@@ -1,4 +1,4 @@
-// Computer Vision Journey widget for the Scriptable app (iPhone).
+// Faseela · Computer Vision Journey widget for the Scriptable app (iPhone).
 // Tap the widget: a menu opens to mark the next lesson done, undo, or open the slides.
 // Progress is saved in iCloud Drive > Scriptable > cv-journey.json
 
@@ -13,7 +13,8 @@ const STAGES = [
 ];
 const DECKS = { "0.1": "0-1", "0.2": "0-1", "0.3": "0-1", "0.4": "0-2", "0.5": "0-2", "0.6": "0-2", "0.7": "0-3", "0.8": "0-3" };
 
-const ORANGE = new Color("#FF6A1A"), CYAN = new Color("#5CC8D7"), INK = new Color("#F2EFE8"), GRAY = new Color("#F2EFE8", 0.7), GROUND = new Color("#0F1114"), TRACK = new Color("#F2EFE8", 0.16);
+const ORANGE = new Color("#7FB069"), CYAN = new Color("#A8D08D"), AMBER = new Color("#E3B35C"), INK = new Color("#E8EFE6"), GRAY = new Color("#E8EFE6", 0.66), GROUND = new Color("#0A120E"), TRACK = new Color("#E8EFE6", 0.14);
+const LEVEL = n => { const f = n / TOTAL; return f >= 0.85 ? "Tree" : f >= 0.5 ? "Sapling" : f >= 0.2 ? "Faseela" : "Seed"; };
 const DAY = 86400000;
 const dayNum = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
 const dayOfIso = s => Math.floor(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / DAY);
@@ -31,7 +32,7 @@ function plan(n) {
   if (today < ALL[0].due && n === 0) { const d = new Date(ALL[0].due * DAY); return { word: "Starts " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), color: CYAN }; }
   if (n >= TOTAL) return { word: "Journey complete", color: CYAN };
   const gap = ALL.filter(l => l.due <= today).length - n, w = k => k === 1 ? "1 lesson" : k + " lessons";
-  if (gap > 0) return { word: w(gap) + " behind", color: ORANGE };
+  if (gap > 0) return { word: w(gap) + " behind", color: AMBER };
   if (gap < 0) return { word: w(-gap) + " ahead", color: CYAN };
   return { word: "On plan", color: CYAN };
 }
@@ -52,10 +53,10 @@ async function widgetFor(family, s) {
   if (family === "accessoryInline") { txt(w, l ? "CV lesson " + l.id + " · " + pct(n) + "%" : "CV journey complete", 12, "semi", Color.white()); return w; }
   if (family === "accessoryCircular") { w.addAccessoryWidgetBackground = true; const st = w.addStack(); st.layoutVertically(); st.centerAlignContent(); txt(st, pct(n) + "%", 16, "bold", Color.white()).centerAlignText(); txt(st, "CV", 10, "semi", Color.white()).centerAlignText(); return w; }
   if (family === "accessoryRectangular") { txt(w, l ? "Next lesson · " + l.id : "CV journey", 13, "semi", Color.white()); txt(w, l ? l.title : "Complete", 13, "", Color.white()); txt(w, pct(n) + "% · " + p.word, 12, "", new Color("#FFFFFF", 0.7)); return w; }
-  w.backgroundColor = GROUND; w.setPadding(16, 16, 16, 16);
+  w.backgroundGradient = (() => { const g = new LinearGradient(); g.colors = [new Color("#13241B"), GROUND]; g.locations = [0, 1]; return g; })(); w.setPadding(16, 16, 16, 16);
   const big = family === "large", wide = family !== "small";
   const head = w.addStack(); head.centerAlignContent();
-  txt(head, "Stage " + cur.num + (wide ? " · " + cur.name : ""), 13, "semi", GRAY); head.addSpacer(); txt(head, pct(n) + "%", wide ? 22 : 15, "bold", ORANGE);
+  txt(head, "🌱 " + (wide ? "Faseela · Stage " + cur.num : "Stage " + cur.num), 13, "semi", GRAY); head.addSpacer(); txt(head, pct(n) + "%", wide ? 22 : 15, "bold", ORANGE);
   w.addSpacer(big ? 12 : 8);
   const img = w.addImage(bar(n, family === "small" ? 130 : 310, 8)); img.imageSize = new Size(family === "small" ? 130 : 310, 8);
   w.addSpacer(big ? 14 : 8);
@@ -69,7 +70,7 @@ async function widgetFor(family, s) {
     w.addSpacer();
   }
   const foot = w.addStack(); foot.centerAlignContent();
-  txt(foot, p.word, 12, "semi", p.color); foot.addSpacer();
+  txt(foot, p.word, 12, "semi", p.color); foot.addSpacer(); if (family !== "small") { txt(foot, "Level · " + LEVEL(n), 12, "semi", GRAY); foot.addSpacer(8); }
   if (wide) txt(foot, n + " of " + TOTAL + " lessons", 12, "", GRAY);
   return w;
 }
