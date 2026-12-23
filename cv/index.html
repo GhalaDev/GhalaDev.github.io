@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة الرؤية الحاسوبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Lama;src:url(fonts/LamaSans-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Lama;src:url(fonts/LamaSans-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Lama;src:url(fonts/LamaSans-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Lama;src:url(fonts/LamaSans-ExtraBold.woff2) format('woff2');font-weight:800}
+:root{color-scheme:dark;--bg:#0f1114;--p1:#171a1f;--p2:#1f232a;--line:#2c313a;--ink:#f2efe8;--mute:#a3a9b1;--hot:#ff6a1a;--cy:#5cc8d7;--sand:#d9b382}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans Arabic',Lama,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lama,'IBM Plex Sans Arabic',sans-serif;line-height:1.15;margin:0}
+a{color:var(--cy)}
+bdi.en{font-family:'Inter Tight',system-ui,sans-serif;font-weight:600;unicode-bidi:isolate}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05}
+.hero p.lead{color:var(--mute);font-size:17px;max-width:46ch;margin:14px 0 22px}
+.vf{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#1b1712}
+.vf img{display:block;width:100%;height:100%;object-fit:cover}
+.now{display:flex;gap:16px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ring{flex:none;width:84px;height:84px;position:relative}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px 'Inter Tight',sans-serif}
+.now small{color:var(--mute);display:block;font-size:13px}
+.now strong{font-family:Lama;font-size:18px;display:block}
+.now a{font-size:14px}
+
+/* rail */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.st{flex:0 0 min(78%,230px);scroll-snap-align:start;text-align:start;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.st[aria-current=true]{border-color:var(--hot);background:var(--p2)}
+.st .n{font:800 13px 'Inter Tight';color:var(--hot)}
+.st h3{font-size:18px;margin:4px 0 2px}
+.st .d{font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--cy);border-radius:6px}
+.st .tag{position:absolute;top:12px;left:12px;font-size:12px;background:var(--hot);color:#160a06;border-radius:20px;padding:0 8px;font-weight:600}
+
+/* milestone */
+.mh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.mh h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.mh .en2{font:600 15px 'Inter Tight';color:var(--hot);letter-spacing:.02em}
+.goal{font-size:18px;margin:12px 0 0}
+.oc{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.oc h4{font-size:15px;color:var(--cy);margin-bottom:8px}
+.oc ul{margin:0;padding-inline-start:18px}
+.oc li{margin:4px 0}
+.main{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(90deg,#2a1a14,#1f232a);border:1px solid #4a2a20;border-radius:16px;padding:16px 18px}
+.main .k{font-size:13px;color:var(--sand)}
+.main h3{font-size:20px}
+.main p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--hot);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:#111;text-decoration:none;font-weight:600;border:0;white-space:nowrap}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+
+.wk{margin-top:26px}
+.wkh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.wkh h3{font-size:22px}
+.wkh .d{color:var(--mute);font-size:14px}
+.wkh .btn{margin-inline-start:auto}
+.ls{background:var(--p1);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.ls summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:56px}
+.ls summary::-webkit-details-marker{display:none}
+.ls .id{font:800 13px 'Inter Tight';color:var(--hot);flex:none;width:38px}
+.ls .t{font-family:Lama;font-weight:600;font-size:17px;flex:1}
+.dots{display:flex;gap:5px;flex:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--cy)}
+.ls .body{padding:0 16px 16px;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--p2);border-radius:12px;padding:12px 14px}
+.chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.chk svg{width:20px;height:20px;opacity:0}
+.chk[aria-pressed=true]{background:var(--cy);border-color:var(--cy)}
+.chk[aria-pressed=true] svg{opacity:1}
+.step h5{margin:0;font:600 15px Lama;color:var(--sand)}
+.step p{margin:2px 0 0}
+.step ol,.step ul{margin:4px 0 0;padding-inline-start:20px}
+.src{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.src a{display:block;text-decoration:none;color:var(--ink);background:#0f1216;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.src a b{color:var(--cy);font-weight:600}
+.src a span{display:block;color:var(--mute);font-size:14px}
+.src a em{font-style:normal;white-space:nowrap;display:inline-block;font-size:12px;color:var(--sand);border:1px solid #4a3a28;border-radius:20px;padding:0 7px;margin-inline-start:6px}
+
+.proj{margin-top:28px;border-radius:20px;overflow:hidden;border:1px solid #4a2a20;background:#1a1411}
+.proj .ph{padding:20px 20px 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.proj .code{font:800 15px 'Inter Tight';background:var(--hot);color:#160a06;border-radius:10px;padding:4px 10px}
+.proj h3{font-size:clamp(22px,3vw,30px)}
+.proj .idea{padding:0 20px;color:#e6d9cc;font-size:17px;max-width:75ch}
+.proj .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:16px 20px 20px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+.task p{margin:10px 0 0}
+.box{background:#231a15;border-radius:14px;padding:14px 16px}
+.box h4{font-size:15px;color:var(--sand);margin-bottom:6px}
+.box ul{margin:0;padding-inline-start:18px}
+
+.deep{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);display:block}
+.card small{color:var(--hot);font-weight:600}
+.card h4{font-size:17px;margin:4px 0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+
+.method{background:var(--hot);color:#1a0b06}
+.method h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.mgrid div{background:#ffffff26;border-radius:14px;padding:16px}
+.mgrid b{font:800 30px 'Inter Tight';display:block}
+.mgrid h4{font-size:19px;margin:2px 0 4px}
+.mgrid p{margin:0}
+.lib h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:6px}
+.lib .sub{color:var(--mute);margin:0 0 6px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:30px 16px 40px;border-top:1px solid var(--line)}
+.sync{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero,.mh,.proj .grid{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:auto minmax(0,1fr)}.main .btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.scan{animation:scan 4.5s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(360px)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>رحلتي في الرؤية الحاسوبية</h1>
+   <p class="lead">ست محطات من فهم البكسل إلى كشف التزوير، لكل أسبوع دروس: افهمي، لخصي، طبقي. وكل المصادر مجانية</p>
+   <div class="now" id="now">
+    <div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#2c313a" stroke-width="8"/><circle id="rg" cx="42" cy="42" r="36" fill="none" stroke="#5cc8d7" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/></svg><b id="pct">0%</b></div>
+    <div><small id="nowk">أنتِ الآن</small><strong id="nowt">المرحلة 0</strong><a href="#m0" id="nowa">افتحي درس اليوم</a><div class="sync" id="sync">التقدم محفوظ على هذا الجهاز</div></div>
+   </div>
+  </div>
+  <div class="vf"><img src="hero.jpg" alt="شارع مزدحم عليه صناديق كشف للأشخاص والسيارات والنصوص" width="981" height="650"></div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="rail" id="rail" role="tablist" aria-label="المراحل"></div>
+ </div>
+</section>
+
+<main class="band" style="padding-top:8px" id="ms"></main>
+
+<section class="band method">
+ <div class="wrap">
+  <h2>طريقة المذاكرة في كل درس</h2>
+  <div class="mgrid">
+   <div><b>1</b><h4>افهمي</h4><p>افتحي سلايدات الأسبوع، وامشي معها على المصدر الأساسي بالترتيب. المصادر المساندة تفتحينها بس لما الدرس يقول</p></div>
+   <div><b>2</b><h4>لخصي</h4><p>جاوبي على أسئلة التلخيص في دفترك بنفس الترتيب. لو ما قدرتي تجاوبين سؤال، ارجعي له قبل ما تكملين</p></div>
+   <div><b>3</b><h4>طبقي</h4><p>نفذي المهمة العملية بالكود. كل مهمة صغيرة تبني قطعة من مشروع المرحلة</p></div>
+   <div><b>+</b><h4>راجعي</h4><p>آخر كل مرحلة: مراجعة سريعة لملخصاتها قبل ما تبدين اللي بعدها</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band lib">
+ <div class="wrap">
+  <h2>مكتبة الأوراق الممتعة</h2>
+  <p class="sub">مو مطلوبة، اقرئيها لما تبين شي يفتح مخك. كل وحدة تقدر تصير فكرة مشروع</p>
+  <div class="deep" id="lib"></div>
+ </div>
+</section>
+
+<footer>صممت لغلا سالم · كل المصادر مجانية · التقدم يحفظ لك وحدك</footer>
+
+<script>
+{
+const L=(n,u,t,w)=>({n,u,t,w});
+const R={
+ boot:L('OpenCV Bootcamp','https://opencv.org/free-opencv-course','كورس','كورس مجاني من OpenCV فيه دفاتر كود جاهزة وشهادة إتمام'),
+ fpcv:L('First Principles of Computer Vision','https://fpcv.cs.columbia.edu/','فيديوهات','محاضرات قصيرة من جامعة كولومبيا تشرح الفكرة من أساسها برسومات'),
+ b1b:L('3Blue1Brown · Linear Algebra','https://www.3blue1brown.com/topics/linear-algebra','فيديوهات','رياضيات المصفوفات بالرسوم المتحركة'),
+ b1nn:L('3Blue1Brown · Neural Networks','https://www.3blue1brown.com/topics/neural-networks','فيديوهات','أوضح شرح بصري لكيف تتعلم الشبكة و backprop'),
+ cvcol:L('OpenCV · Changing Colorspaces','https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html','مرجع','درس رسمي قصير عن HSV وعزل لون معين'),
+ cs:L('CS231n · Lectures 2017','https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv','كورس','محاضرات ستانفورد كاملة على يوتيوب، مرتبة برقم المحاضرة'),
+ csn:L('CS231n · Course Notes','https://cs231n.github.io/','مرجع','نفس الكورس مكتوب، تقرينه بعد المحاضرة بدل إعادة الفيديو'),
+ cssite:L('CS231n · Course Site','https://cs231n.stanford.edu/','مرجع','جدول المواضيع والسلايدات الرسمية'),
+ colab:L('Google Colab','https://colab.research.google.com/','أداة','تكتبين بايثون في المتصفح مع كرت شاشة مجاني للتدريب'),
+ ptc:L('PyTorch · Training a Classifier','https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html','مرجع','أول CNN بالكود خطوة بخطوة على CIFAR-10'),
+ ptt:L('PyTorch · Transfer Learning','https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html','مرجع','تاخذين موديل جاهز وتعلمينه مهمتك بصور قليلة'),
+ resnet:L('ResNet · Deep Residual Learning','https://arxiv.org/abs/1512.03385','ورقة','الورقة اللي خلت الشبكات العميقة جدا تتدرب'),
+ ul:L('Ultralytics Docs','https://docs.ultralytics.com/','كورس','التوثيق الرسمي لـ YOLO، تمشين على صفحاته بالترتيب'),
+ ulq:L('Ultralytics · Quickstart','https://docs.ultralytics.com/quickstart/','مرجع','تثبيت YOLO وأول كشف بثلاث أسطر'),
+ uld:L('Ultralytics · Detection Datasets','https://docs.ultralytics.com/datasets/detect/','مرجع','صيغة ملفات الـ labels وملف data.yaml'),
+ ult:L('Ultralytics · Train','https://docs.ultralytics.com/modes/train/','مرجع','كل إعدادات التدريب وشرحها'),
+ ulv:L('Ultralytics · Val','https://docs.ultralytics.com/modes/val/','مرجع','تقييم الموديل على صور ما شافها'),
+ ulm:L('Ultralytics · Performance Metrics','https://docs.ultralytics.com/guides/yolo-performance-metrics/','مرجع','شرح precision و recall و mAP بأمثلة'),
+ ultr:L('Ultralytics · Track','https://docs.ultralytics.com/modes/track/','مرجع','تشغيل التتبع مع ByteTrack على فيديو'),
+ uls:L('Ultralytics · Solutions','https://docs.ultralytics.com/solutions/','مرجع','حلول جاهزة: عد داخل منطقة، خرائط حرارية، مناطق تتبع'),
+ cs11:L('CS231n · Lecture 11','https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv','فيديو','محاضرة Detection and Segmentation من نفس قائمة المرحلة 1'),
+ yolo1:L('YOLO v1 · You Only Look Once','https://arxiv.org/abs/1506.02640','ورقة','الفكرة الأصلية: الصورة تنقسم شبكة وكل خلية تتوقع صناديق'),
+ frcnn:L('Faster R-CNN','https://arxiv.org/abs/1506.01497','ورقة','الطريقة الثانية للكشف على مرحلتين، عشان تقارنين'),
+ sard:L('SARD Dataset','https://ieee-dataport.org/documents/search-and-rescue-image-dataset-person-detection-sard','داتا','صور درون لأشخاص في سيناريوهات بحث وإنقاذ، تحتاج حساب مجاني'),
+ rf:L('Roboflow Universe','https://universe.roboflow.com/','داتا','آلاف الداتا سيت الجاهزة بصيغة YOLO لو احتجتي صور زيادة'),
+ bt:L('ByteTrack','https://github.com/ifzhang/ByteTrack','كود','خوارزمية التتبع اللي تعطي كل شخص رقم ثابت'),
+ btp:L('ByteTrack · Paper','https://arxiv.org/abs/2110.06864','ورقة','فكرتها: حتى الصناديق الضعيفة تستفيد منها بالربط'),
+ patch:L('Fooling Automated Surveillance Cameras','https://arxiv.org/abs/1904.08653','ورقة','ملصق مطبوع يخفي الشخص عن YOLO'),
+ patchc:L('adversarial-yolo · Code','https://gitlab.com/EAVISE/adversarial-yolo','كود','كود الورقة الرسمي على GitLab'),
+ ocv:L('OpenCV-Python Tutorials','https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html','كورس','الدروس الرسمية، تمشين على قسم Video Analysis بالترتيب'),
+ bgs:L('OpenCV · Background Subtraction','https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html','مرجع','فصل الأشياء المتحركة عن الخلفية الثابتة'),
+ of:L('OpenCV · Optical Flow','https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html','مرجع','حساب اتجاه وسرعة الحركة لكل نقطة'),
+ evm:L('MIT · Eulerian Video Magnification','https://people.csail.mit.edu/mrub/evm/','فيديو','الفيديو المشهور اللي يكبر تغير لون الوجه مع النبض'),
+ pyvhr:L('pyVHR','https://github.com/phuselab/pyVHR','كود','مكتبة بايثون لقياس النبض من الفيديو'),
+ fc:L('FakeCatcher','https://arxiv.org/abs/1901.02212','ورقة','كشف الفيديو المزيف لأن الوجه ما فيه نبض طبيعي'),
+ farid:L('Digital Image Forensics · Hany Farid','https://farid.berkeley.edu/downloads/tutorials/digitalimageforensics.pdf','كورس','دليل شامل من رائد علم جنائيات الصور، تمشين عليه فصل فصل'),
+ match:L('OpenCV · Feature Matching','https://docs.opencv.org/4.x/dc/dc3/tutorial_py_matcher.html','مرجع','مطابقة النقاط المميزة بين صورتين أو داخل نفس الصورة'),
+ cnnd:L('Fake Images Are Easy to Spot… for Now','https://arxiv.org/abs/1912.11035','ورقة','موديل واحد يكشف صور مولدة من أنظمة مختلفة'),
+ cnndc:L('CNNDetection · Code','https://github.com/peterwang512/CNNDetection','كود','الموديل الجاهز للورقة تجربينه مباشرة'),
+ ffpp:L('FaceForensics++','https://github.com/ondyari/FaceForensics','داتا','أشهر داتا للوجوه المزيفة، تطلبينها بنموذج مجاني'),
+ ffp:L('FaceForensics++ · Paper','https://arxiv.org/abs/1901.08971','ورقة','كيف صنعوا الداتا وكيف قاسوا الكواشف'),
+ cdf:L('Celeb-DF','https://github.com/yuezunli/celeb-deepfakeforensics','داتا','فيديوهات deepfake عالية الجودة وأصعب في الكشف')
+};
+const LIB=[
+ ['1910.14667','Invisibility Cloak','قميص مطبوع يخفي لابسه عن أنظمة الكشف'],
+ ['1707.08945','Robust Physical-World Attacks','لاصقات صغيرة خلت لوحة قف تنقرأ لوحة سرعة'],
+ ['1610.02391','Grad-CAM','خريطة توريك وين ركز الموديل قبل ما يقرر'],
+ ['2304.02643','Segment Anything','موديل يقص أي شيء في أي صورة بنقرة'],
+ ['2003.08934','NeRF','من صور عادية إلى مشهد ثلاثي الأبعاد تتجولين فيه'],
+ ['2010.11929','Vision Transformer','لما صارت الصورة تنقرأ مثل الجمل'],
+ ['1901.02212','FakeCatcher','الفيديو المزيف يفضحه غياب النبض'],
+ ['1904.08653','Adversarial Patch vs YOLO','ملصق يخلي الشخص يختفي عن الكاميرا']
+];
+
+/* lesson: [id,title,understand,sources[],summary[],apply] */
+const M=[
+{id:'m0',n:'0',t:'الصورة أرقام',en:'Image Foundations',from:'2026-12-30',w:3,main:'boot',
+ mainHow:'تسجلين حساب مجاني وتمشين على دفاتره بالترتيب، كل دفتر فيديو قصير وكود تشغلينه',
+ goal:'تتعاملين مع الصور والفيديو بالكود بثقة، وتفهمين أن الصورة مصفوفة أرقام تقدرين تتحكمين فيها',
+ out:['تشرحين كيف تخزن الصورة كمصفوفة: pixels و channels و BGR','تحولين بين أنظمة الألوان وتعرفين ليش HSV أفضل لعزل لون','تطبقين قص وتدوير و masks وعمليات bitwise','تفهمين الفلاتر وكشف الحواف مثل blur و Canny','تقرئين من الكاميرا وتسجلين فيديو بالكود'],
+ weeks:[
+  {t:'الصورة كمصفوفة',ls:[
+   ['0.1','قراءة الصور وعرضها','Bootcamp: Getting Started with Images. افهمي كيف تتحول الصورة إلى مصفوفة ووش معنى shape',['boot','fpcv'],['ما الفرق في shape بين صورة رمادية وصورة ملونة؟','ليش OpenCV يقرأ الألوان BGR مو RGB؟','وش يصير لو غيرتي قيمة بكسل واحد؟'],'افتحي لقطة من محاكاة مرصاد، اطبعي shape، ولوني مربع 50×50 بالأحمر بالكود'],
+   ['0.2','التلاعب الأساسي بالصورة','Bootcamp: Basic Image Manipulation. القص والتكبير والقلب كلها عمليات على المصفوفة',['boot','b1b'],['كيف يكون القص مجرد slicing للمصفوفة؟','وش الفرق بين resize بالحجم و resize بالنسبة؟'],'قصي الشخص من لقطة الدرون وكبريه 3 مرات، وقارني طرق interpolation'],
+   ['0.3','الرسم وتحسين الصورة','Bootcamp: Image Annotation و Image Enhancement. ترسمين صناديق ونصوص وتعدلين السطوع والتباين',['boot'],['كيف ترسمين صندوق كشف ونص فوقه؟','وش الفرق بين brightness و contrast رياضيا؟','وش فايدة threshold؟'],'ارسمي بنفسك صندوق person 0.94 على صورة مثل صناديق YOLO، وحسني صورة مظلمة']
+  ]},
+  {t:'الألوان والحركة',ls:[
+   ['0.4','أنظمة الألوان والأقنعة','Bootcamp: الجزء الخاص بالـ bitwise و masks، ثم درس HSV المساند',['boot','cvcol'],['ليش عزل لون في HSV أسهل من BGR؟','كيف يشتغل inRange؟','وش يسوي bitwise_and مع mask؟'],'اعزلي كل الأشياء الخضراء من فيديو وخليها الشيء الوحيد الملون'],
+   ['0.5','الكاميرا وتسجيل الفيديو','Bootcamp: Accessing the Camera و Writing Videos',['boot'],['وش الفرق بين frame و fps؟','وش وظيفة codec؟'],'سجلي 10 ثواني من كاميرتك مع عداد وقت مكتوب على الفيديو'],
+   ['0.6','الفلاتر وكشف الحواف','Bootcamp: Image Filtering and Edge Detection. ثم فيديو الحواف في FPCV لفهم السبب',['boot','fpcv'],['وش يسوي blur ولماذا نسويه قبل Canny؟','وش معنى العتبتين في Canny؟'],'طبقي Canny على صورة صحراء وجربي 3 قيم مختلفة، واكتبي ملاحظة لكل وحدة']
+  ]},
+  {t:'جولة سريعة والمشروع',ls:[
+   ['0.7','النقاط المميزة والجولة','Bootcamp: Image Features and Alignment، ثم شوفي بسرعة دفاتر Face Detection و Object Detection و Pose Estimation كتشويق للي جاي',['boot'],['وش هي النقطة المميزة keypoint؟','كيف نطابق صورتين ببعض؟'],'شغلي كشف الوجه على كاميرتك وخلي كل وجه له صندوق'],
+   ['0.8','مشروع عباءة الإخفاء','تجمعين كل اللي تعلمتيه في مشروع واحد. الخطوات تحت في بطاقة المشروع',[],['اكتبي بخطوات: كيف اشتغلت العباءة من أول فريم لآخر فريم؟'],'نفذي خطوات المشروع وسجلي فيديو']
+  ]}
+ ],
+ proj:{code:'0A',t:'عباءة الإخفاء',idea:'قماش بلون معين يختفي من الكاميرا لايف وتظهر الخلفية مكانه، كأنك لابسة عباءة هاري بوتر',
+  steps:['صوري الخلفية فاضية لثانيتين واحفظيها','حددي مدى لون القماش في HSV بأداة trackbars','اصنعي mask للقماش ونظفيه بـ morphology','استبدلي بكسلات القماش ببكسلات الخلفية','سجلي فيديو 15 ثانية وارفعي الكود على GitHub مع README'],
+  get:['cloak.py','فيديو قصير للعرض','README يشرح الفكرة بخطوات'],use:'HSV · masks · bitwise · الكاميرا · كتابة الفيديو'},
+ deep:['fpcv']},
+
+{id:'m1',n:'1',t:'كيف تتعلم الآلة أن ترى',en:'Deep Learning for Vision',from:'2027-01-20',w:4,main:'cs',
+ mainHow:'محاضرة من القائمة، بعدها تقرين ملاحظاتها المكتوبة في Course Notes. تمشين برقم المحاضرة',
+ goal:'تفهمين الشبكات العصبية والـ CNN من الداخل، وتدربينها بنفسك وتعرفين تحسنينها',
+ out:['تشرحين image classification و kNN و linear classifier','تفهمين loss و gradient descent و backprop خطوة بخطوة','تشرحين طبقات CNN وتحسبين أحجام المخرجات','تدربين موديل بـ PyTorch وتشخصين overfitting وتعالجينه','تطبقين transfer learning على داتا صغيرة','تقرئين ورقة علمية وتلخصينها'],
+ weeks:[
+  {t:'من الصورة للتصنيف',ls:[
+   ['1.1','تصنيف الصور','CS231n Lecture 2: Image Classification. ثم ملاحظة Image Classification',['cs','csn','colab'],['وش يعني تصنيف صورة؟ وليش هو صعب للكمبيوتر؟','كيف يشتغل kNN؟ وليش ما يستخدم في الواقع؟','وش هو linear classifier؟'],'شغلي kNN على جزء صغير من CIFAR-10 في Colab وسجلي الدقة'],
+   ['1.2','الخسارة والتحسين','CS231n Lecture 3: Loss Functions and Optimization. ثم ملاحظة Optimization',['cs','csn'],['وش وظيفة loss؟','الفرق بين SVM loss و softmax','كيف ينزل gradient descent؟ ووش دور learning rate؟'],'ارسمي منحنى loss وهو ينزل لنموذج خطي بسيط بـ numpy']
+  ]},
+  {t:'الشبكة وكيف تتعلم',ls:[
+   ['1.3','Backpropagation والشبكات','CS231n Lecture 4. شوفي فيديوهات 3Blue1Brown عن الشبكات قبلها إذا حسيتيها ثقيلة',['cs','b1nn','csn'],['وش هي chain rule وكيف نستخدمها؟','كيف تمشي الأخطاء من آخر الشبكة لأولها؟'],'احسبي backprop يدويا على ورقة لشبكة من طبقتين، ثم تأكدي بالكود'],
+   ['1.4','الشبكات الالتفافية CNN','CS231n Lecture 5: Convolutional Neural Networks. ثم طبقي بدرس PyTorch',['cs','ptc'],['وش يسوي الفلتر في conv؟','كيف تحسبين حجم المخرج: stride و padding؟','وش فايدة pooling؟'],'دربي أول CNN على CIFAR-10 بدرس PyTorch وسجلي الدقة']
+  ]},
+  {t:'التدريب الصح',ls:[
+   ['1.5','تدريب الشبكات','CS231n Lectures 6 و 7: activation و batch norm و augmentation و dropout',['cs','csn'],['ليش ReLU أفضل من sigmoid غالبا؟','وش هو overfitting وكيف تكشفينه من المنحنيات؟','اذكري 3 طرق لعلاجه'],'حسني CNN حقك بثلاث تجارب، وسجلي كل تجربة ونتيجتها في جدول']
+  ]},
+  {t:'المعماريات والمشروع',ls:[
+   ['1.6','معماريات CNN','CS231n Lecture 9: CNN Architectures، ثم اقرئي ملخص ورقة ResNet وشكلها الرئيسي',['cs','resnet','ptt'],['وش المشكلة اللي حلتها ResNet؟','وش هو residual connection؟','ليش transfer learning ينفع مع صور قليلة؟'],'طبقي درس Transfer Learning على مجموعة صور صغيرة'],
+   ['1.7','مشروع بصمة الكاميرا','تجمعين كل المرحلة في مشروع. الخطوات تحت',[],['اكتبي: ليش الموديل قدر يفرق بين الجوالات؟ ووش الحالات اللي أخطأ فيها؟'],'نفذي خطوات المشروع']
+  ]}
+ ],
+ proj:{code:'1E',t:'بصمة الكاميرا',idea:'كل كاميرا جوال تترك أثر صغير في الصورة من حساسها ومعالجتها. تدربين موديل يعرف من أي جوال انلقطت الصورة، وهذا أساس في التحقيق الجنائي',
+  steps:['اجمعي 150 صورة أو أكثر من 3 إلى 4 جوالات من أهلك لنفس الأماكن','قصي مربعات 256×256 بدون تصغير، لأن الأثر في التفاصيل الصغيرة','دربي ResNet18 بـ transfer learning','قيمي بـ confusion matrix: أي جوالات يخلط بينها؟','اكتبي README يشرح ليش هذا مهم جنائيا'],
+  get:['دفتر Colab للتدريب','confusion matrix وتحليلها','README بالنتائج'],use:'CNN · transfer learning · تقييم الموديل'},
+ deep:['resnet']},
+
+{id:'m2',n:'2',t:'عين مرصاد',en:'Detection & Tracking',from:'2027-02-17',w:5,main:'ul',
+ mainHow:'تمشين على صفحات Quickstart ثم Datasets ثم Train و Val ثم Track، بنفس ترتيب الدروس',
+ goal:'تدربين موديل كشف خاص لمرصاد وتقيسين أداءه وتضيفين التتبع، وبعدها تهاجمينه وتدافعين عنه',
+ out:['تشرحين الفرق بين classification و detection و segmentation','تفهمين فكرة YOLO: grid و boxes و confidence و NMS','تجهزين داتا بصيغة YOLO وتقسمينها train و val و test','تقرئين precision و recall و mAP وتحكمين على موديل','تضيفين tracking وتحسبين عدد الأشخاص الفريد','تشرحين adversarial patch وكيف تدافعين ضده'],
+ weeks:[
+  {t:'كيف يكشف الموديل',ls:[
+   ['2.1','فكرة الكشف و YOLO','CS231n Lecture 11 للفكرة، ثم ملخص ورقة YOLO v1 وشكلها الأول، ثم Quickstart',['cs11','yolo1','ulq'],['الفرق بين التصنيف والكشف؟','كيف يقسم YOLO الصورة؟','وش هو NMS وليش نحتاجه؟'],'شغلي YOLO الجاهز على فيديو المحاكاة من مرصاد، واكتبي وين فشل ولماذا']
+  ]},
+  {t:'الداتا',ls:[
+   ['2.2','تجهيز داتا البحث والإنقاذ','صفحة Detection Datasets لفهم الصيغة، ثم نزلي SARD',['uld','sard','rf'],['شكل سطر الـ label في YOLO؟','ليش نقسم train و val و test؟','وش مشاكل الصور الجوية مقارنة بالصور العادية؟'],'حولي SARD لصيغة YOLO وافحصي 20 صورة بعينك إن الصناديق صحيحة']
+  ]},
+  {t:'التدريب والتقييم',ls:[
+   ['2.3','تدريب وتقييم موديل مرصاد','صفحات Train و Val و Performance Metrics بالترتيب',['ult','ulv','ulm','colab'],['وش يعني precision و recall بكلامك؟','وش هو mAP50 و mAP50-95؟','وش تسوين لو الموديل يفوت أشخاص صغار؟'],'دربي على SARD وقارني موديلك مع موديل COCO على نفس الصور في جدول']
+  ]},
+  {t:'التتبع',ls:[
+   ['2.4','التتبع بأرقام ثابتة','صفحة Track، ثم فكرة ByteTrack من ورقتها',['ultr','bt','btp'],['الفرق بين detection لكل فريم و tracking؟','كيف يربط ByteTrack الصناديق بين الفريمات؟','ليش التتبع يمنع العد المكرر؟'],'خلي كل شخص في المحاكاة ياخذ رقم ثابت مع عداد للأشخاص الفريدين']
+  ]},
+  {t:'المشروع',ls:[
+   ['2.5','مشروع اخترقي موديلك','اقرئي ورقة Fooling Surveillance Cameras: الملخص والشكل 1 والنتائج، ثم نفذي المشروع',['patch','patchc'],['كيف يقدر ملصق يغير قرار الموديل؟','ليش هذا خطر على أنظمة المراقبة والإنقاذ؟','كيف تدافعين عنه؟'],'نفذي خطوات المشروع']
+  ]}
+ ],
+ proj:{code:'2C',t:'اخترقي موديلك',idea:'تلعبين دور الهاكر: تصممين صورة غريبة تطبعينها، ولما الشخص يمسكها موديل مرصاد يقول ما في أحد. بعدين تلعبين دور المدافع وتعلمين الموديل ما ينخدع. كله على موديلك أنتِ',
+  steps:['شغلي كود الورقة أو نسخة مبسطة تحسن صورة patch تقلل ثقة الموديل بوجود شخص','الصقي الباتش رقميا على صور SARD وقيسي كم نزل الكشف','جربي باتش عشوائي بنفس الحجم عشان تثبتين إن الهجوم مو صدفة','الدفاع: أضيفي صور فيها باتشات للتدريب وأعيدي التدريب','جدول قبل وبعد + فيديو قصير'],
+  get:['كود الهجوم والدفاع','جدول النتائج','فيديو عرض'],use:'YOLO · التدريب · التقييم · Adversarial ML'},
+ deep:['patch','frcnn']},
+
+{id:'m3',n:'3',t:'الفيديو الذكي',en:'Video Understanding',from:'2027-03-24',w:3,main:'ocv',
+ mainHow:'تفتحين قسم Video Analysis في الدروس الرسمية وتمشين عليه، والتتبع من المرحلة 2 يكمله',
+ goal:'تفهمين الحركة في الفيديو، وتحولين مسارات الأشخاص إلى سلوك مفهوم ينبه لما يصير شي مريب',
+ out:['تشرحين background subtraction و optical flow','تفرقين بين الكشف في كل فريم وفهم الأحداث عبر الزمن','تصممين قواعد سلوك: مناطق و مدة بقاء و ملكية غرض','تبنين نظام تنبيه وتقيسين الإنذارات الصحيحة والكاذبة'],
+ weeks:[
+  {t:'الحركة',ls:[
+   ['3.1','فصل المتحرك عن الثابت','درس Background Subtraction',['ocv','bgs'],['كيف يتعلم النظام شكل الخلفية؟','ليش الظل والإضاءة تسبب مشاكل؟'],'كاشف حركة يرسم صندوق حول أي شيء يتحرك في غرفتك'],
+   ['3.2','اتجاه الحركة','درس Optical Flow، وقسم Motion في FPCV لو تبين الفهم الأعمق',['of','fpcv'],['وش يحسب optical flow بالضبط؟','الفرق بين sparse و dense؟'],'ارسمي أسهم الحركة على فيديو ناس يمشون']
+  ]},
+  {t:'من المسار إلى السلوك',ls:[
+   ['3.3','التسكع داخل منطقة','صفحة Solutions، وارجعي لـ Track من المرحلة 2',['uls','ultr'],['كيف تعرفين إن شخص داخل منطقة؟','كيف تحسبين مدة بقائه؟'],'مؤقت لكل شخص داخل منطقة تحددينها، وتنبيه بعد 30 ثانية'],
+   ['3.4','الغرض المتروك','تصممين القاعدة بنفسك: غرض ثابت + صاحبه ابتعد أكثر من مسافة ووقت معين',['ultr'],['كيف تربطين الغرض بصاحبه؟','وش اللي يسبب إنذار كاذب هنا؟'],'صوري فيديو في البيت بشنطة واختبري القاعدة']
+  ]},
+  {t:'المشروع',ls:[
+   ['3.5','مشروع كشف التصرف المريب','تجمعين القاعدتين في نظام واحد. الخطوات تحت',[],['اكتبي: كيف قللتي الإنذارات الكاذبة؟'],'نفذي خطوات المشروع'],
+   ['+','إضافي اختياري: نبض من الفيديو','مختبر صغير ممتع: تقيسين النبض من فيديو الوجه. يمهد لكشف الـ deepfake',['evm','pyvhr','fc'],['ليش لون الجلد يتغير مع النبض؟','ليش الوجه المزيف ما فيه نبض طبيعي؟'],'متوسط اللون الأخضر في الجبهة لمدة 20 ثانية ثم احسبي النبض']
+  ]}
+ ],
+ proj:{code:'3C',t:'كشف التصرف المريب',idea:'كاميرا مراقبة ذكية تنبه لما أحد يتسكع في مكان طويلا، أو يترك شنطة ويمشي',
+  steps:['صوري 6 إلى 8 فيديوهات قصيرة في البيت: عادي، تسكع، ترك غرض','شغلي الكشف والتتبع على كل فيديو','طبقي قاعدتي التسكع والغرض المتروك','اعرضي التنبيهات بوقتها ولقطة لكل تنبيه','قيسي: كم تنبيه صحيح وكم كاذب، وحسني القواعد','فيديو عرض للنظام'],
+  get:['كود النظام','جدول التنبيهات والقياس','فيديو عرض'],use:'Tracking · مناطق · منطق زمني · تقييم'},
+ deep:['fc','evm']},
+
+{id:'m4',n:'4',t:'المحقق الرقمي',en:'Image & Video Forensics',from:'2027-04-14',w:4,main:'farid',
+ mainHow:'تقرين الدليل فصل فصل حسب الدرس، وتطبقين كل طريقة بالكود قبل ما تنتقلين',
+ goal:'تكشفين التلاعب بالصور والفيديو بالطرق الكلاسيكية وبالتعلم العميق، وتبنين أداة تحقيق تطلع تقرير بالأدلة',
+ out:['تشرحين كيف يترك الضغط والتعديل آثار قابلة للقياس','تطبقين ELA وقراءة EXIF وتعرفين حدودهم','تكشفين copy-move بمطابقة النقاط المميزة','تشرحين كيف تكشف الصور المولدة والـ deepfake ولماذا تفشل الكواشف أحيانا','تكتبين تقرير جنائي واضح بالأدلة'],
+ weeks:[
+  {t:'آثار التعديل',ls:[
+   ['4.1','الضغط والبيانات الوصفية','دليل Farid: الأقسام عن JPEG والطرق المعتمدة على الضغط',['farid'],['ليش الجزء المعدل يتضغط بشكل مختلف؟','وش يقول EXIF ووش ما يقدر يثبته؟'],'سكربت ELA + قراءة EXIF، جربيه على صور عدلتيها بنفسك']
+  ]},
+  {t:'النسخ واللصق',ls:[
+   ['4.2','كشف copy-move','دليل Farid: قسم cloning، ثم درس Feature Matching اللي يكمل المرحلة 0',['farid','match'],['كيف نلقى منطقتين متطابقتين داخل نفس الصورة؟','ليش التدوير والتكبير يصعبون الكشف؟'],'كاشف copy-move بـ ORB يرسم خطوط بين المناطق المنسوخة']
+  ]},
+  {t:'الصور المولدة والـ Deepfake',ls:[
+   ['4.3','الصور المولدة بالذكاء الاصطناعي','ورقة Fake Images Are Easy to Spot وجربي كودها',['cnnd','cnndc'],['وش الآثار اللي تتركها المولدات؟','ليش الضغط وتغيير الحجم يضعفون الكشف؟'],'جربي الكاشف على 20 صورة حقيقية و20 مولدة وسجلي متى يخطئ'],
+   ['4.4','الفيديو المزيف','ورقة FaceForensics++ والداتا، و Celeb-DF للحالات الصعبة',['ffp','ffpp','cdf'],['أنواع التزييف في الداتا؟','ليش الكاشف المدرب على نوع يفشل في نوع ثاني؟'],'كاشف على مستوى الفريم بـ transfer learning مثل المرحلة 1']
+  ]},
+  {t:'المشروع',ls:[
+   ['4.5','مشروع مختبر أثر','تجمعين كل الأدوات في مختبر واحد. الخطوات تحت',[],['اكتبي: أي أداة كانت الأقوى ومتى تفشل كل وحدة؟'],'نفذي خطوات المشروع']
+  ]}
+ ],
+ proj:{code:'4A',t:'مختبر أثر',idea:'ترفعين صورة، والمختبر يطلع خريطة الأماكن المعدلة، وبيانات EXIF، وكشف النسخ، واحتمال إنها مولدة، في تقرير واحد. ونسخة منه تصير تحدي للنادي',
+  steps:['واجهة بسيطة ترفعين فيها صورة باستخدام Gradio أو Streamlit','تبويب ELA heatmap','تبويب EXIF','تبويب copy-move','تبويب احتمال إنها مولدة','تقرير نهائي يجمع الأدلة','نسخة تحدي للنادي: 5 صور والمشاركين يكتشفون التزوير'],
+  get:['المختبر شغال','تقرير نموذجي','حزمة تحدي للنادي'],use:'ELA · EXIF · Feature matching · Deep detectors'},
+ deep:['cnnd','ffp']},
+
+{id:'m5',n:'★',t:'البيّنة',en:'Final Capstone · EVIDENCE',from:'2027-05-12',w:3,main:null,
+ goal:'نظام واحد يجمع كل رحلتك: تعطينه فيديو أو صورة، ويطلع تقرير تحقيق كامل يجاوب خمس أسئلة',
+ out:['تصممين نظام من عدة مراحل وتربطين موديلات مختلفة','تقيسين النظام كامل مو كل جزء لحاله','تعرضين مشروع احترافي على GitHub بفيديو وتقرير'],
+ weeks:[
+  {t:'التصميم والأساس',ls:[
+   ['5.1','تصميم النظام','ارسمي pipeline: الإدخال، الوحدات الخمس، التقرير. حددي وش تاخذ كل وحدة ووش تعطي',[],['وش الترتيب الصحيح للوحدات؟ وليش؟'],'هيكل مشروع فيه مجلد لكل وحدة وسكربت يشغلها بالترتيب']
+  ]},
+  {t:'الدمج',ls:[
+   ['5.2','ربط الوحدات','انقلي أدواتك من المراحل 1 إلى 4 داخل النظام، وجربيها على 10 فيديوهات',[],['وين كانت أصعب نقطة ربط؟'],'كل الوحدات تشتغل على نفس الفيديو وتطلع نتائجها']
+  ]},
+  {t:'التقرير والعرض',ls:[
+   ['5.3','التقرير والإطلاق','صفحة تقرير بخط زمني، فيديو عرض دقيقتين، و README احترافي',[],['لو عندك شهر زيادة، وش تضيفين؟'],'انشري على GitHub واكتبي منشور LinkedIn عن الرحلة']
+  ]}
+ ],
+ proj:{code:'★',t:'البيّنة · EVIDENCE',idea:'تعطين النظام أي فيديو أو صورة، ويطلع تقرير يجاوب: هل هو حقيقي؟ من صوره؟ من فيه؟ وش صار؟ وهل حاول أحد يخدع النظام؟',
+  steps:['هل هو حقيقي؟ كشف deepfake والتعديل من المرحلة 4','من صوره؟ بصمة الكاميرا و EXIF من المرحلة 1','من فيه؟ الكشف والتتبع من المرحلة 2','وش صار؟ خط زمني للسلوك من المرحلة 3','هل حاول أحد يخدعه؟ فحص adversarial patch من المرحلة 2','تقرير نهائي بالأدلة وفيديو عرض'],
+  get:['نظام كامل على GitHub','تقرير تفاعلي','فيديو عرض'],use:'كل اللي تعلمتيه'},
+ deep:[]}
+];
+
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="#160a06" stroke-width="2.4" stroke-linecap="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><circle cx="12" cy="12" r="3.5"/></svg>';
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#06181b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const en=s=>s.replace(/[A-Za-z][A-Za-z0-9+.\-#×':, ]*[A-Za-z0-9+#]|[A-Za-z]/g,m=>'<bdi class="en">'+m+'</bdi>');
+const DECKS={m0w1:'slides/0-1.html',m0w2:'slides/0-2.html',m0w3:'slides/0-3.html'}; /* week decks: key m0w1 -> url */
+
+let S={};
+try{S=JSON.parse(localStorage.getItem('cvr-v1')||'{}')}catch(e){}
+let ref=null,busy=false,again=false;
+const save=()=>{try{localStorage.setItem('cvr-v1',JSON.stringify(S))}catch(e){}push()};
+async function push(){if(!ref)return;if(busy){again=true;return}busy=true;try{await ref.set({done:S,at:Date.now()})}catch(e){}busy=false;if(again){again=false;push()}}
+
+const keysOf=m=>{const k=[];m.weeks.forEach(w=>w.ls.forEach(l=>{if(l[0]!=='+')['u','s','a'].forEach(x=>k.push(m.id+'-'+l[0]+'-'+x))}));m.proj.steps.forEach((_,i)=>k.push(m.id+'-p'+i));return k};
+const pctOf=m=>{const k=keysOf(m);return Math.round(100*k.filter(x=>S[x]).length/k.length)};
+const day=s=>{const [y,mo,d]=s.split('-').map(Number);return new Date(y,mo-1,d)};
+const fmt=d=>d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'});
+const wkDates=(m,i)=>{const a=day(m.from);a.setDate(a.getDate()+7*i);const b=new Date(a);b.setDate(b.getDate()+6);return fmt(a)+' إلى '+fmt(b)};
+const range=m=>{const a=day(m.from),b=new Date(a);b.setDate(b.getDate()+7*m.w-1);return fmt(a)+' إلى '+fmt(b)+' · '+m.w+' أسابيع'};
+
+function current(){const t=new Date();let cm=M[0],cw=0;M.forEach(m=>{const a=day(m.from);if(t>=a){cm=m;cw=Math.min(m.w-1,Math.floor((t-a)/6048e5))}});
+ /* first unfinished lesson overall */
+ for(const m of M)for(const w of m.weeks)for(const l of w.ls){if(l[0]==='+')continue;if(!['u','s','a'].every(x=>S[m.id+'-'+l[0]+'-'+x]))return{m,l,cm,cw}}
+ return{m:M[M.length-1],l:null,cm,cw}}
+
+function rail(sel){document.getElementById('rail').innerHTML=M.map(m=>`<button class="st" role="tab" aria-current="${m.id===sel}" data-m="${m.id}">${m.id==='m5'?'<span class="tag">المشروع النهائي</span>':''}<div class="n">${m.n==='★'?'FINAL':'STAGE '+m.n}</div><h3>${m.t}</h3><div class="d">${en(m.en)} · ${m.w} أسابيع</div><div class="bar"><i style="width:${pctOf(m)}%"></i></div></button>`).join('')}
+
+function src(ids){if(!ids.length)return'';return'<div class="src">'+ids.map((id,i)=>{const r=R[id];return`<a href="${r.u}" target="_blank" rel="noopener"><b>${en(r.n)}</b><em>${i===0?'أساسي هنا':'مساند'}</em><em>${r.t}</em><span>${en(r.w)}</span></a>`}).join('')+'</div>'}
+
+function lesson(m,l){const [id,t,u,ss,sum,app]=l;const k=x=>m.id+'-'+id+'-'+x;const opt=id==='+';
+ const b=(x)=>opt?'':`<button class="chk" aria-pressed="${!!S[k(x)]}" data-k="${k(x)}" aria-label="تم">${tick}</button>`;
+ const dots=opt?'<div class="dots"></div>':`<div class="dots">${['u','s','a'].map(x=>`<i class="${S[k(x)]?'on':''}"></i>`).join('')}</div>`;
+ return`<details class="ls" id="l-${m.id}-${id.replace('.','_')}"><summary><span class="id">${id}</span><span class="t">${en(t)}</span>${dots}</summary><div class="body">
+ <div class="step">${b('u')}<div><h5>افهمي</h5><p>${en(u)}</p>${src(ss)}</div></div>
+ <div class="step">${b('s')}<div><h5>لخصي: جاوبي في دفترك</h5><ol>${sum.map(q=>`<li>${en(q)}</li>`).join('')}</ol></div></div>
+ <div class="step">${b('a')}<div><h5>طبقي</h5><p>${en(app)}</p></div></div></div></details>`}
+
+function stage(id){const m=M.find(x=>x.id===id)||M[0];const r=m.main?R[m.main]:null;
+ const el=document.getElementById('ms');
+ el.innerHTML=`<div class="wrap" id="${m.id}">
+ <div class="mh"><div><div class="en2">${m.en}</div><h2>${m.n==='★'?'':'المرحلة '+m.n+': '}${m.t}</h2><div class="d" style="color:var(--mute);margin-top:6px">${range(m)}</div><p class="goal"><b style="color:var(--hot)">الهدف:</b> ${en(m.goal)}</p></div>
+ <div class="oc"><h4>بنهاية المرحلة بتقدرين</h4><ul>${m.out.map(o=>`<li>${en(o)}</li>`).join('')}</ul></div></div>
+ ${r?`<div class="main"><div class="ico">${ico}</div><div><div class="k">المصدر الأساسي · العمود الفقري للمرحلة</div><h3>${en(r.n)}</h3><p>${en(m.mainHow)}</p></div><a class="btn" href="${r.u}" target="_blank" rel="noopener">افتحي المصدر</a></div>`:''}
+ ${m.weeks.map((w,i)=>{const dk=DECKS[m.id+'w'+(i+1)];return`<div class="wk"><div class="wkh"><h3>الأسبوع ${i+1}: ${en(w.t)}</h3><span class="d">${wkDates(m,i)}</span>${dk?`<a class="btn g" href="${dk}" >سلايدات الأسبوع</a>`:`<span class="btn g" aria-disabled="true">السلايدات تجهز قبل المرحلة</span>`}</div>${w.ls.map(l=>lesson(m,l)).join('')}</div>`}).join('')}
+ <div class="proj" id="p-${m.id}"><div class="ph"><span class="code">${m.proj.code}</span><h3>${en(m.proj.t)}</h3></div><p class="idea">${en(m.proj.idea)}</p>
+ <div class="grid"><div>${m.proj.steps.map((s,i)=>`<div class="task"><button class="chk" aria-pressed="${!!S[m.id+'-p'+i]}" data-k="${m.id}-p${i}" aria-label="تم">${tick}</button><p>${en(s)}</p></div>`).join('')}</div>
+ <div style="display:grid;gap:12px;align-content:start"><div class="box"><h4>وش تسلمين</h4><ul>${m.proj.get.map(g=>`<li>${en(g)}</li>`).join('')}</ul></div><div class="box"><h4>المهارات اللي تستخدمينها</h4><p style="margin:0">${en(m.proj.use)}</p></div></div></div></div>
+ ${m.deep.length?`<h3 style="margin-top:26px;font-size:20px">تعمقي أكثر</h3><div class="deep">${m.deep.map(d=>{const x=R[d];return`<a class="card" href="${x.u}" target="_blank" rel="noopener"><small>${x.t}</small><h4>${en(x.n)}</h4><p>${en(x.w)}</p></a>`}).join('')}</div>`:''}
+ </div>`;
+ rail(m.id);}
+
+function hero(){const all=M.flatMap(keysOf);const p=Math.round(100*all.filter(x=>S[x]).length/all.length);
+ document.getElementById('pct').textContent=p+'%';document.getElementById('rg').setAttribute('stroke-dashoffset',226-226*p/100);
+ const c=current();
+ document.getElementById('nowk').textContent=c.l?'درسك الجاي':'خلصتي الرحلة كاملة';
+ document.getElementById('nowt').innerHTML=c.l?en(c.l[0]+' · '+c.l[1]):'البيّنة جاهزة';
+ const a=document.getElementById('nowa');a.href='#'+c.m.id;a.dataset.l=c.l?'l-'+c.m.id+'-'+c.l[0].replace('.','_'):'';a.textContent=c.l?'افتحيه':'شوفي مشروعك';}
+
+let cur=(location.hash||'').slice(1);if(!M.some(m=>m.id===cur))cur=current().m.id;
+stage(cur);hero();
+document.getElementById('lib').innerHTML=LIB.map(([id,n,w])=>`<a class="card" href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener"><small>ورقة</small><h4>${en(n)}</h4><p>${w}</p></a>`).join('');
+
+document.addEventListener('click',e=>{
+ const st=e.target.closest('.st');if(st){cur=st.dataset.m;history.replaceState(null,'','#'+cur);stage(cur);document.getElementById('ms').scrollIntoView();return}
+ const c=e.target.closest('.chk');if(c){const k=c.dataset.k;S[k]=!S[k];if(!S[k])delete S[k];c.setAttribute('aria-pressed',!!S[k]);
+  const d=c.closest('details');if(d){const dots=d.querySelectorAll('.dots i');['u','s','a'].forEach((x,i)=>{const kk=k.replace(/-[usa]$/,'-'+x);dots[i]&&dots[i].classList.toggle('on',!!S[kk])})}
+  rail(cur);hero();save();return}
+ const a=e.target.closest('#nowa');if(a&&a.dataset.l){e.preventDefault();const mid=a.getAttribute('href').slice(1);if(mid!==cur){cur=mid;stage(cur)}history.replaceState(null,'','#'+cur);const d=document.getElementById(a.dataset.l);if(d){d.open=true;d.scrollIntoView()}}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(M.some(m=>m.id===h)&&h!==cur){cur=h;stage(cur)}});
+
+
+}
+</script>
+</body>
+</html>
