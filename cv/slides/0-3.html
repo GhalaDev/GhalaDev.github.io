@@ -2,21 +2,21 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Lecture 0.3 · Features and the Cloak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="deck.css">
 <style>
-html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:Inter,Arial,sans-serif}
+html,body{margin:0;height:100%;background:#060D09;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
 #stage>section.on{display:block}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#08090bcc);color:#f2efe8;font:600 14px Inter,Arial,sans-serif}
-#bar button,#bar a{background:#1d2127;color:#f2efe8;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
-#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#ff6a1a;transition:width .2s}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060D09cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#122019;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#7FB069;transition:width .2s}
 </style></head><body>
 <div id="prog"></div>
 <div id="stage">
 <section id="cover" data-transition="fade">
-<svg data-alt="decorative" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="160" width="560" height="640" rx="24" fill="#1f242b"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800Z" fill="#4caf6a" opacity="0.25"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800" fill="none" stroke="#5cc8d7" stroke-width="6" stroke-dasharray="18 14"/><circle cx="370" cy="300" r="62" fill="#2b3038"/><g fill="#ff5b3a"><circle cx="250" cy="560" r="10"/><circle cx="470" cy="520" r="10"/><circle cx="330" cy="680" r="10"/><circle cx="430" cy="720" r="10"/><circle cx="370" cy="430" r="10"/></g><path d="M40 120 V60 H100 M620 60 H680 V120 M40 860 V920 H100 M620 920 H680 V860" stroke="#f2efe8" stroke-width="8" fill="none"/></svg>
+<svg data-alt="decorative" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="160" width="560" height="640" rx="24" fill="#14231B"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800Z" fill="#4caf6a" opacity="0.25"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800" fill="none" stroke="#A8D08D" stroke-width="6" stroke-dasharray="18 14"/><circle cx="370" cy="300" r="62" fill="#1E3328"/><g fill="#7FB069"><circle cx="250" cy="560" r="10"/><circle cx="470" cy="520" r="10"/><circle cx="330" cy="680" r="10"/><circle cx="430" cy="720" r="10"/><circle cx="370" cy="430" r="10"/></g><path d="M40 120 V60 H100 M620 60 H680 V120 M40 860 V920 H100 M620 920 H680 V860" stroke="#F3F1E7" stroke-width="8" fill="none"/></svg>
 <div style="position:absolute;left:128px;top:128px;width:1000px">
 <p class="eye in">STAGE 0 · WEEK 3 · LESSONS 0.7 TO 0.8</p>
 <h1 class="in d1">Features and the Cloak</h1>
@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <div class="row" style="gap:24px">
 <div class="card in" style="flex:1"><h3>Flat area</h3><p>Move a small window in any direction: nothing changes. Useless for matching</p></div>
 <div class="card in d1" style="flex:1"><h3>Edge</h3><p>Changes in one direction only. You can slide along it, so it is ambiguous</p></div>
-<div class="card in d2" style="flex:1;background:#ff5b3a"><h3 style="color:#1a0b06">Corner</h3><p style="color:#1a0b06">Changes in every direction. Unique, so it can be found again in another photo</p></div>
+<div class="card in d2" style="flex:1;background:#7FB069"><h3 style="color:#0A120E">Corner</h3><p style="color:#0A120E">Changes in every direction. Unique, so it can be found again in another photo</p></div>
 </div>
 <p style="margin-top:40px;font-size:32px">A <b>keypoint</b> is where it is. A <b>descriptor</b> is a short code that describes the patch around it, so the same point can be matched across images</p>
 <aside>This idea comes back in Stage 4: copy-move forgery detection matches keypoints inside the same image.</aside>
@@ -69,13 +69,13 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <p class="eye">LESSON 0.7 · A LOOK AHEAD</p>
 <h2>A quick tour of what is coming</h2>
 <table class="t" style="width:1664px">
-<tr><th style="color:#1d7d8a;border-color:#c9c2b4">Bootcamp notebook</th><th style="color:#1d7d8a;border-color:#c9c2b4">What it shows</th><th style="color:#1d7d8a;border-color:#c9c2b4">Where you go deep</th></tr>
+<tr><th style="color:#2E6B4E;border-color:#c9c2b4">Bootcamp notebook</th><th style="color:#2E6B4E;border-color:#c9c2b4">What it shows</th><th style="color:#2E6B4E;border-color:#c9c2b4">Where you go deep</th></tr>
 <tr><td style="border-color:#d6cfc1"><b>Face Detection</b></td><td style="border-color:#d6cfc1">A pretrained network finds faces live</td><td style="border-color:#d6cfc1">Stage 1: how networks learn</td></tr>
 <tr><td style="border-color:#d6cfc1"><b>Object Detection</b></td><td style="border-color:#d6cfc1">Boxes and labels for many classes</td><td style="border-color:#d6cfc1">Stage 2: your own MIRSAD model</td></tr>
 <tr><td style="border-color:#d6cfc1"><b>Object Tracking</b></td><td style="border-color:#d6cfc1">Following one object across frames</td><td style="border-color:#d6cfc1">Stage 2 and 3: tracking and behaviour</td></tr>
 <tr><td style="border-color:#d6cfc1"><b>Pose Estimation</b></td><td style="border-color:#d6cfc1">Body keypoints and skeletons</td><td style="border-color:#d6cfc1">Optional, a strong idea for Stage 3</td></tr>
 </table>
-<p style="margin-top:28px;font-size:28px;color:#4a5160">Apply: run Face Detection on your webcam and draw a box on every face</p>
+<p style="margin-top:28px;font-size:28px;color:#4A5A4E">Apply: run Face Detection on your webcam and draw a box on every face</p>
 <aside>Do not study these deeply yet. Run them, enjoy them, and note questions for later stages.</aside>
 </section>
 
@@ -94,7 +94,7 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <div class="card in d1" style="flex:1"><p class="num">2</p><h3>HSV</h3><p>Convert each new frame to HSV</p></div>
 <div class="card in d2" style="flex:1"><p class="num">3</p><h3>Mask</h3><p>inRange on the cloth color, then clean it with morphology</p></div>
 <div class="card in d3" style="flex:1"><p class="num">4</p><h3>Swap</h3><p>Cloth pixels from the background, the rest from the live frame</p></div>
-<div class="card in d3" style="flex:1;background:#ff5b3a"><p class="num" style="color:#1a0b06">5</p><h3 style="color:#1a0b06">Show and save</h3><p style="color:#1a0b06">Display it and write it to cloak.mp4</p></div>
+<div class="card in d3" style="flex:1;background:#7FB069"><p class="num" style="color:#0A120E">5</p><h3 style="color:#0A120E">Show and save</h3><p style="color:#0A120E">Display it and write it to cloak.mp4</p></div>
 </div>
 <p class="mute" style="margin-top:36px">Each step is a skill from weeks 1 and 2. Nothing new, just combined</p>
 <aside>Draw this pipeline in your notebook before writing any code. It becomes the structure of your README.</aside>

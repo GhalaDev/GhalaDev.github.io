@@ -2,21 +2,21 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV Lecture 0.1 · The Image Is Numbers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="deck.css">
 <style>
-html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:Inter,Arial,sans-serif}
+html,body{margin:0;height:100%;background:#060D09;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
 #stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
 #stage>section.on{display:block}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#08090bcc);color:#f2efe8;font:600 14px Inter,Arial,sans-serif}
-#bar button,#bar a{background:#1d2127;color:#f2efe8;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
-#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#ff6a1a;transition:width .2s}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060D09cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#122019;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#7FB069;transition:width .2s}
 </style></head><body>
 <div id="prog"></div>
 <div id="stage">
 <section id="cover" data-transition="fade">
-<svg data-alt="decorative" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><g opacity="0.9"><rect x="60" y="140" width="600" height="600" fill="#1f242b"/><rect x="60" y="140" width="75" height="75" fill="#2b2f35"/><rect x="135" y="140" width="75" height="75" fill="#3a3b3d"/><rect x="210" y="215" width="75" height="75" fill="#6b5a48"/><rect x="285" y="215" width="75" height="75" fill="#b88a5c"/><rect x="360" y="290" width="75" height="75" fill="#e0a86e"/><rect x="435" y="290" width="75" height="75" fill="#f2c48f"/><rect x="285" y="365" width="75" height="75" fill="#d9a066"/><rect x="360" y="440" width="75" height="75" fill="#c9864c"/><rect x="210" y="440" width="75" height="75" fill="#8f5a2f"/><rect x="135" y="515" width="75" height="75" fill="#5c3a22"/><rect x="435" y="515" width="75" height="75" fill="#e8b47c"/><rect x="510" y="365" width="75" height="75" fill="#fbe3bd"/><rect x="510" y="590" width="75" height="75" fill="#b87943"/><rect x="285" y="590" width="75" height="75" fill="#7a4a26"/></g><rect x="200" y="280" width="320" height="320" fill="none" stroke="#ff5b3a" stroke-width="8"/><path d="M40 120 V60 H100 M620 60 H680 V120 M40 760 V820 H100 M620 820 H680 V760" stroke="#f2efe8" stroke-width="8" fill="none"/></svg>
+<svg data-alt="decorative" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><g opacity="0.9"><rect x="60" y="140" width="600" height="600" fill="#14231B"/><rect x="60" y="140" width="75" height="75" fill="#2b2f35"/><rect x="135" y="140" width="75" height="75" fill="#3a3b3d"/><rect x="210" y="215" width="75" height="75" fill="#6b5a48"/><rect x="285" y="215" width="75" height="75" fill="#b88a5c"/><rect x="360" y="290" width="75" height="75" fill="#e0a86e"/><rect x="435" y="290" width="75" height="75" fill="#f2c48f"/><rect x="285" y="365" width="75" height="75" fill="#d9a066"/><rect x="360" y="440" width="75" height="75" fill="#c9864c"/><rect x="210" y="440" width="75" height="75" fill="#8f5a2f"/><rect x="135" y="515" width="75" height="75" fill="#5c3a22"/><rect x="435" y="515" width="75" height="75" fill="#e8b47c"/><rect x="510" y="365" width="75" height="75" fill="#fbe3bd"/><rect x="510" y="590" width="75" height="75" fill="#b87943"/><rect x="285" y="590" width="75" height="75" fill="#7a4a26"/></g><rect x="200" y="280" width="320" height="320" fill="none" stroke="#7FB069" stroke-width="8"/><path d="M40 120 V60 H100 M620 60 H680 V120 M40 760 V820 H100 M620 820 H680 V760" stroke="#F3F1E7" stroke-width="8" fill="none"/></svg>
 <div style="position:absolute;left:128px;top:128px;width:1000px">
 <p class="eye in">STAGE 0 · WEEK 1 · LESSONS 0.1 TO 0.3</p>
 <h1 class="in d1">The Image Is Numbers</h1>
@@ -44,17 +44,17 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <div style="position:absolute;left:128px;top:400px;width:1664px;height:420px">
 <svg aria-label="Light from a scene passes through a lens onto a sensor grid, which becomes a matrix of numbers" style="position:absolute;left:0;top:0" width="1664" height="420" viewBox="0 0 1664 420">
 <circle cx="140" cy="170" r="90" fill="#f2c48f"/><path d="M60 300 Q140 250 220 300 V330 H60Z" fill="#c9864c"/>
-<path d="M240 170 L560 120 M240 170 L560 220" stroke="#f2efe8" stroke-width="4" stroke-dasharray="12 10"/>
-<ellipse cx="600" cy="170" rx="34" ry="120" fill="#5cc8d7" opacity="0.85"/>
-<path d="M640 120 L900 210 M640 220 L900 130" stroke="#f2efe8" stroke-width="4" stroke-dasharray="12 10"/>
-<g fill="#2b3038" stroke="#14171b" stroke-width="4"><rect x="910" y="70" width="60" height="60"/><rect x="970" y="70" width="60" height="60"/><rect x="1030" y="70" width="60" height="60"/><rect x="910" y="130" width="60" height="60"/><rect x="970" y="130" width="60" height="60" fill="#ff5b3a"/><rect x="1030" y="130" width="60" height="60"/><rect x="910" y="190" width="60" height="60"/><rect x="970" y="190" width="60" height="60"/><rect x="1030" y="190" width="60" height="60"/></g>
-<path d="M1120 160 H1250" stroke="#ff5b3a" stroke-width="6"/><path d="M1240 145 L1262 160 L1240 175Z" fill="#ff5b3a"/>
-<rect x="1290" y="60" width="370" height="200" rx="20" fill="#0c0e11"/>
+<path d="M240 170 L560 120 M240 170 L560 220" stroke="#F3F1E7" stroke-width="4" stroke-dasharray="12 10"/>
+<ellipse cx="600" cy="170" rx="34" ry="120" fill="#A8D08D" opacity="0.85"/>
+<path d="M640 120 L900 210 M640 220 L900 130" stroke="#F3F1E7" stroke-width="4" stroke-dasharray="12 10"/>
+<g fill="#1E3328" stroke="#0A120E" stroke-width="4"><rect x="910" y="70" width="60" height="60"/><rect x="970" y="70" width="60" height="60"/><rect x="1030" y="70" width="60" height="60"/><rect x="910" y="130" width="60" height="60"/><rect x="970" y="130" width="60" height="60" fill="#7FB069"/><rect x="1030" y="130" width="60" height="60"/><rect x="910" y="190" width="60" height="60"/><rect x="970" y="190" width="60" height="60"/><rect x="1030" y="190" width="60" height="60"/></g>
+<path d="M1120 160 H1250" stroke="#7FB069" stroke-width="6"/><path d="M1240 145 L1262 160 L1240 175Z" fill="#7FB069"/>
+<rect x="1290" y="60" width="370" height="200" rx="20" fill="#07100B"/>
 </svg>
 <p class="lbl" style="left:70px;top:350px">Scene</p>
 <p class="lbl" style="left:560px;top:310px">Lens</p>
 <p class="lbl" style="left:880px;top:270px">Sensor: one cell = one pixel</p>
-<p class="lbl" style="left:1320px;top:90px;font-family:'JetBrains Mono',monospace;color:#f2c48f">[[ 34  51  60]<br> [ 48 212  71]<br> [ 40  66  58]]</p>
+<p class="lbl" style="left:1320px;top:90px;font-family:'IBM Plex Mono',monospace;color:#f2c48f">[[ 34  51  60]<br> [ 48 212  71]<br> [ 40  66  58]]</p>
 <p class="lbl" style="left:1290px;top:280px">The array your code sees</p>
 </div>
 <p style="position:absolute;left:128px;top:820px;width:1664px" class="mute">Each sensor cell counts how much light hit it. That count becomes a number from 0 (no light) to 255 (full light)</p>
@@ -89,7 +89,7 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <h2>A color image stacks three tables</h2>
 <div class="row" style="align-items:center">
 <div style="position:relative;width:640px;height:520px;flex:none">
-<div style="position:absolute;left:120px;top:0;width:420px;height:340px;background:#ff5b3a;border-radius:16px;box-sizing:border-box;padding:24px"><p style="font-size:30px;font-weight:600;color:#1a0b06;text-align:right">R · channel 2</p></div>
+<div style="position:absolute;left:120px;top:0;width:420px;height:340px;background:#7FB069;border-radius:16px;box-sizing:border-box;padding:24px"><p style="font-size:30px;font-weight:600;color:#0A120E;text-align:right">R · channel 2</p></div>
 <div style="position:absolute;left:60px;top:80px;width:420px;height:340px;background:#4caf6a;border-radius:16px;box-sizing:border-box;padding:24px"><p style="font-size:30px;font-weight:600;color:#0b1a0f;text-align:right">G · channel 1</p></div>
 <div style="position:absolute;left:0;top:160px;width:420px;height:340px;background:#3d7ff0;border-radius:16px;box-sizing:border-box;padding:24px"><p style="font-size:30px;font-weight:600;color:#08142b;text-align:right">B · channel 0</p></div>
 </div>
@@ -203,8 +203,8 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 </div>
 <div class="col" style="position:relative;height:420px">
 <div style="position:absolute;left:40px;top:20px;width:520px;height:400px;background:#d9a066;border-radius:16px">
-<div style="position:absolute;left:200px;top:150px;width:110px;height:180px;border:6px solid #ff5b3a;box-sizing:border-box"></div>
-<div style="position:absolute;left:200px;top:108px;width:230px;height:42px;background:#ff5b3a;box-sizing:border-box;padding:4px 10px"><p style="font-size:26px;font-weight:600;color:#1a0b06;white-space:nowrap">person 0.94</p></div>
+<div style="position:absolute;left:200px;top:150px;width:110px;height:180px;border:6px solid #7FB069;box-sizing:border-box"></div>
+<div style="position:absolute;left:200px;top:108px;width:230px;height:42px;background:#7FB069;box-sizing:border-box;padding:4px 10px"><p style="font-size:26px;font-weight:600;color:#0A120E;white-space:nowrap">person 0.94</p></div>
 </div>
 </div>
 </div>
@@ -218,7 +218,7 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <div class="col">
 <div class="card" style="margin-bottom:24px"><p class="k">Brightness</p><p>Add the same value to every pixel: <b>new = old + 50</b></p></div>
 <div class="card" style="margin-bottom:24px"><p class="k">Contrast</p><p>Multiply every pixel: <b>new = old × 1.5</b>, pushing darks and lights apart</p></div>
-<div class="card" style="background:#ff5b3a"><p class="k" style="color:#1a0b06">The overflow trap</p><p style="color:#1a0b06">In NumPy, uint8 <b>250 + 10 = 4</b>, it wraps around. OpenCV’s cv2.add stops at 255</p></div>
+<div class="card" style="background:#7FB069"><p class="k" style="color:#0A120E">The overflow trap</p><p style="color:#0A120E">In NumPy, uint8 <b>250 + 10 = 4</b>, it wraps around. OpenCV’s cv2.add stops at 255</p></div>
 </div>
 <div class="code" style="width:820px;flex:none;align-self:flex-start">
 <p>bright = cv2.add(img, np.ones(img.shape,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dtype=np.uint8) * <span class="s">50</span>)<br><br>contrast = cv2.multiply(img.astype(<span class="s">"float"</span>), <span class="s">1.5</span>)<br>contrast = np.clip(contrast, <span class="s">0</span>, <span class="s">255</span>)<br>contrast = contrast.astype(<span class="s">"uint8"</span>)</p>
@@ -247,7 +247,7 @@ html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:In
 <p class="eye">REVIEW</p>
 <h2>Four bugs everyone hits this week</h2>
 <table class="t" style="width:1664px">
-<tr><th style="color:#1d7d8a;border-color:#c9c2b4">Symptom</th><th style="color:#1d7d8a;border-color:#c9c2b4">Cause</th><th style="color:#1d7d8a;border-color:#c9c2b4">Fix</th></tr>
+<tr><th style="color:#2E6B4E;border-color:#c9c2b4">Symptom</th><th style="color:#2E6B4E;border-color:#c9c2b4">Cause</th><th style="color:#2E6B4E;border-color:#c9c2b4">Fix</th></tr>
 <tr><td style="border-color:#d6cfc1">Red and blue look swapped</td><td style="border-color:#d6cfc1">OpenCV uses BGR</td><td style="border-color:#d6cfc1">cvtColor BGR2RGB before Matplotlib</td></tr>
 <tr><td style="border-color:#d6cfc1">'NoneType' has no attribute shape</td><td style="border-color:#d6cfc1">Wrong file path, imread returned None</td><td style="border-color:#d6cfc1">Check the path and print img is None</td></tr>
 <tr><td style="border-color:#d6cfc1">Box drawn in the wrong place</td><td style="border-color:#d6cfc1">Mixed img[y, x] with (x, y)</td><td style="border-color:#d6cfc1">Arrays: row first. Drawing: x first</td></tr>
