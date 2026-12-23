@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 0.3 · Features and the Cloak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#08090b;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#08090bcc);color:#f2efe8;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#1d2127;color:#f2efe8;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#ff6a1a;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<svg data-alt="decorative" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="160" width="560" height="640" rx="24" fill="#1f242b"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800Z" fill="#4caf6a" opacity="0.25"/><path d="M200 800 Q230 470 370 380 Q510 470 540 800" fill="none" stroke="#5cc8d7" stroke-width="6" stroke-dasharray="18 14"/><circle cx="370" cy="300" r="62" fill="#2b3038"/><g fill="#ff5b3a"><circle cx="250" cy="560" r="10"/><circle cx="470" cy="520" r="10"/><circle cx="330" cy="680" r="10"/><circle cx="430" cy="720" r="10"/><circle cx="370" cy="430" r="10"/></g><path d="M40 120 V60 H100 M620 60 H680 V120 M40 860 V920 H100 M620 920 H680 V860" stroke="#f2efe8" stroke-width="8" fill="none"/></svg>
+<div style="position:absolute;left:128px;top:128px;width:1000px">
+<p class="eye in">STAGE 0 · WEEK 3 · LESSONS 0.7 TO 0.8</p>
+<h1 class="in d1">Features and the Cloak</h1>
+<p class="mute in d2" style="font-size:36px;margin-top:36px;width:900px">Find points that make an image recognisable, take a quick tour of detection, then build your first real project</p>
+</div>
+<p class="foot" style="width:1000px">Computer Vision Journey · Main source: OpenCV Bootcamp</p>
+<aside>Final week of Stage 0. Lesson 0.7 is light; most of the week goes into the cloak project.</aside>
+</section>
+
+<section id="outcomes">
+<p class="eye">THIS WEEK</p>
+<h2>By the end of Stage 0 you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px">
+<div class="card in" style="width:816px"><p class="k">Explain keypoints</p><p>Say what makes a point “interesting” and how two images are matched</p></div>
+<div class="card in d1" style="width:816px"><p class="k">Run a pretrained detector</p><p>Detect faces live and see where Stage 1 and 2 will take you</p></div>
+<div class="card in d2" style="width:816px"><p class="k">Build a full pipeline</p><p>Combine background capture, HSV masks, morphology and blending in one live app</p></div>
+<div class="card in d3" style="width:816px"><p class="k">Ship a project</p><p>Record a demo, write a README, and publish it on GitHub</p></div>
+</div>
+<aside>The last two outcomes are the project. They count more than anything else this stage.</aside>
+</section>
+
+<section id="features" class="light">
+<p class="eye">LESSON 0.7 · KEYPOINTS</p>
+<h2>Good points are corners, not flat areas</h2>
+<div class="row" style="gap:24px">
+<div class="card in" style="flex:1"><h3>Flat area</h3><p>Move a small window in any direction: nothing changes. Useless for matching</p></div>
+<div class="card in d1" style="flex:1"><h3>Edge</h3><p>Changes in one direction only. You can slide along it, so it is ambiguous</p></div>
+<div class="card in d2" style="flex:1;background:#ff5b3a"><h3 style="color:#1a0b06">Corner</h3><p style="color:#1a0b06">Changes in every direction. Unique, so it can be found again in another photo</p></div>
+</div>
+<p style="margin-top:40px;font-size:32px">A <b>keypoint</b> is where it is. A <b>descriptor</b> is a short code that describes the patch around it, so the same point can be matched across images</p>
+<aside>This idea comes back in Stage 4: copy-move forgery detection matches keypoints inside the same image.</aside>
+</section>
+
+<section id="orb">
+<p class="eye">LESSON 0.7 · MATCHING</p>
+<h2>ORB finds and matches keypoints for free</h2>
+<div class="row">
+<div class="code" style="width:1060px;flex:none">
+<p>orb = cv2.ORB_create(nfeatures=<span class="s">500</span>)<br>kp1, des1 = orb.detectAndCompute(img1, <span class="f">None</span>)<br>kp2, des2 = orb.detectAndCompute(img2, <span class="f">None</span>)<br><br>bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=<span class="f">True</span>)<br>matches = sorted(bf.match(des1, des2),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;key=<span class="f">lambda</span> m: m.distance)<br><br>out = cv2.drawMatches(img1, kp1, img2, kp2,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matches[:<span class="s">40</span>], <span class="f">None</span>)</p>
+</div>
+<div class="col">
+<div class="card" style="margin-bottom:24px"><p class="k">ORB</p><p>Fast, free and patent-free. A good default</p></div>
+<div class="card"><p class="k">Alignment</p><p>With enough matches, findHomography can warp one image onto the other, which is how panoramas are stitched</p></div>
+</div>
+</div>
+<aside>Bootcamp notebook: Image Features and Alignment. Try two frames from the drone flying over the same area.</aside>
+</section>
+
+<section id="tour" class="light">
+<p class="eye">LESSON 0.7 · A LOOK AHEAD</p>
+<h2>A quick tour of what is coming</h2>
+<table class="t" style="width:1664px">
+<tr><th style="color:#1d7d8a;border-color:#c9c2b4">Bootcamp notebook</th><th style="color:#1d7d8a;border-color:#c9c2b4">What it shows</th><th style="color:#1d7d8a;border-color:#c9c2b4">Where you go deep</th></tr>
+<tr><td style="border-color:#d6cfc1"><b>Face Detection</b></td><td style="border-color:#d6cfc1">A pretrained network finds faces live</td><td style="border-color:#d6cfc1">Stage 1: how networks learn</td></tr>
+<tr><td style="border-color:#d6cfc1"><b>Object Detection</b></td><td style="border-color:#d6cfc1">Boxes and labels for many classes</td><td style="border-color:#d6cfc1">Stage 2: your own MIRSAD model</td></tr>
+<tr><td style="border-color:#d6cfc1"><b>Object Tracking</b></td><td style="border-color:#d6cfc1">Following one object across frames</td><td style="border-color:#d6cfc1">Stage 2 and 3: tracking and behaviour</td></tr>
+<tr><td style="border-color:#d6cfc1"><b>Pose Estimation</b></td><td style="border-color:#d6cfc1">Body keypoints and skeletons</td><td style="border-color:#d6cfc1">Optional, a strong idea for Stage 3</td></tr>
+</table>
+<p style="margin-top:28px;font-size:28px;color:#4a5160">Apply: run Face Detection on your webcam and draw a box on every face</p>
+<aside>Do not study these deeply yet. Run them, enjoy them, and note questions for later stages.</aside>
+</section>
+
+<section id="s8" class="hot" data-transition="fade">
+<p class="eye">LESSON 0.8 · PROJECT 0A</p>
+<h1 style="width:1500px">The Invisibility Cloak</h1>
+<p style="font-size:40px;margin-top:40px;width:1300px">Hold up a piece of cloth in one color, and the camera shows the room behind it, live</p>
+<aside>Everything you need was taught in weeks 1 and 2. This lesson is about putting it together.</aside>
+</section>
+
+<section id="pipeline">
+<p class="eye">PROJECT 0A · THE PIPELINE</p>
+<h2>Five steps, every frame</h2>
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="card in" style="flex:1"><p class="num">1</p><h3>Background</h3><p>Before you step in, save a clean shot of the empty room</p></div>
+<div class="card in d1" style="flex:1"><p class="num">2</p><h3>HSV</h3><p>Convert each new frame to HSV</p></div>
+<div class="card in d2" style="flex:1"><p class="num">3</p><h3>Mask</h3><p>inRange on the cloth color, then clean it with morphology</p></div>
+<div class="card in d3" style="flex:1"><p class="num">4</p><h3>Swap</h3><p>Cloth pixels from the background, the rest from the live frame</p></div>
+<div class="card in d3" style="flex:1;background:#ff5b3a"><p class="num" style="color:#1a0b06">5</p><h3 style="color:#1a0b06">Show and save</h3><p style="color:#1a0b06">Display it and write it to cloak.mp4</p></div>
+</div>
+<p class="mute" style="margin-top:36px">Each step is a skill from weeks 1 and 2. Nothing new, just combined</p>
+<aside>Draw this pipeline in your notebook before writing any code. It becomes the structure of your README.</aside>
+</section>
+
+<section id="build" class="light">
+<p class="eye">PROJECT 0A · THE CORE</p>
+<h2>The heart of cloak.py</h2>
+<div class="code" style="width:1664px">
+<p><span class="c"># step 1: capture the empty background (average a few frames)</span><br>bg = np.median([cap.read()[<span class="s">1</span>] <span class="f">for</span> _ <span class="f">in</span> range(<span class="s">30</span>)], axis=<span class="s">0</span>).astype(np.uint8)<br><br><span class="f">while</span> <span class="f">True</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;ok, frame = cap.read()<br>&nbsp;&nbsp;&nbsp;&nbsp;hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># step 2</span><br>&nbsp;&nbsp;&nbsp;&nbsp;mask = cv2.inRange(hsv, lower, upper)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># step 3</span><br>&nbsp;&nbsp;&nbsp;&nbsp;mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)<br>&nbsp;&nbsp;&nbsp;&nbsp;mask = cv2.dilate(mask, kernel)<br>&nbsp;&nbsp;&nbsp;&nbsp;cloak = cv2.bitwise_and(bg, bg, mask=mask)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># step 4</span><br>&nbsp;&nbsp;&nbsp;&nbsp;rest = cv2.bitwise_and(frame, frame, mask=cv2.bitwise_not(mask))<br>&nbsp;&nbsp;&nbsp;&nbsp;result = cv2.add(cloak, rest)<br>&nbsp;&nbsp;&nbsp;&nbsp;cv2.imshow(<span class="s">"cloak"</span>, result); out.write(result)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># step 5</span></p>
+</div>
+<aside>This is a skeleton, not the full file: add the camera setup, VideoWriter, quit key and release from week 2. Write it yourself first, then compare.</aside>
+</section>
+
+<section id="tune">
+<p class="eye">PROJECT 0A · MAKING IT LOOK GOOD</p>
+<h2>Five tips that make the illusion work</h2>
+<div class="row" style="flex-wrap:wrap;gap:28px">
+<div class="card" style="width:816px"><p class="k">Pick a rare color</p><p>Bright green or blue cloth that appears nowhere else in the room</p></div>
+<div class="card" style="width:816px"><p class="k">Lock the camera</p><p>Any movement after the background shot breaks the effect</p></div>
+<div class="card" style="width:816px"><p class="k">Even light</p><p>Avoid windows behind you; shadows change the cloth’s S and V</p></div>
+<div class="card" style="width:816px"><p class="k">Tune with trackbars</p><p>Six sliders for lower and upper H, S, V while watching the mask</p></div>
+<div class="card" style="width:816px"><p class="k">Soften the edge</p><p>A small dilate and blur on the mask hides the jagged border</p></div>
+</div>
+<aside>If a red cloth is all you have, remember red needs two hue ranges combined.</aside>
+</section>
+
+<section id="deliver" class="light">
+<p class="eye">PROJECT 0A · WHAT YOU SUBMIT</p>
+<h2>Done means three things on GitHub</h2>
+<div class="row">
+<div class="card in" style="flex:1"><p class="num">cloak.py</p><p style="margin-top:12px">Runs with one command, ranges at the top as named constants</p></div>
+<div class="card in d1" style="flex:1"><p class="num">demo.mp4</p><p style="margin-top:12px">15 seconds: empty room, you step in, cloth disappears</p></div>
+<div class="card in d2" style="flex:1"><p class="num">README</p><p style="margin-top:12px">The idea, the 5-step pipeline, how to run, what you learned</p></div>
+</div>
+<p style="margin-top:36px;font-size:30px">Your README is your first portfolio piece. Write it as if a recruiter reads only that page</p>
+<aside>Tick the five project steps in the roadmap as you finish them.</aside>
+</section>
+
+<section id="stage">
+<p class="eye">STAGE 0 REVIEW</p>
+<h2>What you can do now</h2>
+<table class="t" style="width:1664px">
+<tr><th>Skill</th><th>Where you learned it</th><th>Where it comes back</th></tr>
+<tr><td>Images as arrays, BGR, slicing</td><td>Week 1</td><td>Every stage</td></tr>
+<tr><td>HSV masks and morphology</td><td>Week 2</td><td>Stage 3 zones, Stage 4 forensics</td></tr>
+<tr><td>Camera loop and VideoWriter</td><td>Week 2</td><td>Stage 2 tracking, Stage 3 video</td></tr>
+<tr><td>Filters and edges</td><td>Week 2</td><td>Stage 1 convolution layers</td></tr>
+<tr><td>Keypoints and matching</td><td>Week 3</td><td>Stage 4 copy-move detection</td></tr>
+</table>
+<aside>Before Stage 1: reread your notebook summaries for all three weeks, in order.</aside>
+</section>
+
+<section id="wrap" class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, build, review</h2>
+<div class="row">
+<div class="col">
+<h3>Answer in your notebook</h3>
+<ul class="pts">
+<li>What is a keypoint, and why are corners better than edges?</li>
+<li>How are two images matched with ORB?</li>
+<li>Describe the cloak pipeline from the first frame to the last</li>
+</ul>
+</div>
+<div class="col">
+<h3>Apply this week</h3>
+<ul class="pts">
+<li>0.7 Live face detection with a box on every face</li>
+<li>0.8 Build the cloak, record the demo, publish on GitHub</li>
+<li>Review all Stage 0 notes, then start Stage 1</li>
+</ul>
+</div>
+</div>
+<aside>Next: Stage 1, how machines learn to see, with Stanford CS231n.</aside>
+</section>
+
+</div>
+<div id="bar"><a href="../index.html#m0">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>
