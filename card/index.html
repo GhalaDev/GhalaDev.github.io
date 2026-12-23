@@ -38,51 +38,50 @@ a{color:inherit;text-decoration:none}
 html[data-lang="ar"] .en{display:none!important}
 html[data-lang="en"] .ar{display:none!important}
 
-.hero{position:relative;padding:max(20px,env(safe-area-inset-top)) 24px 40px;overflow:hidden}
+.hero{position:relative;padding:max(18px,env(safe-area-inset-top)) 22px 8px;overflow:hidden}
 .clouds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
-.wrap{position:relative;max-width:480px;margin:0 auto}
+.wrap{position:relative;max-width:440px;margin:0 auto}
 .top{display:flex;justify-content:flex-end}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:13px;background:rgba(8,20,42,.35)}
 .lang button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;color:var(--muted);font-family:Plex,sans-serif;font-weight:500}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#0d1d3b}
 .lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.intro{padding-top:64px}
+.intro{padding-top:34px}
 .hi{font-size:15px;color:var(--soft)}
 h1{font-weight:600;font-size:46px;line-height:1.2;letter-spacing:-.01em;margin-top:4px}
 html[data-lang="en"] h1{font-size:44px;letter-spacing:-.02em}
 .role{margin-top:10px;color:var(--soft);font-size:16px}
 
-.quote{margin-top:44px;font-size:19px;font-weight:500}
+.quote{margin-top:30px;font-size:19px;font-weight:500}
 .box{position:relative;display:inline-block;padding:0 7px;margin-inline-end:6px}
 .box::before{content:"";position:absolute;inset:-1px 0 -3px;border:2px solid var(--acc);border-radius:3px}
 .tag{position:absolute;bottom:calc(100% + 1px);right:0;font-family:PlexMono,monospace;font-size:10.5px;font-weight:500;line-height:1;background:var(--acc);color:#0d1d3b;padding:4px 6px 3px;border-radius:3px 3px 0 0;white-space:nowrap;direction:ltr}
 html[dir="ltr"] .tag{right:auto;left:0}
 .quote small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 
-.links{display:flex;gap:10px;margin-top:30px}
-.links a{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:12px;
-  background:rgba(238,241,246,.08);border:1px solid rgba(238,241,246,.18);font-weight:500;font-size:15px;
-  transition:background .2s ease
-}
-.links a:hover{background:rgba(238,241,246,.14)}
+.bb{position:relative;border:2px solid var(--acc);border-radius:3px}
+.bb>.tag{bottom:100%;right:-2px}
+html[dir="ltr"] .bb>.tag{right:auto;left:-2px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.links a{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;font-weight:500;font-size:15px;background:rgba(127,193,255,.06);transition:background .2s ease}
+.links a:hover{background:rgba(127,193,255,.14)}
 .links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .links svg{width:17px;height:17px;flex:none}
 
-main{padding:0 24px calc(48px + env(safe-area-inset-bottom))}
-section{margin-top:40px}
-.label{display:inline-block;font-family:PlexMono,monospace;font-size:12px;font-weight:500;color:#0d1d3b;background:var(--acc);padding:4px 8px 3px;border-radius:3px;margin-bottom:14px;direction:ltr}
+main{padding:0 22px calc(36px + env(safe-area-inset-bottom))}
+section{margin-top:30px}
+.label{display:inline-block;margin-bottom:10px!important;font-family:PlexMono,monospace;font-size:12px;font-weight:500;color:#0d1d3b;background:var(--acc);padding:4px 8px 3px;border-radius:3px;margin-bottom:14px;direction:ltr}
 .about p{font-size:16.5px;color:#dbe1ea;line-height:1.85}
 
 .list{border-top:1px solid var(--line)}
-.row{padding:15px 0;border-bottom:1px solid var(--line)}
+.row{padding:11px 0;border-bottom:1px solid var(--line)}
 .row h3{font-size:17px;font-weight:600}
 .row h3 span{font-weight:400;color:var(--muted);font-size:14px;margin-inline-start:8px}
 .row p{font-size:13.5px;color:var(--soft);margin-top:2px}
 
-.certs{display:grid;gap:12px}
-.cert{display:flex;gap:16px;align-items:center;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.certs{display:grid;gap:26px;margin-top:22px}
+.cert{display:flex;gap:16px;align-items:center;padding:14px;background:rgba(127,193,255,.05)}
 .cert img{width:62px;height:auto;flex:none}
 .cert h3{font-size:15px;font-weight:600;line-height:1.45;direction:ltr;text-align:start}
 html[dir="rtl"] .cert h3{text-align:right}
@@ -90,7 +89,7 @@ html[dir="rtl"] .cert h3{text-align:right}
 .cert a{display:inline-block;margin-top:8px;font-size:13px;color:var(--acc);font-weight:500}
 .cert a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-footer{margin-top:48px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -132,11 +131,11 @@ footer{margin-top:48px;text-align:center;font-size:12.5px;color:var(--muted)}
       </p>
 
       <nav class="links">
-        <a href="https://www.linkedin.com/in/ghalasalem" target="_blank" rel="noopener">
+        <a class="bb" href="https://www.linkedin.com/in/ghalasalem" target="_blank" rel="noopener"><span class="tag">linkedin 0.99</span>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.84-1.950 3.78-1.95 4.04 0 4.86 2.5 4.86 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11z"/></svg>
           LinkedIn
         </a>
-        <a href="https://x.com/Spark1e_G" target="_blank" rel="noopener">
+        <a class="bb" href="https://x.com/Spark1e_G" target="_blank" rel="noopener"><span class="tag">x 0.99</span>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.580l11.09 14.43z"/></svg>
           <bdi dir="ltr">@Spark1e_G</bdi>
         </a>
@@ -165,7 +164,7 @@ footer{margin-top:48px;text-align:center;font-size:12.5px;color:var(--muted)}
     <section>
       <span class="label">certifications</span>
       <div class="certs">
-        <div class="cert">
+        <div class="cert bb"><span class="tag">cert · nvidia 0.99</span>
           <img src="img/badge-nca-genl.png" alt="NVIDIA NCA-GENL badge" width="62" height="64">
           <div>
             <h3>NVIDIA-Certified Associate: Generative AI LLMs</h3>
@@ -173,7 +172,7 @@ footer{margin-top:48px;text-align:center;font-size:12.5px;color:var(--muted)}
             <a href="../certs/nca-genl.pdf" target="_blank" rel="noopener"><span class="ar">عرض الشهادة</span><span class="en">View certificate</span></a>
           </div>
         </div>
-        <div class="cert">
+        <div class="cert bb"><span class="tag">cert · microsoft 0.99</span>
           <img src="img/badge-ai900.png" alt="Microsoft AI-900 badge" width="62" height="64">
           <div>
             <h3>Microsoft Certified: Azure AI Fundamentals</h3>
