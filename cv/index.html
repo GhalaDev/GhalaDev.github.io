@@ -174,6 +174,47 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
 .bot{display:flex;justify-content:space-between;margin-top:36px;padding-top:20px;border-top:1px solid var(--ln);font-size:14px;color:var(--mu)}
 .bgs{position:absolute;inset-inline-end:-30px;bottom:-70px;width:360px;opacity:.06;pointer-events:none}
 
+
+/* quizzes */
+.qzrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--sf2);border-radius:12px;padding:14px 16px;border:1px dashed var(--ln)}
+.qzrow h5{font-size:15px;color:var(--g2);margin:0}.qzrow p{margin:2px 0 0;color:var(--mu);font-size:14px}
+.qzrow .btn{margin-inline-start:auto;min-height:42px}
+.pp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 8px}
+.pp h3{font-size:20px;color:#fff;margin:4px 0 6px}.pp p{color:var(--mu);margin:0}
+.pp .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cmp{display:grid;gap:10px}
+.cmp .r{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:14px;color:var(--mu)}
+.cmp .t{height:12px;border-radius:8px;background:#ffffff10;overflow:hidden}.cmp .t i{display:block;height:100%;background:var(--mu);border-radius:8px;transition:width .6s}
+.cmp .r.af .t i{background:var(--g);box-shadow:0 0 10px var(--g)}
+.cmp b{font:600 15px 'IBM Plex Mono',monospace;color:#fff;direction:ltr;text-align:end}
+.cmp .gain{color:var(--g2);font-size:15px;margin-top:4px}
+.lock{opacity:.55}
+.qzm{position:fixed;inset:0;z-index:50;background:rgba(5,10,7,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.qzm[hidden]{display:none}
+.qzb{width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto;background:linear-gradient(180deg,var(--sf2),var(--sf));border-radius:18px;padding:26px 26px 22px;font-family:'IBM Plex Sans',sans-serif;text-align:left}
+.qzh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.qzh .k{flex:1}.qzx{background:none;border:1px solid var(--ln);color:var(--ink);border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
+.qzp{height:4px;border-radius:4px;background:#ffffff10;margin:6px 0 20px}.qzp i{display:block;height:100%;background:var(--g);border-radius:4px;transition:width .3s}
+.qzq{font-size:19px;line-height:1.5;color:#fff;margin:0 0 16px;font-weight:600}
+.qzo{display:grid;gap:10px}
+.qzo button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:500 16px 'IBM Plex Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.qzo button:hover:not([disabled]){border-color:var(--g)}
+.qzo button span{font:600 13px 'IBM Plex Mono',monospace;color:var(--mu);width:22px;flex:none}
+.qzo button.sel{border-color:var(--g);background:#7FB0691a}
+.qzo button.ok{border-color:var(--g);background:#7FB06926;color:#fff}.qzo button.ok span{color:var(--g)}
+.qzo button.no{border-color:#E07A5F;background:#E07A5F1f}.qzo button.no span{color:#E07A5F}
+.qzo button[disabled]{cursor:default}
+.qzf{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--sf);border:1px solid var(--ln2);font-size:15px;line-height:1.6}
+.qzf p{margin:0}.qzf p+p{margin-top:8px}.qzf b{color:#fff}.qzf .y{color:#E9A08C}.qzf .g{color:var(--g2)}
+.qzn{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.qzn .btn{min-height:46px}
+.qzend{text-align:center;padding:10px 0 4px}.qzend .big{font:600 54px 'IBM Plex Mono',monospace;color:#fff;line-height:1.1}.qzend .big small{font-size:24px;color:var(--mu)}
+.qzend p{color:var(--mu);margin:8px 0 0}
+.qzend[dir=rtl]{font-family:'IBM Plex Sans Arabic',sans-serif}
+.qzlist{display:grid;gap:8px;margin-top:18px;text-align:left}
+.qzlist div{display:grid;grid-template-columns:44px 44px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--sf)}
+.qzlist i{font-style:normal;font:600 13px 'IBM Plex Mono',monospace}.qzlist .y{color:var(--g)}.qzlist .n{color:#E07A5F}
+.qzlist .hd{background:none;padding:0 12px;color:var(--mu);font-size:12px}
 @media(max-width:1000px){
  .dgrid{grid-template-columns:minmax(0,1fr)}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,6 +225,8 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
  nav .lk{display:none}
 }
 @media(max-width:700px){
+ .pp{grid-template-columns:minmax(0,1fr)}
+ .qzb{padding:20px 16px 16px}.qzq{font-size:17px}
  .hero .wrap{padding-top:110px}
  .next{grid-template-columns:minmax(0,1fr)}
  .mh,.proj .grid{grid-template-columns:minmax(0,1fr)}
@@ -211,8 +254,8 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
 <div class="dash"><div class="wrap dgrid">
  <div class="card glow lvl"><h4 style="width:100%"><span>مستواك</span><span class="k" id="lvk">LEVEL 1</span></h4>
   <div class="rg"><svg viewBox="0 0 164 164"><circle cx="82" cy="82" r="72" fill="none" stroke="#ffffff10" stroke-width="10"/><circle id="arc" cx="82" cy="82" r="72" fill="none" stroke="#7FB069" stroke-width="10" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/></svg>
-  <div class="c"><b id="xp">0</b><span id="xpn">XP</span></div></div>
-  <h3 id="lvt">بذرة</h3><div class="sub">كل خطوة في درس 10 XP، وكل خطوة في مشروع 25</div>
+  <div class="c"><b id="xp">0%</b><span id="xpn">درجتك</span></div></div>
+  <h3 id="lvt">بذرة</h3><div class="sub">الدروس 50% · المشاريع 35% · الكويز النهائي 15%</div>
   <div class="ranks" id="ranks"></div></div>
  <div class="right">
   <div class="stats">
@@ -249,6 +292,8 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
 <div class="glow"><svg viewBox="0 0 24 24" fill="none" stroke="#7FB069" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>كل المصادر مجانية</div>
 <div class="glow"><svg viewBox="0 0 24 24" fill="none" stroke="#7FB069" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>تقدمك محفوظ لك وحدك</div></div>
 <div class="bot"><span>فسيلة · FASEELA</span><span id="sync">التقدم محفوظ على هذا الجهاز</span></div></div></footer>
+<div class="qzm" id="qzm" hidden><div class="qzb glow" role="dialog" aria-modal="true" aria-label="Quiz" dir="ltr" lang="en" id="qzb"></div></div>
+<script src="quiz/m0.js"></script>
 <script>
 {
 const L=(n,u,t,w)=>({n,u,t,w});
@@ -480,10 +525,16 @@ function current(){
  for(const m of M)for(const w of m.weeks)for(const l of w.ls){if(l[0]==='+')continue;if(!lDone(m,l))return{m,l}}
  return{m:M[M.length-1],l:null}}
 
-/* XP and levels */
-const XPMAX=M.reduce((a,m)=>a+lessonsOf(m).length*30+m.proj.steps.length*25,0);
-const xpNow=()=>M.reduce((a,m)=>a+keysOf(m).filter(k=>S[k]).reduce((b,k)=>b+(/-p\d+$/.test(k)?25:10),0),0);
-const LV=[['بذرة',0],['فسيلة',.2],['شتلة',.5],['شجرة',.85]].map(([n,f])=>[n,Math.round(XPMAX*f/10)*10]);
+/* the grade: lessons 50, projects 35, final quiz 15. Lesson quizzes and the before/after check add nothing */
+const QZ=window.QZ||{lessons:{},pre:{}};
+const allLessons=()=>M.flatMap(m=>lessonsOf(m).map(x=>({m,...x})));
+function grade(){const A=allLessons();
+ const ls=A.reduce((a,{m,l})=>a+['u','s','a'].filter(x=>S[m.id+'-'+l[0]+'-'+x]).length/3,0)/A.length;
+ const ps=M.reduce((a,m)=>a+m.proj.steps.filter((_,i)=>S[m.id+'-p'+i]).length/m.proj.steps.length,0)/M.length;
+ const fq=+S.fq||0;return{ls,ps,fq,tot:Math.round(ls*50+ps*35+fq*15)}}
+const LV=[['بذرة',0],['فسيلة',20],['شتلة',50],['شجرة',85]];
+const stageDone=m=>lessonsOf(m).every(({l})=>lDone(m,l));
+const allDone=()=>M.every(stageDone);
 
 function rail(sel){
  const c=current();let litIdx=STAGES.indexOf(c.m);if(litIdx<0)litIdx=STAGES.length;
@@ -509,13 +560,33 @@ function lesson(m,l){const [id,t,u,ss,sum,app]=l;const k=x=>m.id+'-'+id+'-'+x;co
  return`<details class="ls" id="l-${m.id}-${id.replace('.','_')}"><summary><span class="id">${id}</span><span class="t">${en(t)}</span>${dots}</summary><div class="body">
  <div class="step">${b('u')}<div><h5>افهمي</h5><p>${en(u)}</p>${src(ss)}</div></div>
  <div class="step">${b('s')}<div><h5>لخصي: جاوبي في دفترك</h5><ol>${sum.map(q=>`<li>${en(q)}</li>`).join('')}</ol></div></div>
- <div class="step">${b('a')}<div><h5>طبقي</h5><p>${en(app)}</p></div></div></div></details>`}
+ <div class="step">${b('a')}<div><h5>طبقي</h5><p>${en(app)}</p></div></div>${opt?'':qzRow(id)}</div></details>`}
+function qzRow(id){const q=QZ.lessons[id];
+ if(!q)return`<div class="qzrow lock"><div><h5>كويز الدرس</h5><p>ينزل مع سلايدات المرحلة</p></div></div>`;
+ const best=S['qz-'+id];
+ return`<div class="qzrow"><div><h5>كويز الدرس · ${q.length} أسئلة</h5><p>${best==null?'تدريب لك، ما يدخل في الدرجة':'أفضل نتيجة لك '+best+' من '+q.length}</p></div><button class="btn g" data-qz="lesson" data-id="${id}">${best==null?'ابدئي الكويز':'عيدي الكويز'}</button></div>`}
+function ppCard(m){const P=QZ.pre[m.id];if(!P)return'';
+ const pre=S['pre-'+m.id],post=S['post-'+m.id],ok=a=>a.filter(x=>x===0).length,n=P.length,dn=stageDone(m);
+ let body,acts;
+ if(pre&&post){const g=P.filter((_,i)=>pre[i]!==0&&post[i]===0).length;
+  body=`<div class="cmp"><div class="r"><span>قبل</span><div class="t"><i style="width:${100*ok(pre)/n}%"></i></div><b>${ok(pre)}/${n}</b></div><div class="r af"><span>بعد</span><div class="t"><i style="width:${100*ok(post)/n}%"></i></div><b>${ok(post)}/${n}</b></div><div class="gain">${g?'صرتي تعرفين '+g+(g>2&&g<11?' أسئلة':' سؤال')+' ما كنتي تعرفينها قبل المرحلة':'نفس مستواك قبل المرحلة، راجعي الأسئلة اللي فاتتك'}</div></div>`;
+  acts=`<button class="btn g" data-qz="review" data-id="${m.id}">شوفي المقارنة سؤال سؤال</button>`}
+ else if(post){body=`<p>خلصتي التقييم البعدي بدون القبلي، فما فيه مقارنة لهالمرحلة</p>`;acts=`<button class="btn g" data-qz="review" data-id="${m.id}">شوفي إجاباتك</button>`}
+ else if(pre){body=`<p>انحفظت إجاباتك القبلية. ${dn?'خلصتي دروس المرحلة، الحين وقت التقييم البعدي':'التقييم البعدي يفتح لما تخلصين كل دروس المرحلة'}</p>`;acts=dn?`<button class="btn" data-qz="post" data-id="${m.id}">ابدئي التقييم البعدي</button>`:''}
+ else{body=`<p>${n} أسئلة قبل ما تبدئين، وبعد المرحلة تحلين نفس الأسئلة وتشوفين الفرق. ما عليها درجة، ولا تشوفين الإجابات الصح لين تخلصين البعدي</p>`;
+  acts=`<button class="btn" data-qz="pre" data-id="${m.id}">ابدئي التقييم القبلي</button>${dn?`<button class="btn g" data-qz="post" data-id="${m.id}">روحي للبعدي مباشرة</button>`:''}`}
+ return`<div class="pp card glow"><div><span class="k">BEFORE · AFTER</span><h3>قبل وبعد المرحلة</h3>${pre&&post?'':body}${acts?`<div class="acts">${acts}</div>`:''}</div><div>${pre&&post?body:''}</div></div>`}
+function finalCard(){const pool=Object.values(QZ.lessons).flat().length,open=allDone(),best=S.fqn;
+ return`<div class="pp card glow${open?'':' lock'}"><div><span class="k">FINAL QUIZ · 15%</span><h3>الكويز النهائي</h3><p>${open?Math.min(30,pool)+' سؤال من كل مراحل الرحلة، وأفضل نتيجة لك تدخل في درجتك بنسبة 15%':'يفتح لما تخلصين كل دروس الرحلة، وأسئلته تنجمع من كويزات كل المراحل'}</p>
+ ${open?`<div class="acts"><button class="btn" data-qz="final" data-id="all">${best==null?'ابدئي الكويز النهائي':'عيدي الكويز النهائي'}</button></div>`:''}</div>
+ <div>${best!=null?`<div class="cmp"><div class="r af"><span>أفضل</span><div class="t"><i style="width:${100*(+S.fq||0)}%"></i></div><b>${best}</b></div></div>`:''}</div></div>`}
 
 function stage(id){const m=M.find(x=>x.id===id)||M[0];const r=m.main?R[m.main]:null;
  const el=document.getElementById('ms');
  el.innerHTML=`<div class="wrap" id="${m.id}">
  <div class="mh"><div><span class="k">${m.n==='★'?'FINAL':'STAGE '+m.n} · ${m.en.toUpperCase()}</span><h2>${m.n==='★'?'':'المرحلة '+m.n+': '}${m.t}</h2><div class="dd">${range(m)}</div><p class="goal"><b>الهدف:</b> ${en(m.goal)}</p></div>
  <div class="card glow oc"><h4>بنهاية المرحلة بتقدرين</h4><ul>${m.out.map(o=>`<li>${en(o)}</li>`).join('')}</ul></div></div>
+ ${m.id==='m5'?finalCard():ppCard(m)}
  ${r?`<div class="main glow"><div class="ico">${ico}</div><div><div class="kk">المصدر الأساسي · العمود الفقري للمرحلة</div><h3>${en(r.n)}</h3><p>${en(m.mainHow)}</p></div><a class="btn" href="${r.u}" target="_blank" rel="noopener">افتحي المصدر</a></div>`:''}
  ${m.weeks.map((w,i)=>{const dk=DECKS[m.id+'w'+(i+1)];return`<div class="wk"><div class="wkh"><h3>الأسبوع ${i+1}: ${en(w.t)}</h3><span class="d">${wkDates(m,i)}</span>${dk?`<a class="btn g" href="${dk}">سلايدات الأسبوع</a>`:`<span class="btn g" aria-disabled="true">السلايدات تجهز قبل المرحلة</span>`}</div>${w.ls.map(l=>lesson(m,l)).join('')}</div>`}).join('')}
  <div class="proj glow" id="p-${m.id}"><div class="ph"><span class="code">${m.proj.code}</span><h3>${en(m.proj.t)}</h3></div><p class="idea">${en(m.proj.idea)}</p>
@@ -526,10 +597,10 @@ function stage(id){const m=M.find(x=>x.id===id)||M[0];const r=m.main?R[m.main]:n
  rail(m.id);}
 
 function hero(){
- const xp=xpNow();let li=0;LV.forEach(([n,t],i)=>{if(xp>=t)li=i});
- const nextT=li<LV.length-1?LV[li+1][1]:XPMAX,base=LV[li][1],frac=li<LV.length-1?(xp-base)/(nextT-base):xp/XPMAX;
- document.getElementById('xp').textContent=xp;
- document.getElementById('xpn').textContent=li<LV.length-1?'NEXT '+nextT:'MAX '+XPMAX;
+ const G=grade(),xp=G.tot;let li=0;LV.forEach(([n,t],i)=>{if(xp>=t)li=i});
+ const frac=xp/100;
+ document.getElementById('xp').textContent=xp+'%';
+ document.getElementById('xpn').textContent=li<LV.length-1?LV[li+1][0]+' عند '+LV[li+1][1]+'%':'وصلتي للقمة';
  document.getElementById('lvk').textContent='LEVEL '+(li+1);
  document.getElementById('lvt').textContent=LV[li][0];
  document.getElementById('arc').setAttribute('stroke-dashoffset',452.4*(1-Math.max(.01,Math.min(1,frac))));
@@ -565,11 +636,65 @@ stage(cur);hero();
 document.getElementById('lib').innerHTML=LIB.map(([id,n,w])=>`<a class="pc" href="https://arxiv.org/abs/${id}" target="_blank" rel="noopener"><small>ورقة</small><h4>${en(n)}</h4><p>${w}</p></a>`).join('');
 addEventListener('resize',()=>rail(cur));
 
+/* quiz engine */
+const qm=document.getElementById('qzm'),qb=document.getElementById('qzb');let Z=null,lastFocus=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const prep=q=>({q:q[0],o:shuf(q[1].map((t,k)=>({t,k}))),why:q[2],ww:q[3],src:q});
+function openQz(kind,id){let list,title;
+ if(kind==='lesson'){list=QZ.lessons[id];title='Lesson '+id+' quiz'}
+ else if(kind==='final'){list=shuf(Object.values(QZ.lessons).flat()).slice(0,30);title='Final quiz'}
+ else{list=QZ.pre[id];title=(kind==='pre'?'Before':'After')+' the stage'}
+ if(!list||!list.length)return;
+ Z={kind,id,title,items:(kind==='pre'||kind==='post'?list:shuf(list)).map(prep),i:0,picks:[],shown:false};
+ lastFocus=document.activeElement;qm.hidden=false;document.body.style.overflow='hidden';drawQ()}
+function closeQz(){qm.hidden=true;document.body.style.overflow='';Z=null;stage(cur);hero();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function head(){const n=Z.items.length;return`<div class="qzh"><span class="k">${esc(Z.title.toUpperCase())} · ${Math.min(Z.i+1,n)} / ${n}</span><button class="qzx" data-qa="x" aria-label="Close">×</button></div><div class="qzp"><i style="width:${100*Z.i/n}%"></i></div>`}
+function drawQ(){const it=Z.items[Z.i],graded=Z.kind==='lesson'||Z.kind==='final',p=Z.picks[Z.i];
+ let f='';
+ if(graded&&p!=null){const ok=p===0,pk=it.src[1][p];
+  f=ok?`<div class="qzf"><p class="g"><b>Correct.</b> ${esc(it.why)}</p></div>`
+   :`<div class="qzf"><p class="y"><b>Your pick:</b> ${esc(pk)}. ${esc(it.ww[p-1])}</p><p class="g"><b>Right answer:</b> ${esc(it.src[1][0])}. ${esc(it.why)}</p></div>`}
+ const last=Z.i===Z.items.length-1;
+ qb.innerHTML=head()+`<p class="qzq">${esc(it.q)}</p><div class="qzo">${it.o.map((o,j)=>{let c='';
+   if(graded&&p!=null){if(o.k===0)c='ok';else if(o.k===p)c='no'}else if(!graded&&p===o.k)c='sel';
+   return`<button data-qa="pick" data-k="${o.k}" class="${c}" ${graded&&p!=null?'disabled':''}><span>${'ABCD'[j]}</span>${esc(o.t)}</button>`}).join('')}</div>${f}
+  <div class="qzn">${Z.i>0&&!graded?'<button class="btn g" data-qa="back">Back</button>':''}<button class="btn" data-qa="next" ${p==null?'disabled style="opacity:.4"':''}>${last?'Finish':'Next'}</button></div>`;
+ const fb=qb.querySelector(p==null?'.qzo button':'[data-qa=next]');fb&&fb.focus()}
+function finish(){const n=Z.items.length,ok=Z.picks.filter(x=>x===0).length;let html;
+ if(Z.kind==='lesson'){const k='qz-'+Z.id;S[k]=Math.max(S[k]||0,ok);save();
+  html=`<div class="qzend"><div class="big">${ok}<small> / ${n}</small></div><p>Best so far: ${S[k]} / ${n}. Practice only, it does not change your grade</p></div>`}
+ else if(Z.kind==='final'){const fr=ok/n;if(fr>(+S.fq||0)){S.fq=fr;S.fqn=ok+'/'+n}else if(S.fqn==null){S.fq=fr;S.fqn=ok+'/'+n}save();
+  html=`<div class="qzend"><div class="big">${ok}<small> / ${n}</small></div><p>Your best final quiz counts for 15% of your grade. Best: ${esc(S.fqn)}</p></div>`}
+ else{S[Z.kind+'-'+Z.id]=Z.picks.slice();save();
+  if(Z.kind==='pre')html=`<div class="qzend" dir="rtl"><div class="big" style="font-size:40px">✓</div><p>انحفظت إجاباتك. بعد ما تخلصين المرحلة تحلين نفس الأسئلة وتشوفين وش تغير</p></div>`;
+  else{closeQz();openReview(Z_id_hold);return}}
+ qb.innerHTML=`<div class="qzh"><span class="k">${esc(Z.title.toUpperCase())}</span><button class="qzx" data-qa="x" aria-label="Close">×</button></div>${html}
+  <div class="qzn" style="justify-content:center">${Z.kind==='lesson'||Z.kind==='final'?'<button class="btn g" data-qa="again">Try again</button>':''}<button class="btn" data-qa="x">Done</button></div>`;
+ qb.querySelector('[data-qa=x].btn').focus()}
+let Z_id_hold=null;
+function openReview(id){const P=QZ.pre[id],pre=S['pre-'+id],post=S['post-'+id];if(!P)return;
+ lastFocus=lastFocus||document.activeElement;qm.hidden=false;document.body.style.overflow='hidden';Z={kind:'review',id,title:'Before · after',items:[]};
+ const mk=a=>a==null?'<i>–</i>':a===0?'<i class="y">✓</i>':'<i class="n">✗</i>';
+ qb.innerHTML=`<div class="qzh"><span class="k">BEFORE · AFTER</span><button class="qzx" data-qa="x" aria-label="Close">×</button></div>
+ <div class="qzlist"><div class="hd"><span>Before</span><span>After</span><span>Question and answer</span></div>${P.map((q,i)=>`<div>${mk(pre&&pre[i])}${mk(post&&post[i])}<span><b style="color:#fff">${esc(q[0])}</b><br><span style="color:var(--g2)">${esc(q[1][0])}</span>. ${esc(q[2])}</span></div>`).join('')}</div>
+ <div class="qzn"><button class="btn" data-qa="x">Done</button></div>`;qb.querySelector('.qzx').focus()}
+qm.addEventListener('click',e=>{if(e.target===qm){closeQz();return}const b=e.target.closest('[data-qa]');if(!b||!Z)return;const a=b.dataset.qa;
+ if(a==='x'){closeQz();return}
+ if(a==='again'){const k=Z.kind,id=Z.id;openQz(k,id);return}
+ if(a==='pick'){const graded=Z.kind==='lesson'||Z.kind==='final';if(graded&&Z.picks[Z.i]!=null)return;Z.picks[Z.i]=+b.dataset.k;drawQ();return}
+ if(a==='back'){if(Z.i>0){Z.i--;drawQ()}return}
+ if(a==='next'){if(Z.picks[Z.i]==null)return;if(Z.i<Z.items.length-1){Z.i++;drawQ()}else{Z_id_hold=Z.id;finish()}}});
+addEventListener('keydown',e=>{if(qm.hidden)return;if(e.key==='Escape'){closeQz();return}
+ if(e.key==='Tab'){const f=[...qb.querySelectorAll('button:not([disabled])')];if(!f.length)return;const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+
 document.addEventListener('click',e=>{
+ const qz=e.target.closest('[data-qz]');if(qz){const k=qz.dataset.qz,id=qz.dataset.id;lastFocus=qz;if(k==='review')openReview(id);else openQz(k,id);return}
  const st=e.target.closest('[data-m]');if(st){cur=st.dataset.m;history.replaceState(null,'','#'+cur);stage(cur);document.getElementById('ms').scrollIntoView();return}
  const c=e.target.closest('.chk');if(c){const k=c.dataset.k;S[k]=!S[k];if(!S[k])delete S[k];c.setAttribute('aria-pressed',!!S[k]);
   const d=c.closest('details');if(d){const dots=d.querySelectorAll('.dots i');['u','s','a'].forEach((x,i)=>{const kk=k.replace(/-[usa]$/,'-'+x);dots[i]&&dots[i].classList.toggle('on',!!S[kk])})}
-  rail(cur);hero();save();return}
+  rail(cur);hero();save();const pp=document.querySelector('#ms .pp'),mm=M.find(x=>x.id===cur);if(pp&&mm){const h=mm.id==='m5'?finalCard():ppCard(mm);if(h)pp.outerHTML=h}return}
  const a=e.target.closest('#nowa');if(a&&a.dataset.l){e.preventDefault();const mid=a.getAttribute('href').slice(1);if(mid!==cur){cur=mid;stage(cur)}history.replaceState(null,'','#'+cur);const d=document.getElementById(a.dataset.l);if(d){d.open=true;d.scrollIntoView()}}
 });
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(M.some(m=>m.id===h)&&h!==cur){cur=h;stage(cur)}});
