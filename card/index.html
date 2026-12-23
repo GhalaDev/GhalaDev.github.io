@@ -56,23 +56,24 @@ h1{font-weight:600;font-size:44px;line-height:1.2;letter-spacing:-.01em;margin-t
 html[data-lang="en"] h1{font-size:44px;letter-spacing:-.02em}
 .role{margin-top:10px;color:var(--soft);font-size:16px}
 
-.quote{margin-top:34px;font-size:19px;font-weight:500}
+.sky-quote{max-width:460px;margin:0 auto 26px;text-align:center}
+.quote{font-size:24px;font-weight:600}
 .box{position:relative;display:inline-block;padding:0 7px;margin-inline-end:6px}
 .box::before{content:"";position:absolute;inset:-1px 0 -3px;border:1px solid var(--acc);border-radius:3px}
-.tag{position:absolute;bottom:calc(100% + 1px);right:0;font-family:PlexMono,monospace;font-size:10.5px;font-weight:500;line-height:1;background:var(--acc);color:#0d1d3b;padding:4px 6px 3px;border-radius:3px 3px 0 0;white-space:nowrap;direction:ltr}
+.tag{position:absolute;bottom:calc(100% + 1px);right:0;font-family:PlexMono,monospace;font-size:11px;font-weight:500;line-height:1;background:var(--acc);color:#0d1d3b;padding:4px 6px 3px;border-radius:3px 3px 0 0;white-space:nowrap;direction:ltr}
 html[dir="ltr"] .tag{right:auto;left:0}
 .quote small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 
 .bb{position:relative;border:1px solid var(--acc);border-radius:3px}
 .bb>.tag{bottom:100%;right:-1px}
 html[dir="ltr"] .bb>.tag{right:auto;left:-1px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:38px;text-align:start}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;text-align:start}
 .links a{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;font-weight:500;font-size:15px;background:rgba(127,193,255,.06);transition:background .2s ease}
 .links a:hover{background:rgba(127,193,255,.14)}
 .links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .links svg{width:17px;height:17px;flex:none}
 
-main{position:relative;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) 14px calc(28px + env(safe-area-inset-bottom))}
+main{position:relative;padding:max(70px,calc(env(safe-area-inset-top) + 54px)) 14px calc(28px + env(safe-area-inset-bottom))}
 .panel{max-width:460px;margin:0 auto;padding:0 20px 26px;background:rgba(5,12,28,.7);border:1px solid rgba(185,196,214,.12);border-radius:20px;box-shadow:0 20px 50px rgba(3,8,20,.45)}
 section{margin-top:30px}
 .label{display:inline-block;margin-bottom:10px!important;font-family:PlexMono,monospace;font-size:12px;font-weight:500;color:#0d1d3b;background:var(--acc);padding:4px 8px 3px;border-radius:3px;margin-bottom:14px;direction:ltr}
@@ -118,6 +119,12 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 </header>
 
 <main>
+  <div class="sky-quote">
+      <p class="quote">
+        <span class="ar"><span class="box">طموحنا<span class="tag">ambition 0.99</span></span>عنان السماء</span>
+        <span class="en">Our <span class="box">ambition<span class="tag">ambition 0.99</span></span>reaches the sky</span>
+      </p>
+  </div>
   <div class="panel">
     <div class="head">
       <div class="lang" role="group" aria-label="Language">
@@ -129,10 +136,6 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
       <h1><span class="ar">غلا سالم</span><span class="en">Ghala Salem</span></h1>
       <p class="role"><span class="ar">طالبة علوم حاسب في جامعة نجران</span><span class="en">Computer Science student at Najran University</span></p>
 
-      <p class="quote">
-        <span class="ar"><span class="box">طموحنا<span class="tag">ambition 0.99</span></span>عنان السماء<small>الأمير محمد بن سلمان</small></span>
-        <span class="en">Our <span class="box">ambition<span class="tag">ambition 0.99</span></span>reaches the sky<small>Crown Prince Mohammed bin Salman</small></span>
-      </p>
 
       <nav class="links">
         <a class="bb" href="https://www.linkedin.com/in/ghalasalem" target="_blank" rel="noopener"><span class="tag">linkedin 0.99</span>
