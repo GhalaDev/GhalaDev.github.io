@@ -4,385 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>غلا سالم · Ghala Salem</title>
-<meta name="claude:search" content="A mobile personal card page for a computer science student, opened from an NFC card. Navy and silver luxury style with a metal monogram seal, Arabic and English toggle, social links, a save contact button, interests in AI, computer vision and LLMs, and two professional certifications. Similar to a digital business card or link in bio page.">
+<meta name="claude:search" content="A mobile personal card page for a computer science student, opened from an NFC card. Dusk sky to deep navy background with soft clouds, IBM Plex type, a light blue detection box around one word of the quote, Arabic and English toggle, LinkedIn and X links, interests in AI, computer vision and LLMs, and two professional certifications. Similar to a digital business card or link in bio page.">
 <meta name="description" content="Ghala Salem · Computer Science student · AI, Computer Vision and LLMs">
-<meta name="theme-color" content="#070f22">
+<meta name="theme-color" content="#08142a">
 <meta property="og:title" content="Ghala Salem · غلا سالم">
 <meta property="og:description" content="AI · Computer Vision · LLMs">
-<meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f6f9'/%3E%3Cstop offset='.5' stop-color='%23a3adbd'/%3E%3Cstop offset='1' stop-color='%23e1e6ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b1730'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='url(%23s)' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='url(%23s)'%3EGS%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1d3b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='600' font-size='30' fill='%23eef1f6'%3EG%3C/text%3E%3Crect x='24' y='49' width='16' height='3' rx='1.5' fill='%237fc1ff'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Lama Sans";src:url(fonts/LamaSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Lama Sans";src:url(fonts/LamaSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Lama Sans";src:url(fonts/LamaSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+2190-21FF}
+@font-face{font-family:PlexMono;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
-  --ink:#050b1a;
-  --navy:#0a1630;
-  --navy-2:#10213f;
-  --line:rgba(205,214,228,.16);
-  --line-2:rgba(205,214,228,.28);
-  --silver:#cfd6e1;
-  --silver-dim:#8f9bb0;
-  --text:#e7ebf2;
-  --muted:#9aa6ba;
-  --metal:linear-gradient(115deg,#7d8798 0%,#eef1f6 22%,#a6afbf 40%,#f8f9fb 55%,#8d97a8 74%,#dfe4ec 100%);
+  --ink:#eef1f6;
+  --soft:#b9c4d6;
+  --muted:#8e9bb2;
+  --acc:#7fc1ff;
+  --line:rgba(185,196,214,.16);
+  --card:rgba(10,22,46,.45);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#08142a;-webkit-text-size-adjust:100%}
 body{
-  min-height:100vh;color:var(--text);
-  font-family:"Lama Sans",system-ui,sans-serif;font-weight:400;line-height:1.75;
-  background:
-    radial-gradient(120% 60% at 50% -10%,#1a2f57 0%,rgba(16,33,63,0) 60%),
-    radial-gradient(90% 50% at 50% 110%,#0f1d3a 0%,rgba(10,22,48,0) 70%),
-    linear-gradient(180deg,#0a1630 0%,#070f22 55%,#050b1a 100%);
-  -webkit-font-smoothing:antialiased;
-}
-/* film grain for a printed, tactile feel */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height:100vh;color:var(--ink);font-family:Plex,system-ui,sans-serif;font-size:16px;line-height:1.7;
+  background:linear-gradient(180deg,#08142a 0%,#0d1d3b 30%,#14294f 62%,#1f3a64 86%,#2a4670 100%);
+  -webkit-font-smoothing:antialiased;overflow-x:clip
 }
 a{color:inherit;text-decoration:none}
-.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom))}
-
-/* language */
 html[data-lang="ar"] .en{display:none!important}
 html[data-lang="en"] .ar{display:none!important}
-html[data-lang="en"] body{font-family:"Lama Sans",system-ui,sans-serif}
 
-.top{display:flex;justify-content:flex-end;align-items:center;padding-top:4px}
-html[dir="ltr"] .top{justify-content:flex-end}
-.lang{
-  display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:rgba(255,255,255,.03);
-  font-size:12px;letter-spacing:.04em
-}
-.lang button{
-  all:unset;cursor:pointer;padding:5px 13px;border-radius:999px;color:var(--muted);font-family:"Lama Sans",sans-serif;font-weight:500
-}
-.lang button[aria-pressed="true"]{background:var(--metal);color:#0b1730}
+.hero{position:absolute;left:0;right:0;top:0;height:640px;overflow:hidden;pointer-events:none}
+.clouds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.wrap{position:relative;max-width:440px;margin:0 auto}
+.top{display:flex;justify-content:flex-end}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:13px;background:rgba(8,20,42,.35)}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;color:var(--muted);font-family:Plex,sans-serif;font-weight:500}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#0d1d3b}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* hero */
-.hero{text-align:center;padding:26px 0 8px}
-.seal{width:128px;height:128px;margin:0 auto 22px;position:relative;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.seal svg{width:100%;height:100%;display:block}
-.seal::after{
-  content:"";position:absolute;inset:6px;border-radius:50%;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 65%);
-  background-size:300% 100%;background-position:120% 0;mix-blend-mode:soft-light;
-  animation:sheen 7s ease-in-out 1.2s infinite
-}
-@keyframes sheen{0%{background-position:120% 0}35%,100%{background-position:-60% 0}}
-@media (prefers-reduced-motion:reduce){.seal::after{animation:none}}
+.head{text-align:center;padding:22px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.head .lang{position:absolute;top:16px;left:0}
+html[dir="ltr"] .head .lang{left:auto;right:0}
+.intro{padding-top:58px}
+.hi{font-size:15px;color:var(--soft)}
+h1{font-weight:600;font-size:44px;line-height:1.2;letter-spacing:-.01em}
+html[data-lang="en"] h1{font-size:44px;letter-spacing:-.02em}
+.role{margin-top:10px;color:var(--soft);font-size:16px}
 
-.name-ar{
-  font-weight:700;font-size:38px;line-height:1.25;letter-spacing:0;
-  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent
-}
-.name-en{
-  font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:40px;line-height:1.1;letter-spacing:.01em;
-  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent
-}
-.name-sub{
-  font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:19px;color:var(--silver-dim);
-  letter-spacing:.06em;margin-top:2px;direction:ltr
-}
-.name-sub-ar{font-family:"Lama Sans",sans-serif;font-style:normal;font-size:16px;letter-spacing:0;direction:rtl;margin-top:6px}
-.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px auto 14px;max-width:240px}
-.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
-.rule b{width:6px;height:6px;transform:rotate(45deg);background:var(--metal);display:block}
-.role{font-size:15px;color:var(--silver);font-weight:500}
-.role small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.sky-quote{max-width:460px;margin:0 auto 26px;text-align:center}
+.quote{font-size:24px;font-weight:600}
+.box{position:relative;display:inline-block;padding:0 7px;margin-inline-end:6px}
+.box::before{content:"";position:absolute;inset:-1px 0 -3px;border:1px solid var(--acc);border-radius:3px}
+.tag{position:absolute;bottom:calc(100% + 1px);right:0;font-family:PlexMono,monospace;font-size:11px;font-weight:500;line-height:1;background:var(--acc);color:#0d1d3b;padding:4px 6px 3px;border-radius:3px 3px 0 0;white-space:nowrap;direction:ltr}
+html[dir="ltr"] .tag{right:auto;left:0}
+.quote small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 
-/* actions */
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 6px}
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:14px;
-  border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
-  color:var(--text);font-weight:500;font-size:15px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.25);
-  transition:transform .15s ease,border-color .2s ease,background .2s ease
-}
-.btn:active{transform:scale(.98)}
-.btn:hover{border-color:rgba(220,228,240,.45)}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.primary{
-  grid-column:1/-1;background:var(--metal);color:#0a1630;border:0;font-weight:700;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.4)
-}
+.bb{position:relative;border:1px solid var(--acc);border-radius:3px}
+.bb>.tag{bottom:100%;right:-1px}
+html[dir="ltr"] .bb>.tag{right:auto;left:-1px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;text-align:start}
+.links a{display:flex;align-items:center;justify-content:center;gap:9px;height:50px;font-weight:500;font-size:15px;background:rgba(127,193,255,.06);transition:background .2s ease}
+.links a:hover{background:rgba(127,193,255,.14)}
+.links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.links svg{width:17px;height:17px;flex:none}
 
-/* sections */
-section{margin-top:34px}
-.label{
-  display:flex;align-items:center;gap:10px;margin-bottom:14px;
-  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver-dim);font-weight:500
-}
-.label .ar{letter-spacing:0;font-size:14px;color:var(--silver)}
-.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-html[dir="rtl"] .label::after{background:linear-gradient(270deg,var(--line-2),transparent)}
-.label .num{font-family:"Cormorant",Georgia,serif;font-style:italic;font-size:17px;letter-spacing:.02em;color:var(--silver-dim);text-transform:none}
+main{position:relative;padding:max(70px,calc(env(safe-area-inset-top) + 54px)) 14px calc(28px + env(safe-area-inset-bottom))}
+.panel{max-width:460px;margin:0 auto;padding:0 20px 26px;background:rgba(5,12,28,.7);border:1px solid rgba(185,196,214,.12);border-radius:20px;box-shadow:0 20px 50px rgba(3,8,20,.45)}
+section{margin-top:30px}
+.label{display:inline-block;margin-bottom:10px!important;font-family:PlexMono,monospace;font-size:12px;font-weight:500;color:#0d1d3b;background:var(--acc);padding:4px 8px 3px;border-radius:3px;margin-bottom:14px;direction:ltr}
+.about p{font-size:16.5px;color:#dbe1ea;line-height:1.85}
 
-.panel{
-  border:1px solid var(--line);border-radius:18px;padding:18px 18px;
-  background:linear-gradient(180deg,rgba(22,40,74,.55),rgba(10,22,48,.55));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)
-}
-.bio{font-size:15.5px;color:#d6dce7}
-.bio .en{line-height:1.7}
+.list{border-top:1px solid var(--line)}
+.row{padding:11px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:17px;font-weight:600}
+.row h3 span{font-weight:400;color:var(--muted);font-size:14px;margin-inline-start:8px}
+.row p{font-size:13.5px;color:var(--soft);margin-top:2px}
 
-.interests{display:grid;gap:10px}
-.int{display:flex;gap:14px;align-items:center;padding:14px 16px}
-.int .ic{
-  width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 25%,#22365f,#0c1832);border:1px solid var(--line-2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)
-}
-.int .ic svg{width:24px;height:24px}
-.int h3{font-size:15.5px;font-weight:700;color:var(--text);line-height:1.4}
-.int h3 em{font-style:normal;font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:18px;color:var(--silver);letter-spacing:.02em;}
-.int h3 .ar + em{margin-inline-start:6px}
-.int p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:2px}
-
-.certs{display:grid;gap:12px}
-.cert{display:flex;gap:14px;align-items:center;padding:16px}
-.cert img{width:66px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-.cert .meta{flex:1;min-width:0}
-.cert .code{font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:22px;line-height:1;letter-spacing:.04em;
-  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;display:inline-block}
-.cert h3{font-size:14px;font-weight:500;color:var(--text);line-height:1.45;margin-top:6px;direction:ltr;text-align:start}
+.certs{display:grid;gap:26px;margin-top:22px}
+.cert{display:flex;gap:16px;align-items:center;padding:14px;background:rgba(127,193,255,.05)}
+.cert img{width:62px;height:auto;flex:none}
+.cert h3{font-size:15px;font-weight:600;line-height:1.45;direction:ltr;text-align:start}
 html[dir="rtl"] .cert h3{text-align:right}
-.cert .by{font-size:12.5px;color:var(--muted);margin-top:3px}
-.cert .go{
-  display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:12.5px;color:var(--silver);
-  border-bottom:1px solid var(--line-2);padding-bottom:1px
-}
-.cert .go svg{width:12px;height:12px}
-html[dir="rtl"] .cert .go svg{transform:scaleX(-1)}
+.cert .by{font-size:13px;color:var(--muted);margin-top:2px}
+.cert a{display:inline-block;margin-top:8px;font-size:13px;color:var(--acc);font-weight:500}
+.cert a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-footer{text-align:center;margin-top:40px;color:var(--silver-dim);font-size:12px}
-footer .mono{font-family:"Cormorant",Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.08em;display:block;margin-bottom:4px;color:var(--silver)}
+footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set="ar" aria-pressed="true">عربي</button>
-      <button type="button" data-set="en" aria-pressed="false">EN</button>
-    </div>
+<header class="hero">
+  <svg class="clouds" preserveAspectRatio="none" viewBox="0 0 480 600" aria-hidden="true">
+    <defs>
+      <filter id="cl" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".004 .02" numOctaves="5" seed="3"/>
+        <feColorMatrix values="0 0 0 0 .8  0 0 0 0 .84  0 0 0 0 .92  0 0 0 2.4 -1.3"/>
+      </filter>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".5"/>
+        <stop offset=".85" stop-color="#fff" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="m"><rect width="480" height="600" fill="url(#fade)"/></mask>
+    </defs>
+    <rect width="480" height="600" filter="url(#cl)" mask="url(#m)"/>
+  </svg>
+</header>
+
+<main>
+  <div class="sky-quote">
+      <p class="quote">
+        <span class="ar"><span class="box">طموحنا<span class="tag">ambition 0.99</span></span>عنان السماء</span>
+        <span class="en">Our <span class="box">ambition<span class="tag">ambition 0.99</span></span>reaches the sky</span>
+      </p>
   </div>
+  <div class="panel">
+    <div class="head">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="ar" aria-pressed="true">عربي</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    <div class="intro">
+      <h1><span class="ar">غلا سالم</span><span class="en">Ghala Salem</span></h1>
+      <p class="role"><span class="ar">طالبة علوم حاسب في جامعة نجران</span><span class="en">Computer Science student at Najran University</span></p>
 
-  <header class="hero">
-    <div class="seal" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <defs>
-          <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f6f8fb"/><stop offset=".28" stop-color="#9aa4b5"/>
-            <stop offset=".5" stop-color="#eef1f5"/><stop offset=".72" stop-color="#7f8a9c"/>
-            <stop offset="1" stop-color="#dde2ea"/>
-          </linearGradient>
-          <linearGradient id="m2" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5f6a7c"/><stop offset=".5" stop-color="#d9dee7"/><stop offset="1" stop-color="#58637a"/>
-          </linearGradient>
-          <radialGradient id="face" cx=".38" cy=".3" r=".85">
-            <stop offset="0" stop-color="#1f3561"/><stop offset=".55" stop-color="#0d1a36"/><stop offset="1" stop-color="#060d1f"/>
-          </radialGradient>
-          <filter id="brush" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency=".9 .012" numOctaves="2" seed="4" result="t"/>
-            <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0" result="w"/>
-            <feComposite in="w" in2="SourceGraphic" operator="in" result="wb"/>
-            <feBlend in="SourceGraphic" in2="wb" mode="overlay"/>
-          </filter>
-          <filter id="engrave">
-            <feOffset dy="1.2" in="SourceAlpha" result="o"/>
-            <feGaussianBlur in="o" stdDeviation=".6" result="b"/>
-            <feComposite in="SourceAlpha" in2="b" operator="out" result="inner"/>
-            <feFlood flood-color="#000" flood-opacity=".55"/>
-            <feComposite in2="inner" operator="in" result="sh"/>
-            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge>
-          </filter>
-          <path id="arcTop" d="M 40 100 A 60 60 0 0 1 160 100"/>
-          <path id="arcBot" d="M 36 100 A 64 64 0 0 0 164 100"/>
-        </defs>
-        <!-- outer silver bezel -->
-        <circle cx="100" cy="100" r="96" fill="url(#m1)" filter="url(#brush)"/>
-        <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>
-        <circle cx="100" cy="100" r="86" fill="url(#m2)"/>
-        <!-- navy enamel face -->
-        <circle cx="100" cy="100" r="83" fill="url(#face)"/>
-        <circle cx="100" cy="100" r="83" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
-        <circle cx="100" cy="100" r="74" fill="none" stroke="url(#m1)" stroke-width=".9" opacity=".75"/>
-        <!-- tick ring -->
-        <g stroke="url(#m1)" stroke-width="1" opacity=".55">
-          <line x1="100" y1="20" x2="100" y2="25"/><line x1="100" y1="175" x2="100" y2="180"/>
-          <line x1="20" y1="100" x2="25" y2="100"/><line x1="175" y1="100" x2="180" y2="100"/>
-        </g>
-        <text font-family="Cormorant, Georgia, serif" font-size="9.5" letter-spacing="3.2" fill="#aeb8c8" opacity=".85">
-          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">GHALA SALEM</textPath>
-        </text>
-        <text font-family="Cormorant, Georgia, serif" font-size="9" letter-spacing="3" fill="#aeb8c8" opacity=".7" dy="7">
-          <textPath href="#arcBot" startOffset="50%" text-anchor="middle">AI · VISION · LLM</textPath>
-        </text>
-        <!-- monogram -->
-        <text x="100" y="117" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-weight="600" font-size="58" letter-spacing="1" fill="url(#m1)" filter="url(#engrave)">GS</text>
-        <path d="M 78 128 L 122 128" stroke="url(#m1)" stroke-width=".8" opacity=".6"/>
-        <!-- top gloss -->
-        <ellipse cx="88" cy="58" rx="58" ry="26" fill="#fff" opacity=".06"/>
-      </svg>
+
+      <nav class="links">
+        <a class="bb" href="https://www.linkedin.com/in/ghalasalem" target="_blank" rel="noopener"><span class="tag">linkedin 0.99</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.84-1.950 3.78-1.95 4.04 0 4.86 2.5 4.86 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11z"/></svg>
+          LinkedIn
+        </a>
+        <a class="bb" href="https://x.com/Spark1e_G" target="_blank" rel="noopener"><span class="tag">x 0.99</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.580l11.09 14.43z"/></svg>
+          <bdi dir="ltr">@Spark1e_G</bdi>
+        </a>
+      </nav>
+    </div>
     </div>
 
-    <h1>
-      <span class="ar name-ar">غلا سالم</span>
-      <span class="en name-en">Ghala Salem</span>
-    </h1>
-    <div class="ar name-sub">Ghala Salem</div>
-    <div class="en name-sub name-sub-ar">غلا سالم</div>
+    <section class="about">
+      <span class="label">about</span>
+      <p class="ar">طالبة علوم حاسب أركّز على الذكاء الاصطناعي ورؤية الحاسب ونماذج اللغة الكبيرة، أحب أبني حلولًا عملية وأطوّر مهاراتي باستمرار من خلال المشاريع والتعلّم الذاتي</p>
+      <p class="en">Computer Science student focused on Artificial Intelligence, Computer Vision and Large Language Models. I enjoy building practical solutions and keep growing my skills through hands-on projects and self-learning</p>
+    </section>
 
-    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+    <section>
+      <span class="label">interests</span>
+      <div class="list">
+        <div class="row"><h3>AI<span class="ar">الذكاء الاصطناعي</span></h3><p class="ar">بناء تطبيقات ذكية من الفكرة حتى النشر</p><p class="en">Building intelligent apps from idea to deployment</p></div>
+        <div class="row"><h3>Computer Vision<span class="ar">رؤية الحاسب</span></h3><p class="ar">نماذج تتعرف على الصور وتكتشف ما فيها</p><p class="en">Models that recognise and detect what is in an image</p></div>
+        <div class="row"><h3>LLMs<span class="ar">نماذج اللغة الكبيرة</span></h3><p class="ar">الذكاء التوليدي واسترجاع المعرفة والمساعدات الذكية</p><p class="en">Generative AI, retrieval (RAG) and smart assistants</p></div>
+      </div>
+    </section>
 
-    <p class="role">
-      <span class="ar">طالبة علوم حاسب<small>جامعة نجران</small></span>
-      <span class="en">Computer Science Student<small>Najran University</small></span>
-    </p>
-  </header>
-
-  <nav class="actions">
-    <a class="btn" href="https://www.linkedin.com/in/ghalasalem" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.84-1.95 3.78-1.95 4.04 0 4.86 2.5 4.86 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.75-2.75-1.75 0-2.02 1.3-2.02 2.66v5.14h-4v-11z"/></svg>
-      LinkedIn
-    </a>
-    <a class="btn" href="https://x.com/Spark1e_G" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>
-      <bdi dir="ltr">@Spark1e_G</bdi>
-    </a>
-    <a class="btn primary" href="#" id="saveContact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-      <span class="ar">حفظ جهة الاتصال</span><span class="en">Save contact</span>
-    </a>
-  </nav>
-
-  <section>
-    <div class="label"><span class="num">i</span><span class="ar">نبذة</span><span class="en">About</span></div>
-    <div class="panel bio">
-      <p class="ar">طالبة علوم حاسب في جامعة نجران، أحب تحويل الأفكار إلى تطبيقات ذكاء اصطناعي تعمل فعلًا، وأميل إلى المشاريع التي تفهم الصور وتتعامل مع اللغة، وأحرص على التعلم المستمر عبر المعسكرات والشهادات الاحترافية</p>
-      <p class="en">Computer Science student at Najran University. I love turning ideas into AI applications that actually work, especially ones that understand images and language, and I keep learning through bootcamps and professional certifications</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="label"><span class="num">ii</span><span class="ar">اهتماماتي</span><span class="en">Interests</span></div>
-    <div class="interests">
-      <div class="panel int">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#d3d9e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+    <section>
+      <span class="label">certifications</span>
+      <div class="certs">
+        <div class="cert bb"><span class="tag">cert · nvidia 0.99</span>
+          <img src="img/badge-nca-genl.png" alt="NVIDIA NCA-GENL badge" width="62" height="64">
+          <div>
+            <h3>NVIDIA-Certified Associate: Generative AI LLMs</h3>
+            <div class="by"><span class="ar">NVIDIA · أكتوبر 2026</span><span class="en">NVIDIA · Oct 2026</span></div>
+            <a href="../certs/nca-genl.pdf" target="_blank" rel="noopener"><span class="ar">عرض الشهادة</span><span class="en">View certificate</span></a>
+          </div>
         </div>
-        <div>
-          <h3><span class="ar">الذكاء الاصطناعي</span><em>AI</em></h3>
-          <p class="ar">بناء تطبيقات ذكية من الفكرة حتى النشر</p>
-          <p class="en">Building intelligent apps from idea to deployment</p>
+        <div class="cert bb"><span class="tag">cert · microsoft 0.99</span>
+          <img src="img/badge-ai900.png" alt="Microsoft AI-900 badge" width="62" height="64">
+          <div>
+            <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+            <div class="by"><span class="ar">Microsoft · يناير 2026</span><span class="en">Microsoft · Jan 2026</span></div>
+            <a href="https://learn.microsoft.com/en-us/users/ghalasalem-8737/credentials/certification/azure-ai-fundamentals?tab=credentials-tab" target="_blank" rel="noopener"><span class="ar">التحقق من Microsoft</span><span class="en">Verify on Microsoft</span></a>
+          </div>
         </div>
       </div>
-      <div class="panel int">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#d3d9e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M3 4.5V3h1.5M19.5 3H21v1.5M21 19.5V21h-1.5M4.5 21H3v-1.5"/></svg>
-        </div>
-        <div>
-          <h3><span class="ar">رؤية الحاسب</span><em>Computer Vision</em></h3>
-          <p class="ar">نماذج تتعرف على الصور وتصنّفها وتكتشف ما فيها</p>
-          <p class="en">Models that recognise, classify and detect what is in an image</p>
-        </div>
-      </div>
-      <div class="panel int">
-        <div class="ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#d3d9e3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9.5L5 19.5v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
-        </div>
-        <div>
-          <h3><span class="ar">نماذج اللغة الكبيرة</span><em>LLMs</em></h3>
-          <p class="ar">الذكاء التوليدي واسترجاع المعرفة وبناء المساعدات الذكية</p>
-          <p class="en">Generative AI, retrieval (RAG) and smart assistants</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="label"><span class="num">iii</span><span class="ar">الشهادات الاحترافية</span><span class="en">Certifications</span></div>
-    <div class="certs">
-      <div class="panel cert">
-        <img src="img/badge-nca-genl.png" alt="NVIDIA NCA-GENL badge" width="66" height="68">
-        <div class="meta">
-          <span class="code">NCA-GENL</span>
-          <h3>NVIDIA-Certified Associate: Generative AI LLMs</h3>
-          <div class="by"><span class="ar">NVIDIA · أكتوبر 2026</span><span class="en">NVIDIA · Oct 2026</span></div>
-          <a class="go" href="../certs/nca-genl.pdf" target="_blank" rel="noopener">
-            <span class="ar">عرض الشهادة</span><span class="en">View certificate</span>
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="panel cert">
-        <img src="img/badge-ai900.png" alt="Microsoft AI-900 badge" width="66" height="68">
-        <div class="meta">
-          <span class="code">AI-900</span>
-          <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-          <div class="by"><span class="ar">Microsoft · يناير 2026</span><span class="en">Microsoft · Jan 2026</span></div>
-          <a class="go" href="https://learn.microsoft.com/en-us/users/ghalasalem-8737/credentials/certification/azure-ai-fundamentals?tab=credentials-tab" target="_blank" rel="noopener">
-            <span class="ar">التحقق من Microsoft</span><span class="en">Verify on Microsoft</span>
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span class="mono">GS</span>
-    <bdi dir="ltr">© 2026 Ghala Salem</bdi>
-  </footer>
-</div>
+  </div>
+</main>
 
 <script>
-(function(){
-  var html=document.documentElement;
-  function setLang(l){
-    html.setAttribute('data-lang',l);
-    html.setAttribute('lang',l);
-    html.setAttribute('dir',l==='ar'?'rtl':'ltr');
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+{
+  const html=document.documentElement;
+  const btns=document.querySelectorAll('.lang button');
+  const setLang=l=>{
+    html.dataset.lang=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
     try{localStorage.setItem('gs-lang',l)}catch(e){}
-  }
-  var q=new URLSearchParams(location.search).get('lang');
-  var saved=null;try{saved=localStorage.getItem('gs-lang')}catch(e){}
+  };
+  const q=new URLSearchParams(location.search).get('lang');
+  let saved=null;try{saved=localStorage.getItem('gs-lang')}catch(e){}
   setLang(q==='en'||q==='ar'?q:(saved||'ar'));
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
-
-  document.getElementById('saveContact').addEventListener('click',function(e){
-    e.preventDefault();
-    var v=[
-      'BEGIN:VCARD','VERSION:3.0',
-      'N;CHARSET=UTF-8:Salem;Ghala;;;',
-      'FN;CHARSET=UTF-8:Ghala Salem | غلا سالم',
-      'TITLE;CHARSET=UTF-8:Computer Science Student',
-      'ORG;CHARSET=UTF-8:Najran University',
-      'URL;type=Card:'+location.href.split('?')[0].split('#')[0],
-      'URL;type=LinkedIn:https://www.linkedin.com/in/ghalasalem',
-      'URL;type=X:https://x.com/Spark1e_G',
-      'X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/ghalasalem',
-      'X-SOCIALPROFILE;type=twitter:https://x.com/Spark1e_G',
-      'END:VCARD'
-    ].join('\r\n');
-    var blob=new Blob([v],{type:'text/vcard;charset=utf-8'});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a');a.href=url;a.download='Ghala-Salem.vcf';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url)},4000);
-  });
-})();
+  btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+}
 </script>
 </body>
 </html>
