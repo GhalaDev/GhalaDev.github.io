@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 2.3 · Training and Evaluating MERSAD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="70" y="160" width="600" height="760" rx="30" fill="#1B1B1B"/><circle cx="300" cy="380" r="70" fill="#3a3a3a"/><path d="M190 700 Q300 520 410 700Z" fill="#3a3a3a"/><rect x="200" y="290" width="210" height="440" fill="none" stroke="#FF6A1A" stroke-width="8"/><rect x="200" y="246" width="250" height="44" fill="#FF6A1A"/><text x="212" y="278" font-family="IBM Plex Mono" font-size="28" font-weight="700" fill="#0A0A0A">person 0.94</text><rect x="470" y="600" width="140" height="120" fill="none" stroke="#FFB547" stroke-width="6" stroke-dasharray="14 10"/></svg>
+<p class="eye">STAGE 2 · WEEK 3</p>
+<h1 style="width:1050px;font-size:108px">Train it, then judge it</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Fine-tuning YOLO on SARD and reading precision, recall and mAP</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Train</p><p>A YOLO model on your own dataset in Colab</p></div><div class="card in d1" style="width:816px"><p class="k">Explain</p><p>Precision, recall and the trade-off between them, in plain words</p></div><div class="card in d2" style="width:816px"><p class="k">Read</p><p>mAP50 and mAP50-95 and what each one rewards</p></div><div class="card in d3" style="width:816px"><p class="k">Compare</p><p>Your SARD model against the COCO model on the same images</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 2.3</p>
+<h1 style="width:1600px">Training and evaluating the MERSAD model</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Transfer learning from stage 1, now for boxes</p>
+<aside>Main source: Ultralytics Train, Val and Performance Metrics pages, in this order.</aside></section>
+<section>
+<p class="eye">LESSON 2.3 · TRAIN</p>
+<h2>Fine-tune on SARD</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> ultralytics <span class="f">import</span> YOLO<br>&nbsp;<br>model = YOLO(<span class="s">"yolo11n.pt"</span>)&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># start from COCO weights</span><br>model.train(data=<span class="s">"sard/data.yaml"</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;epochs=50, imgsz=960, batch=16,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;patience=10)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># stop if val stops improving</span></p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">imgsz</p><p>Bigger input keeps tiny people visible. 960 or 1280 for aerial</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">patience</p><p>Early stopping: saves time and avoids overfitting</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Colab</p><p>Turn on the GPU runtime first</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.3 · THE FOUR OUTCOMES</p>
+<h2>Every prediction falls in one box</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:386px"><p class="num">TP</p><p class="k">True positive</p><p>A real person, found</p></div><div class="card" data-step style="width:386px"><p class="num">FP</p><p class="k">False positive</p><p>A rock called a person</p></div><div class="card" data-step style="width:386px"><p class="num">FN</p><p class="k">False negative</p><p>A real person, missed</p></div><div class="card" data-step style="width:386px"><p class="num">TN</p><p class="k">True negative</p><p>Empty ground, left empty: not counted in detection</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.3 · PRECISION VS RECALL</p>
+<h2>Two questions, two numbers</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Precision = TP / (TP + FP)</h3><ul class="pts"><li style="font-size:30px">Of the boxes I drew, how many were people?</li><li style="font-size:30px">Low precision: many false alarms</li><li style="font-size:30px">Rescuers waste time on rocks</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Recall = TP / (TP + FN)</h3><ul class="pts"><li style="font-size:30px">Of the real people, how many did I find?</li><li style="font-size:30px">Low recall: missed people</li><li style="font-size:30px">For search and rescue, this is the one that costs lives</li></ul></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.3 · THE TRADE-OFF</p>
+<h2>One slider, two effects</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Lower the confidence threshold: recall goes <b>up</b>, precision goes <b>down</b></li><li>Raise it: fewer false alarms, more missed people</li><li>The precision-recall curve shows every threshold at once</li><li>For MERSAD, choose a threshold that keeps recall high, then reduce false alarms with tracking</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Your call</p><p>The right threshold depends on the cost of each mistake</p></div></div></div>
+</section>
+<section data-anim="prth">
+<p class="eye">LESSON 2.3 · SEE IT MOVE</p>
+<h2>Moving the confidence threshold</h2>
+<div class="anim"></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 2.3 · mAP</p>
+<h2>The headline number of every detection paper</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Metric</th><th style="color:#C2410C;border-color:#c9c2b4">Meaning</th><th style="color:#C2410C;border-color:#c9c2b4">Rewards</th></tr><tr data-step><td style="border-color:#d6cfc1">AP</td><td style="border-color:#d6cfc1">Area under the precision-recall curve for one class</td><td style="border-color:#d6cfc1">Good ranking of detections</td></tr><tr data-step><td style="border-color:#d6cfc1">mAP</td><td style="border-color:#d6cfc1">Average AP over all classes</td><td style="border-color:#d6cfc1">Doing well on every class</td></tr><tr data-step><td style="border-color:#d6cfc1">mAP50</td><td style="border-color:#d6cfc1">A box counts as correct if IoU ≥ 0.5</td><td style="border-color:#d6cfc1">Finding the object at all</td></tr><tr data-step><td style="border-color:#d6cfc1">mAP50-95</td><td style="border-color:#d6cfc1">Average over IoU 0.5, 0.55 … 0.95</td><td style="border-color:#d6cfc1">Tight, precise boxes</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 2.3 · EVALUATE</p>
+<h2>Score both models on the same test set</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p>sard = YOLO(<span class="s">"runs/detect/train/weights/best.pt"</span>)<br>coco = YOLO(<span class="s">"yolo11n.pt"</span>)<br>&nbsp;<br><span class="f">for</span> name, m <span class="f">in</span> [(<span class="s">"SARD"</span>, sard), (<span class="s">"COCO"</span>, coco)]:<br>&nbsp;&nbsp;&nbsp;&nbsp;r = m.val(data=<span class="s">"sard/data.yaml"</span>, split=<span class="s">"test"</span>, imgsz=960)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">print</span>(name, r.box.p, r.box.r, r.box.map50, r.box.map)</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">best.pt</p><p>The epoch with the best validation mAP</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Fair</p><p>Same images, same size, same threshold for both</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.3 · WHEN IT MISSES SMALL PEOPLE</p>
+<h2>Debug in this order</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Look</p><p>Open the missed images. Are they tiny, hidden, lying down?</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Data</p><p>Add more examples of exactly that case</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Size</p><p>Train and predict at a larger imgsz</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Model</p><p style="color:#0A0A0A">Only then try a bigger model: s or m</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Most gains come from data and image size, not from a bigger network</p>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Four traps when reading results</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Trap</th><th style="color:#C2410C;border-color:#c9c2b4">Why it misleads</th><th style="color:#C2410C;border-color:#c9c2b4">Do instead</th></tr><tr data-step><td style="border-color:#d6cfc1">Only reporting mAP50</td><td style="border-color:#d6cfc1">Hides loose boxes</td><td style="border-color:#d6cfc1">Report mAP50-95 too</td></tr><tr data-step><td style="border-color:#d6cfc1">Judging on the val set</td><td style="border-color:#d6cfc1">You tuned on it</td><td style="border-color:#d6cfc1">Final numbers on test</td></tr><tr data-step><td style="border-color:#d6cfc1">High precision alone</td><td style="border-color:#d6cfc1">Can mean many missed people</td><td style="border-color:#d6cfc1">Always show recall next to it</td></tr><tr data-step><td style="border-color:#d6cfc1">No baseline</td><td style="border-color:#d6cfc1">Numbers mean nothing alone</td><td style="border-color:#d6cfc1">Compare with the COCO model</td></tr></table>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Explain precision and recall without formulas</li><li>What is the difference between mAP50 and mAP50-95?</li><li>Which matters more for search and rescue, and why?</li><li>What would you try if the model misses small people?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>2.3 Train on SARD and compare your model with the COCO model on the same images in a table</li></ul></div></div>
+<aside>Next week: tracking, so every person keeps one ID across frames.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m2">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

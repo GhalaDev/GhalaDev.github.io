@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 3.3 · Project: Suspicious Behavior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="170" width="560" height="720" rx="16" fill="#1B1B1B"/><rect x="90" y="170" width="80" height="80" fill="#262626"/><rect x="170" y="170" width="80" height="80" fill="#262626"/><rect x="250" y="170" width="80" height="80" fill="#262626"/><rect x="330" y="170" width="80" height="80" fill="#262626"/><rect x="410" y="170" width="80" height="80" fill="#262626"/><rect x="490" y="170" width="80" height="80" fill="#262626"/><rect x="570" y="170" width="80" height="80" fill="#262626"/><rect x="90" y="250" width="80" height="80" fill="#262626"/><rect x="170" y="250" width="80" height="80" fill="#262626"/><rect x="250" y="250" width="80" height="80" fill="#262626"/><rect x="330" y="250" width="80" height="80" fill="#262626"/><rect x="410" y="250" width="80" height="80" fill="#262626"/><rect x="490" y="250" width="80" height="80" fill="#262626"/><rect x="570" y="250" width="80" height="80" fill="#262626"/><rect x="90" y="330" width="80" height="80" fill="#262626"/><rect x="170" y="330" width="80" height="80" fill="#262626"/><rect x="250" y="330" width="80" height="80" fill="#262626"/><rect x="330" y="330" width="80" height="80" fill="#262626"/><rect x="410" y="330" width="80" height="80" fill="#262626"/><rect x="490" y="330" width="80" height="80" fill="#262626"/><rect x="570" y="330" width="80" height="80" fill="#3a3a3a"/><rect x="90" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="170" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="250" y="410" width="80" height="80" fill="#3a3a3a"/><rect x="330" y="410" width="80" height="80" fill="#262626"/><rect x="410" y="410" width="80" height="80" fill="#262626"/><rect x="490" y="410" width="80" height="80" fill="#262626"/><rect x="570" y="410" width="80" height="80" fill="#262626"/><rect x="90" y="490" width="80" height="80" fill="#262626"/><rect x="170" y="490" width="80" height="80" fill="#262626"/><rect x="250" y="490" width="80" height="80" fill="#262626"/><rect x="330" y="490" width="80" height="80" fill="#262626"/><rect x="410" y="490" width="80" height="80" fill="#262626"/><rect x="490" y="490" width="80" height="80" fill="#262626"/><rect x="570" y="490" width="80" height="80" fill="#262626"/><rect x="90" y="570" width="80" height="80" fill="#262626"/><rect x="170" y="570" width="80" height="80" fill="#262626"/><rect x="250" y="570" width="80" height="80" fill="#262626"/><rect x="330" y="570" width="80" height="80" fill="#262626"/><rect x="410" y="570" width="80" height="80" fill="#262626"/><rect x="490" y="570" width="80" height="80" fill="#262626"/><rect x="570" y="570" width="80" height="80" fill="#262626"/><rect x="90" y="650" width="80" height="80" fill="#262626"/><rect x="170" y="650" width="80" height="80" fill="#262626"/><rect x="250" y="650" width="80" height="80" fill="#262626"/><rect x="330" y="650" width="80" height="80" fill="#262626"/><rect x="410" y="650" width="80" height="80" fill="#262626"/><rect x="490" y="650" width="80" height="80" fill="#262626"/><rect x="570" y="650" width="80" height="80" fill="#262626"/><rect x="90" y="730" width="80" height="80" fill="#262626"/><rect x="170" y="730" width="80" height="80" fill="#262626"/><rect x="250" y="730" width="80" height="80" fill="#262626"/><rect x="330" y="730" width="80" height="80" fill="#262626"/><rect x="410" y="730" width="80" height="80" fill="#262626"/><rect x="490" y="730" width="80" height="80" fill="#262626"/><rect x="570" y="730" width="80" height="80" fill="#262626"/><rect x="90" y="810" width="80" height="80" fill="#262626"/><rect x="170" y="810" width="80" height="80" fill="#262626"/><rect x="250" y="810" width="80" height="80" fill="#262626"/><rect x="330" y="810" width="80" height="80" fill="#262626"/><rect x="410" y="810" width="80" height="80" fill="#262626"/><rect x="490" y="810" width="80" height="80" fill="#262626"/><rect x="570" y="810" width="80" height="80" fill="#262626"/><circle cx="420" cy="420" r="170" fill="none" stroke="#FFB547" stroke-width="18"/><line x1="540" y1="540" x2="660" y2="660" stroke="#FFB547" stroke-width="30" stroke-linecap="round"/></svg>
+<p class="eye">STAGE 3 · WEEK 3</p>
+<h1 style="width:1050px;font-size:108px">A smart surveillance camera</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Project 3C: loitering and abandoned objects in one system, plus a bonus lab</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Integrate</p><p>Detection, tracking and both rules in one pipeline</p></div><div class="card in d1" style="width:816px"><p class="k">Report</p><p>Each alert with its time and a snapshot</p></div><div class="card in d2" style="width:816px"><p class="k">Evaluate</p><p>True alerts and false alarms on 6 to 8 videos</p></div><div class="card in d3" style="width:816px"><p class="k">Bonus</p><p>Measure a heart rate from a face video</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 3.5</p>
+<h1 style="width:1600px">Project: suspicious behavior</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Two rules, one system, measured honestly</p>
+<aside>Project 3C. Steps are in the project card on the roadmap.</aside></section>
+<section>
+<p class="eye">LESSON 3.5 · PIPELINE</p>
+<h2>Every frame goes through four stages</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Detect</p><p>YOLO: people and bags</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Track</p><p>ByteTrack IDs</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Rules</p><p>Loitering timer and abandoned object check</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Alerts</p><p style="color:#0A0A0A">Time, rule, ID and a snapshot</p></div></div></div>
+
+</section>
+<section class="light">
+<p class="eye">LESSON 3.5 · TEST VIDEOS</p>
+<h2>Film these at home</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Video</th><th style="color:#C2410C;border-color:#c9c2b4">What happens</th><th style="color:#C2410C;border-color:#c9c2b4">Expected alerts</th></tr><tr data-step><td style="border-color:#d6cfc1">Normal 1, 2</td><td style="border-color:#d6cfc1">People walk through</td><td style="border-color:#d6cfc1">None</td></tr><tr data-step><td style="border-color:#d6cfc1">Loiter 1, 2</td><td style="border-color:#d6cfc1">Someone waits in the zone 40+ seconds</td><td style="border-color:#d6cfc1">One loitering alert each</td></tr><tr data-step><td style="border-color:#d6cfc1">Bag 1, 2</td><td style="border-color:#d6cfc1">Someone leaves a bag and walks away</td><td style="border-color:#d6cfc1">One abandoned object alert each</td></tr><tr data-step><td style="border-color:#d6cfc1">Tricky 1, 2</td><td style="border-color:#d6cfc1">Sits next to the bag, or passes the zone slowly</td><td style="border-color:#d6cfc1">None: these test false alarms</td></tr></table>
+</section>
+<section class="light">
+<p class="eye">LESSON 3.5 · RESULTS</p>
+<h2>The table that proves your system works</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Version</th><th style="color:#C2410C;border-color:#c9c2b4">Correct</th><th style="color:#C2410C;border-color:#c9c2b4">False alarms</th><th style="color:#C2410C;border-color:#c9c2b4">Missed</th></tr><tr data-step><td style="border-color:#d6cfc1">v1 first rules</td><td style="border-color:#d6cfc1">5 / 6</td><td style="border-color:#d6cfc1">4</td><td style="border-color:#d6cfc1">1</td></tr><tr data-step><td style="border-color:#d6cfc1">v2 + feet point</td><td style="border-color:#d6cfc1">6 / 6</td><td style="border-color:#d6cfc1">2</td><td style="border-color:#d6cfc1">0</td></tr><tr data-step><td style="border-color:#d6cfc1">v3 + time window</td><td style="border-color:#d6cfc1">6 / 6</td><td style="border-color:#d6cfc1">0</td><td style="border-color:#d6cfc1">0</td></tr></table>
+<aside>Example format. Show how each change reduced false alarms.</aside></section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON +</p>
+<h1 style="width:1600px">Bonus lab: pulse from video</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Your heartbeat changes your skin color very slightly. A camera can see it</p>
+<aside>Optional. Sources: MIT Eulerian Video Magnification, pyVHR.</aside></section>
+<section>
+<p class="eye">BONUS · HOW IT WORKS</p>
+<h2>Remote photoplethysmography</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Each heartbeat pushes blood into the face, skin gets slightly more red, less green</li><li>Average the green channel over the forehead for 20 seconds</li><li>The signal rises and falls with the pulse</li><li>Find its main frequency with an FFT: 1.2 Hz = 72 beats per minute</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Link to stage 4</p><p>Deepfake faces often lack a natural pulse signal</p></div><div class="card" style="margin-bottom:24px"><p class="k">Keep still</p><p>Good light, no talking</p></div></div></div>
+</section>
+<section>
+<p class="eye">BONUS · CODE</p>
+<h2>From green values to beats per minute</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> numpy <span class="f">as</span> np<br>&nbsp;<br>g = np.array(green_means)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># one value per frame</span><br>g = (g - g.mean()) / g.std()<br>f = np.fft.rfftfreq(len(g), d=1 / fps)<br>p = np.abs(np.fft.rfft(g))<br>band = (f &gt; 0.7) &amp; (f &lt; 3.0)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># 42 to 180 bpm</span><br><span class="f">print</span>(<span class="s">"bpm:"</span>, 60 * f[band][p[band].argmax()])</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">band</p><p>Ignore frequencies a heart cannot have</p></div></div></div>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>How did you reduce false alarms?</li><li>Which video was the hardest, and why?</li><li>What would break your system in a real mall?</li><li>Bonus: why would a fake face have no normal pulse?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>3.5 Finish project 3C: system code, alerts table and demo video</li><li>+ Optional: measure your pulse from a 20 second face video</li></ul></div></div>
+<aside>Do the after-stage check on the roadmap. Next stage: the digital detective, image and video forensics.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m3">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

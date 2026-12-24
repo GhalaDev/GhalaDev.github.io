@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 1.1 · From Pixels to Predictions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><g stroke="#FFB547" stroke-width="3" opacity=".55"><line x1="120" y1="200" x2="370" y2="260"/><line x1="120" y1="200" x2="370" y2="470"/><line x1="120" y1="200" x2="370" y2="680"/><line x1="120" y1="380" x2="370" y2="260"/><line x1="120" y1="380" x2="370" y2="470"/><line x1="120" y1="380" x2="370" y2="680"/><line x1="120" y1="560" x2="370" y2="260"/><line x1="120" y1="560" x2="370" y2="470"/><line x1="120" y1="560" x2="370" y2="680"/><line x1="120" y1="740" x2="370" y2="260"/><line x1="120" y1="740" x2="370" y2="470"/><line x1="120" y1="740" x2="370" y2="680"/><line x1="370" y1="260" x2="620" y2="380"/><line x1="370" y1="260" x2="620" y2="560"/><line x1="370" y1="470" x2="620" y2="380"/><line x1="370" y1="470" x2="620" y2="560"/><line x1="370" y1="680" x2="620" y2="380"/><line x1="370" y1="680" x2="620" y2="560"/></g><circle cx="120" cy="200" r="38" fill="#262626"/><circle cx="120" cy="380" r="38" fill="#262626"/><circle cx="120" cy="560" r="38" fill="#262626"/><circle cx="120" cy="740" r="38" fill="#262626"/><circle cx="370" cy="260" r="38" fill="#FFB547"/><circle cx="370" cy="470" r="38" fill="#FFB547"/><circle cx="370" cy="680" r="38" fill="#FFB547"/><circle cx="620" cy="380" r="38" fill="#FF6A1A"/><circle cx="620" cy="560" r="38" fill="#FF6A1A"/></svg>
+<p class="eye">STAGE 1 · WEEK 1</p>
+<h1 style="width:1050px;font-size:108px">From pixels to predictions</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Image classification, loss functions and how a model improves itself</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Explain</p><p>Why classifying images is hard for a computer, and what a data-driven approach means</p></div><div class="card in d1" style="width:816px"><p class="k">Compare</p><p>Nearest neighbor and linear classifiers, and when each one breaks</p></div><div class="card in d2" style="width:816px"><p class="k">Measure</p><p>How wrong a model is with SVM loss and softmax cross-entropy</p></div><div class="card in d3" style="width:816px"><p class="k">Optimize</p><p>Walk downhill with gradient descent and pick a sane learning rate</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 1.1</p>
+<h1 style="width:1600px">Image classification</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Give the model an image, get back one label from a fixed list</p>
+<aside>Main source: CS231n Lecture 2. Notes: cs231n.github.io, Image Classification.</aside></section>
+<section>
+<p class="eye">LESSON 1.1 · THE PROBLEM</p>
+<h2>The computer sees 150,528 numbers, not a cat</h2>
+<div class="row"><div class="col"><ul class="pts"><li>A 224×224 color image is <b>224 × 224 × 3 = 150,528</b> numbers</li><li>Change the light and <b>every</b> number changes, but it is still a cat</li><li>The label must survive viewpoint, scale, occlusion, background clutter and deformation</li><li>Nobody can write these rules by hand</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Semantic gap</p><p>The distance between raw pixel values and the meaning a human sees</p></div><div class="card" style="margin-bottom:24px"><p class="k">So instead</p><p>We show the model many labeled examples and let it learn the rule</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.1 · DATA-DRIVEN APPROACH</p>
+<h2>Learn the rule from examples</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">1. Collect</p><p>Images with labels, like CIFAR-10: 60,000 images in 10 classes</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">2. Train</p><p>A function that maps each image to its label</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">3. Evaluate</p><p>On images the model has never seen</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Predict</p><p style="color:#0A0A0A">A label for any new image</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Two functions: train(images, labels) returns a model, predict(model, image) returns a label</p>
+</section>
+<section>
+<p class="eye">LESSON 1.1 · NEAREST NEIGHBOR</p>
+<h2>kNN: copy the label of the closest images</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">How it works</h3><ul class="pts"><li style="font-size:30px">Train = memorize every image</li><li style="font-size:30px">Predict = find the k most similar images by L1 or L2 distance</li><li style="font-size:30px">Vote on their labels</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Why nobody uses it on pixels</h3><ul class="pts"><li style="font-size:30px">Training is instant but prediction is slow: it compares with everything</li><li style="font-size:30px">Pixel distance measures color layout, not meaning</li><li style="font-size:30px">A shifted image can look "far" from itself</li></ul></div></div>
+</section>
+<section data-anim="knn">
+<p class="eye">LESSON 1.1 · SEE IT MOVE</p>
+<h2>Voting with the k nearest neighbors</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 1.1 · CODE</p>
+<h2>L1 distance in NumPy</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> numpy <span class="f">as</span> np<br>&nbsp;<br><span class="f">def</span> predict(Xtr, ytr, x, k=5):<br>&nbsp;&nbsp;&nbsp;&nbsp;d = np.abs(Xtr - x).sum(axis=1)&nbsp;&nbsp;<span class="c"># L1 to every train image</span><br>&nbsp;&nbsp;&nbsp;&nbsp;idx = np.argsort(d)[:k]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># the k closest</span><br>&nbsp;&nbsp;&nbsp;&nbsp;votes = np.bincount(ytr[idx])<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">return</span> votes.argmax()</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Xtr</p><p>All training images flattened: shape (N, 3072) for CIFAR-10</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">k</p><p>A hyperparameter: chosen on validation data, never on the test set</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 1.1 · SPLITTING DATA</p>
+<h2>Train, validation, test: three jobs</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Split</th><th style="color:#C2410C;border-color:#c9c2b4">Used for</th><th style="color:#C2410C;border-color:#c9c2b4">Rule</th></tr><tr data-step><td style="border-color:#d6cfc1">Train</td><td style="border-color:#d6cfc1">Fitting the model weights</td><td style="border-color:#d6cfc1">The model sees it many times</td></tr><tr data-step><td style="border-color:#d6cfc1">Validation</td><td style="border-color:#d6cfc1">Choosing hyperparameters like k or learning rate</td><td style="border-color:#d6cfc1">Tune on this, not on test</td></tr><tr data-step><td style="border-color:#d6cfc1">Test</td><td style="border-color:#d6cfc1">One final honest score</td><td style="border-color:#d6cfc1">Touch it once, at the very end</td></tr><tr data-step><td style="border-color:#d6cfc1">Cross-validation</td><td style="border-color:#d6cfc1">Small datasets: rotate the validation fold</td><td style="border-color:#d6cfc1">More reliable, more compute</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 1.1 · LINEAR CLASSIFIER</p>
+<h2>One weight template per class</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">f(x, W) = W·x + b</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">x</p><p>The image as a column: 3072 numbers</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">W</p><p>Weights, shape (10, 3072): one row per class</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">b</p><p>Bias: 10 numbers, one per class</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">f</p><p>Ten scores. The highest one wins</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">one row of W</p><p>Looks like a blurry average picture of that class</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">limit</p><p>One template per class cannot learn two different looks</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 1.2</p>
+<h1 style="width:1600px">Loss and optimization</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">A number that says how bad the weights are, and a way to make it smaller</p>
+<aside>Main source: CS231n Lecture 3. Notes: Linear Classification and Optimization.</aside></section>
+<section>
+<p class="eye">LESSON 1.2 · SVM LOSS</p>
+<h2>Hinge loss: the right class must win by a margin</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">L_i = Σ max(0, s_j − s_y + 1)</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">s_y</p><p>Score of the correct class</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">s_j</p><p>Score of each wrong class</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">+1</p><p>The safety margin</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0</p><p>Loss when the correct class already wins by 1 or more</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">total</p><p>Average over all images, plus regularization</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">meaning</p><p>Only wrong classes that come close are punished</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.2 · SOFTMAX</p>
+<h2>Turn scores into probabilities</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">L_i = −log( e^s_y / Σ e^s_j )</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">e^s</p><p>Makes every score positive</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">divide by sum</p><p>Probabilities that add up to 1</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">−log</p><p>High loss when the correct class gets low probability</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">at start</p><p>With 10 classes the loss is about log(10) ≈ 2.3: a quick sanity check</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">vs SVM</p><p>Softmax is never fully satisfied, SVM stops at the margin</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">name</p><p>Also called cross-entropy loss</p></div></div>
+</section>
+<section data-anim="softmax">
+<p class="eye">LESSON 1.2 · SEE IT MOVE</p>
+<h2>From scores to probabilities</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 1.2 · REGULARIZATION</p>
+<h2>Prefer simple weights</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Loss = data loss + <b>λ · R(W)</b></li><li>L2 regularization: R(W) = sum of squared weights, spreads weight over many pixels</li><li>It fights overfitting: fitting the training set too perfectly</li><li>λ is another hyperparameter, tuned on validation</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Occam</p><p>Among weights that fit, choose the simplest</p></div><div class="card" style="margin-bottom:24px"><p class="k">Sign of trouble</p><p>Train accuracy high, validation accuracy low</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.2 · GRADIENT DESCENT</p>
+<h2>Walk downhill on the loss</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Compute loss</p><p>On a mini-batch of 32 to 256 images</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Compute gradient</p><p>The slope of the loss for every weight</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Step</p><p>W = W − learning_rate × gradient</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Repeat</p><p style="color:#0A0A0A">Thousands of times until the loss stops falling</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">The gradient points uphill, so we step the opposite way. Mini-batches make each step cheap: this is SGD</p>
+</section>
+<section data-anim="gd">
+<p class="eye">LESSON 1.2 · SEE IT MOVE</p>
+<h2>Gradient descent, one step per press</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 1.2 · LEARNING RATE</p>
+<h2>The most important hyperparameter</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Too small</h3><ul class="pts"><li style="font-size:30px">Loss falls very slowly</li><li style="font-size:30px">Wastes hours of training</li><li style="font-size:30px">Can get stuck early</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Too large</h3><ul class="pts"><li style="font-size:30px">Loss jumps around or explodes to NaN</li><li style="font-size:30px">The model never settles</li><li style="font-size:30px">Fix: divide it by 10 and try again</li></ul></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Four mistakes everyone makes this week</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Symptom</th><th style="color:#C2410C;border-color:#c9c2b4">Cause</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr data-step><td style="border-color:#d6cfc1">Great test score after tuning</td><td style="border-color:#d6cfc1">You tuned on the test set</td><td style="border-color:#d6cfc1">Tune on validation only</td></tr><tr data-step><td style="border-color:#d6cfc1">Loss is NaN</td><td style="border-color:#d6cfc1">Learning rate too large</td><td style="border-color:#d6cfc1">Lower it by 10×</td></tr><tr data-step><td style="border-color:#d6cfc1">First loss is not ≈ 2.3 with 10 classes</td><td style="border-color:#d6cfc1">Bug in the loss or the data</td><td style="border-color:#d6cfc1">Check before training</td></tr><tr data-step><td style="border-color:#d6cfc1">kNN is very slow</td><td style="border-color:#d6cfc1">It compares with every train image</td><td style="border-color:#d6cfc1">Expected: it is a teaching tool</td></tr></table>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Why is image classification hard for a computer?</li><li>How does kNN predict, and why is it bad on pixels?</li><li>What does SVM loss punish, and what does softmax output?</li><li>What happens with a learning rate that is too big?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>1.1 Run kNN on a small CIFAR-10 subset in Colab and record the accuracy for k = 1, 5, 10</li><li>1.2 Plot the loss of a linear model falling with NumPy gradient descent</li></ul></div></div>
+<aside>Tick each step in the roadmap. Next week: backpropagation and convolutional networks.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

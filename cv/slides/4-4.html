@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 4.4 · Project: Athar Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="110" y="200" width="440" height="90" rx="18" fill="#262626"/><rect x="150" y="320" width="440" height="90" rx="18" fill="#3a3a3a"/><rect x="190" y="440" width="440" height="90" rx="18" fill="#FFB547"/><rect x="230" y="560" width="440" height="90" rx="18" fill="#FF6A1A"/><rect x="270" y="680" width="440" height="90" rx="18" fill="#262626"/><path d="M60 250 V780" stroke="#FFB547" stroke-width="5" stroke-dasharray="10 10"/></svg>
+<p class="eye">STAGE 4 · WEEK 4</p>
+<h1 style="width:1050px;font-size:108px">مختبر أثر · Athar Lab</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Project 4A: one upload, every forensic test, one evidence report</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Build</p><p>A web app with Gradio or Streamlit</p></div><div class="card in d1" style="width:816px"><p class="k">Combine</p><p>ELA, EXIF, copy-move and AI detection in tabs</p></div><div class="card in d2" style="width:816px"><p class="k">Report</p><p>Evidence with honest confidence, not a single fake or real label</p></div><div class="card in d3" style="width:816px"><p class="k">Share</p><p>A five-image challenge pack for the club</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 4.5</p>
+<h1 style="width:1600px">Project: Athar Lab</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Every tool from this stage, working together</p>
+<aside>Project 4A. Steps are in the project card on the roadmap.</aside></section>
+<section>
+<p class="eye">LESSON 4.5 · THE LAB</p>
+<h2>One image in, one report out</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Upload</p><p>Image file</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Tests</p><p>ELA, EXIF, copy-move, AI score</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Evidence</p><p>Each test: what it found and how sure</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Report</p><p style="color:#0A0A0A">Summary with all findings</p></div></div></div>
+
+</section>
+<section>
+<p class="eye">LESSON 4.5 · CODE</p>
+<h2>A Gradio skeleton</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> gradio <span class="f">as</span> gr<br>&nbsp;<br><span class="f">def</span> analyze(path):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">return</span> ela(path), exif_table(path), copy_move(path), ai_score(path)<br>&nbsp;<br>gr.Interface(analyze, gr.Image(type=<span class="s">"filepath"</span>),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [gr.Image(label=<span class="s">"ELA"</span>), gr.JSON(label=<span class="s">"EXIF"</span>),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gr.Image(label=<span class="s">"Copy-move"</span>), gr.Label(label=<span class="s">"AI-generated"</span>)],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; title=<span class="s">"Athar Lab"</span>).launch()</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Your functions</p><p>Reuse the code from lessons 4.1 to 4.3</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Free hosting</p><p>Hugging Face Spaces runs Gradio apps</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 4.5 · WRITING THE REPORT</p>
+<h2>Honest wording for each finding</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Finding</th><th style="color:#C2410C;border-color:#c9c2b4">Say</th><th style="color:#C2410C;border-color:#c9c2b4">Never say</th></tr><tr data-step><td style="border-color:#d6cfc1">ELA bright on one face</td><td style="border-color:#d6cfc1">"Region shows a different compression level"</td><td style="border-color:#d6cfc1">"The face was edited"</td></tr><tr data-step><td style="border-color:#d6cfc1">No EXIF</td><td style="border-color:#d6cfc1">"Metadata removed, origin unknown"</td><td style="border-color:#d6cfc1">"The image is fake"</td></tr><tr data-step><td style="border-color:#d6cfc1">Clone lines found</td><td style="border-color:#d6cfc1">"Regions A and B are near-identical copies"</td><td style="border-color:#d6cfc1">"Proven forgery" from one tool</td></tr><tr data-step><td style="border-color:#d6cfc1">AI score 0.91</td><td style="border-color:#d6cfc1">"Detector rates it likely generated"</td><td style="border-color:#d6cfc1">"100% AI"</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 4.5 · CLUB CHALLENGE</p>
+<h2>Turn the lab into an event</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Prepare 5 images: some real, some edited, one generated</li><li>Participants use the lab and write what they found</li><li>Score by correct findings and clear reasoning</li><li>Keep the answer key private until the end</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Ownership</p><p>Use images you made or have the rights to</p></div></div></div>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Which tool was the strongest, and when does each one fail?</li><li>Why should a report never rely on one test?</li><li>How did you word uncertain findings?</li><li>What would you add with one more month?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>4.5 Finish project 4A: working lab, sample report and the club challenge pack</li></ul></div></div>
+<aside>Do the after-stage check on the roadmap. Next: the capstone, البيّنة · EVIDENCE.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m4">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

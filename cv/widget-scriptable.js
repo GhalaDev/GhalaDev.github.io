@@ -4,12 +4,12 @@
 
 const SITE = "https://ghaladev.github.io/cv/";
 const STAGES = [
-  ["0", "Image foundations", "2026-12-30", 3, [["0.1", "Reading and showing images"], ["0.2", "Basic image manipulation"], ["0.3", "Annotation and enhancement"], ["0.4", "Color spaces and masks"], ["0.5", "Camera and video writing"], ["0.6", "Filters and edge detection"], ["0.7", "Features and the CV tour"], ["0.8", "Project: invisibility cloak"]]],
-  ["1", "Deep learning for vision", "2027-01-20", 4, [["1.1", "Image classification"], ["1.2", "Loss and optimization"], ["1.3", "Backprop and neural nets"], ["1.4", "Convolutional networks"], ["1.5", "Training neural networks"], ["1.6", "CNN architectures"], ["1.7", "Project: camera fingerprint"]]],
-  ["2", "Detection and tracking", "2027-02-17", 5, [["2.1", "Detection and YOLO"], ["2.2", "Search and rescue data"], ["2.3", "Train and evaluate Mersad"], ["2.4", "Tracking with stable IDs"], ["2.5", "Project: hack your model"]]],
-  ["3", "Video understanding", "2027-03-24", 3, [["3.1", "Background subtraction"], ["3.2", "Optical flow"], ["3.3", "Loitering in a zone"], ["3.4", "Abandoned object"], ["3.5", "Project: suspicious behavior"]]],
-  ["4", "Image and video forensics", "2027-04-14", 4, [["4.1", "Compression and metadata"], ["4.2", "Copy-move detection"], ["4.3", "AI-generated images"], ["4.4", "Deepfake video"], ["4.5", "Project: Athar forensic lab"]]],
-  ["★", "Capstone: Evidence", "2027-05-12", 3, [["5.1", "System design"], ["5.2", "Connecting the modules"], ["5.3", "Report and launch"]]],
+  ["0", "Image foundations", "2027-01-20", 3, [["0.1", "Reading and showing images"], ["0.2", "Basic image manipulation"], ["0.3", "Annotation and enhancement"], ["0.4", "Color spaces and masks"], ["0.5", "Camera and video writing"], ["0.6", "Filters and edge detection"], ["0.7", "Features and the CV tour"], ["0.8", "Project: invisibility cloak"]]],
+  ["1", "Deep learning for vision", "2027-02-10", 4, [["1.1", "Image classification"], ["1.2", "Loss and optimization"], ["1.3", "Backprop and neural nets"], ["1.4", "Convolutional networks"], ["1.5", "Training neural networks"], ["1.6", "CNN architectures"], ["1.7", "Project: camera fingerprint"]]],
+  ["2", "Detection and tracking", "2027-03-10", 5, [["2.1", "Detection and YOLO"], ["2.2", "Search and rescue data"], ["2.3", "Train and evaluate Mersad"], ["2.4", "Tracking with stable IDs"], ["2.5", "Project: hack your model"]]],
+  ["3", "Video understanding", "2027-04-14", 3, [["3.1", "Background subtraction"], ["3.2", "Optical flow"], ["3.3", "Loitering in a zone"], ["3.4", "Abandoned object"], ["3.5", "Project: suspicious behavior"]]],
+  ["4", "Image and video forensics", "2027-05-05", 4, [["4.1", "Compression and metadata"], ["4.2", "Copy-move detection"], ["4.3", "AI-generated images"], ["4.4", "Deepfake video"], ["4.5", "Project: Athar forensic lab"]]],
+  ["★", "Capstone: Evidence", "2027-06-02", 3, [["5.1", "System design"], ["5.2", "Connecting the modules"], ["5.3", "Report and launch"]]],
 ];
 const DECKS = { "0.1": "0-1", "0.2": "0-1", "0.3": "0-1", "0.4": "0-2", "0.5": "0-2", "0.6": "0-2", "0.7": "0-3", "0.8": "0-3" };
 

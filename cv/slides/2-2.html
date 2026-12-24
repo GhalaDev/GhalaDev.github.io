@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 2.2 · Building a Search and Rescue Dataset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="170" width="560" height="720" rx="16" fill="#1B1B1B"/><rect x="90" y="170" width="80" height="80" fill="#262626"/><rect x="170" y="170" width="80" height="80" fill="#262626"/><rect x="250" y="170" width="80" height="80" fill="#262626"/><rect x="330" y="170" width="80" height="80" fill="#262626"/><rect x="410" y="170" width="80" height="80" fill="#262626"/><rect x="490" y="170" width="80" height="80" fill="#262626"/><rect x="570" y="170" width="80" height="80" fill="#262626"/><rect x="90" y="250" width="80" height="80" fill="#262626"/><rect x="170" y="250" width="80" height="80" fill="#262626"/><rect x="250" y="250" width="80" height="80" fill="#262626"/><rect x="330" y="250" width="80" height="80" fill="#262626"/><rect x="410" y="250" width="80" height="80" fill="#262626"/><rect x="490" y="250" width="80" height="80" fill="#262626"/><rect x="570" y="250" width="80" height="80" fill="#262626"/><rect x="90" y="330" width="80" height="80" fill="#262626"/><rect x="170" y="330" width="80" height="80" fill="#262626"/><rect x="250" y="330" width="80" height="80" fill="#262626"/><rect x="330" y="330" width="80" height="80" fill="#262626"/><rect x="410" y="330" width="80" height="80" fill="#262626"/><rect x="490" y="330" width="80" height="80" fill="#262626"/><rect x="570" y="330" width="80" height="80" fill="#3a3a3a"/><rect x="90" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="170" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="250" y="410" width="80" height="80" fill="#3a3a3a"/><rect x="330" y="410" width="80" height="80" fill="#262626"/><rect x="410" y="410" width="80" height="80" fill="#262626"/><rect x="490" y="410" width="80" height="80" fill="#262626"/><rect x="570" y="410" width="80" height="80" fill="#262626"/><rect x="90" y="490" width="80" height="80" fill="#262626"/><rect x="170" y="490" width="80" height="80" fill="#262626"/><rect x="250" y="490" width="80" height="80" fill="#262626"/><rect x="330" y="490" width="80" height="80" fill="#262626"/><rect x="410" y="490" width="80" height="80" fill="#262626"/><rect x="490" y="490" width="80" height="80" fill="#262626"/><rect x="570" y="490" width="80" height="80" fill="#262626"/><rect x="90" y="570" width="80" height="80" fill="#262626"/><rect x="170" y="570" width="80" height="80" fill="#262626"/><rect x="250" y="570" width="80" height="80" fill="#262626"/><rect x="330" y="570" width="80" height="80" fill="#262626"/><rect x="410" y="570" width="80" height="80" fill="#262626"/><rect x="490" y="570" width="80" height="80" fill="#262626"/><rect x="570" y="570" width="80" height="80" fill="#262626"/><rect x="90" y="650" width="80" height="80" fill="#262626"/><rect x="170" y="650" width="80" height="80" fill="#262626"/><rect x="250" y="650" width="80" height="80" fill="#262626"/><rect x="330" y="650" width="80" height="80" fill="#262626"/><rect x="410" y="650" width="80" height="80" fill="#262626"/><rect x="490" y="650" width="80" height="80" fill="#262626"/><rect x="570" y="650" width="80" height="80" fill="#262626"/><rect x="90" y="730" width="80" height="80" fill="#262626"/><rect x="170" y="730" width="80" height="80" fill="#262626"/><rect x="250" y="730" width="80" height="80" fill="#262626"/><rect x="330" y="730" width="80" height="80" fill="#262626"/><rect x="410" y="730" width="80" height="80" fill="#262626"/><rect x="490" y="730" width="80" height="80" fill="#262626"/><rect x="570" y="730" width="80" height="80" fill="#262626"/><rect x="90" y="810" width="80" height="80" fill="#262626"/><rect x="170" y="810" width="80" height="80" fill="#262626"/><rect x="250" y="810" width="80" height="80" fill="#262626"/><rect x="330" y="810" width="80" height="80" fill="#262626"/><rect x="410" y="810" width="80" height="80" fill="#262626"/><rect x="490" y="810" width="80" height="80" fill="#262626"/><rect x="570" y="810" width="80" height="80" fill="#262626"/><circle cx="420" cy="420" r="170" fill="none" stroke="#FFB547" stroke-width="18"/><line x1="540" y1="540" x2="660" y2="660" stroke="#FFB547" stroke-width="30" stroke-linecap="round"/></svg>
+<p class="eye">STAGE 2 · WEEK 2</p>
+<h1 style="width:1050px;font-size:108px">Data is the model</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Label formats, aerial images and preparing the SARD dataset for YOLO</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Read</p><p>A YOLO label file line by line</p></div><div class="card in d1" style="width:816px"><p class="k">Organize</p><p>A dataset folder and a data.yaml that Ultralytics accepts</p></div><div class="card in d2" style="width:816px"><p class="k">Split</p><p>Train, validation and test correctly, without leakage</p></div><div class="card in d3" style="width:816px"><p class="k">Inspect</p><p>Your labels by eye before you waste hours training</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 2.2</p>
+<h1 style="width:1600px">Preparing search and rescue data</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">A model can only learn what the labels teach it</p>
+<aside>Main source: Ultralytics Detection Datasets page. Data: SARD. Extra data: Roboflow Universe.</aside></section>
+<section>
+<p class="eye">LESSON 2.2 · YOLO LABEL FORMAT</p>
+<h2>One text file per image, one line per object</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">0  0.512  0.334  0.041  0.087</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0</p><p>Class id: 0 = person</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.512</p><p>Box center x, divided by image width</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.334</p><p>Box center y, divided by image height</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.041</p><p>Box width, divided by image width</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.087</p><p>Box height, divided by image height</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">no objects</p><p>An empty .txt file, still needed</p></div></div>
+</section>
+<section data-anim="label">
+<p class="eye">LESSON 2.2 · SEE IT MOVE</p>
+<h2>From pixel corners to a YOLO line</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 2.2 · FOLDERS</p>
+<h2>The layout Ultralytics expects</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p style="font-size:21px">sard/<br>&nbsp;&nbsp;images/train/&nbsp;&nbsp;img_0001.jpg ...<br>&nbsp;&nbsp;images/val/<br>&nbsp;&nbsp;images/test/<br>&nbsp;&nbsp;labels/train/&nbsp;&nbsp;img_0001.txt ...<br>&nbsp;&nbsp;labels/val/<br>&nbsp;&nbsp;labels/test/<br>&nbsp;<br><span class="c"># data.yaml</span><br>path: sard<br>train: images/train<br>val: images/val<br>test: images/test<br>names: {0: person}</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Matching names</p><p>img_0001.jpg needs labels/…/img_0001.txt</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">One file</p><p>data.yaml is all YOLO needs to find the data</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.2 · CONVERT</p>
+<h2>From pixel corners to YOLO numbers</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">def</span> to_yolo(x1, y1, x2, y2, W, H):<br>&nbsp;&nbsp;&nbsp;&nbsp;cx = (x1 + x2) / 2 / W<br>&nbsp;&nbsp;&nbsp;&nbsp;cy = (y1 + y2) / 2 / H<br>&nbsp;&nbsp;&nbsp;&nbsp;w = (x2 - x1) / W<br>&nbsp;&nbsp;&nbsp;&nbsp;h = (y2 - y1) / H<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">return</span> f<span class="s">"0 {cx:.6f} {cy:.6f} {w:.6f} {h:.6f}"</span></p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Many datasets</p><p>Use corners (VOC) or top-left plus size (COCO). Always check which</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Check</p><p>Every value must be between 0 and 1</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 2.2 · SPLITS</p>
+<h2>Split by scene, not by image</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Split</th><th style="color:#C2410C;border-color:#c9c2b4">Share</th><th style="color:#C2410C;border-color:#c9c2b4">Purpose</th></tr><tr data-step><td style="border-color:#d6cfc1">Train</td><td style="border-color:#d6cfc1">about 70%</td><td style="border-color:#d6cfc1">The model learns from these</td></tr><tr data-step><td style="border-color:#d6cfc1">Validation</td><td style="border-color:#d6cfc1">about 20%</td><td style="border-color:#d6cfc1">Pick the best epoch and settings</td></tr><tr data-step><td style="border-color:#d6cfc1">Test</td><td style="border-color:#d6cfc1">about 10%</td><td style="border-color:#d6cfc1">One honest final score</td></tr><tr data-step><td style="border-color:#d6cfc1">Leakage</td><td style="border-color:#d6cfc1">avoid</td><td style="border-color:#d6cfc1">Near-identical frames from one video in train and test inflate the score</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 2.2 · AERIAL IS HARDER</p>
+<h2>Why drone images break normal detectors</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:386px"><p class="num">1</p><p class="k">Tiny objects</p><p>A person can be 15×30 pixels in a 1920×1080 frame</p></div><div class="card" data-step style="width:386px"><p class="num">2</p><p class="k">Top-down view</p><p>Heads and shoulders, not faces and full bodies</p></div><div class="card" data-step style="width:386px"><p class="num">3</p><p class="k">Camouflage</p><p>Clothes that blend with rocks, sand and grass</p></div><div class="card" data-step style="width:386px"><p class="num">4</p><p class="k">Pose</p><p>Lying, sitting, partly hidden: exactly the people rescuers need</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.2 · CHECK BY EYE</p>
+<h2>Draw your labels before training</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> cv2, glob<br>&nbsp;<br><span class="f">for</span> p <span class="f">in</span> glob.glob(<span class="s">"sard/images/train/*.jpg"</span>)[:20]:<br>&nbsp;&nbsp;&nbsp;&nbsp;img = cv2.imread(p); H, W = img.shape[:2]<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> line <span class="f">in</span> open(p.replace(<span class="s">"images"</span>, <span class="s">"labels"</span>)[:-4] + <span class="s">".txt"</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c, cx, cy, w, h = map(float, line.split())<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x1, y1 = int((cx - w/2) * W), int((cy - h/2) * H)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x2, y2 = int((cx + w/2) * W), int((cy + h/2) * H)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv2.rectangle(img, (x1, y1), (x2, y2), (0, 106, 255), 2)<br>&nbsp;&nbsp;&nbsp;&nbsp;cv2.imwrite(p.replace(<span class="s">"train"</span>, <span class="s">"check"</span>), img)</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Stage 0 pays off</p><p>Drawing boxes is lesson 0.3</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">20 images</p><p>Enough to catch a wrong format before a 2-hour training run</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Four data bugs that ruin training</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Symptom</th><th style="color:#C2410C;border-color:#c9c2b4">Cause</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr data-step><td style="border-color:#d6cfc1">mAP is almost zero</td><td style="border-color:#d6cfc1">Labels in pixels, not 0 to 1</td><td style="border-color:#d6cfc1">Normalize by width and height</td></tr><tr data-step><td style="border-color:#d6cfc1">Boxes are shifted</td><td style="border-color:#d6cfc1">Corners used as center</td><td style="border-color:#d6cfc1">Convert with the right formula</td></tr><tr data-step><td style="border-color:#d6cfc1">"No labels found"</td><td style="border-color:#d6cfc1">Folder or file names do not match</td><td style="border-color:#d6cfc1">Mirror images/ and labels/</td></tr><tr data-step><td style="border-color:#d6cfc1">Test score too good to be true</td><td style="border-color:#d6cfc1">Frames leaked across splits</td><td style="border-color:#d6cfc1">Split by video or scene</td></tr></table>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What are the five numbers in a YOLO label line?</li><li>Why split into train, val and test, and what is leakage?</li><li>Name three reasons aerial images are harder</li><li>What did you find when you checked 20 images by eye?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>2.2 Convert SARD to YOLO format and inspect 20 images with their boxes drawn</li></ul></div></div>
+<aside>Next week: training the MERSAD model and reading its metrics.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m2">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

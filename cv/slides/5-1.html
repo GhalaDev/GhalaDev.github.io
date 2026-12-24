@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Capstone 5.1 · Designing EVIDENCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="110" y="200" width="440" height="90" rx="18" fill="#262626"/><rect x="150" y="320" width="440" height="90" rx="18" fill="#3a3a3a"/><rect x="190" y="440" width="440" height="90" rx="18" fill="#FFB547"/><rect x="230" y="560" width="440" height="90" rx="18" fill="#FF6A1A"/><rect x="270" y="680" width="440" height="90" rx="18" fill="#262626"/><path d="M60 250 V780" stroke="#FFB547" stroke-width="5" stroke-dasharray="10 10"/></svg>
+<p class="eye">CAPSTONE · WEEK 1</p>
+<h1 style="width:1050px;font-size:108px">البيّنة · EVIDENCE</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Designing one system that answers five questions about any image or video</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Design</p><p>A pipeline with clear inputs and outputs for each module</p></div><div class="card in d1" style="width:816px"><p class="k">Decide</p><p>The order of the modules, and why</p></div><div class="card in d2" style="width:816px"><p class="k">Structure</p><p>A repository with one folder per module and one runner</p></div><div class="card in d3" style="width:816px"><p class="k">Plan</p><p>Three weeks of work with a test set ready from day one</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 5.1</p>
+<h1 style="width:1600px">System design</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Draw it before you code it</p>
+<aside>No new source this stage: everything comes from your own stages 1 to 4.</aside></section>
+<section>
+<p class="eye">LESSON 5.1 · FIVE QUESTIONS</p>
+<h2>Each question is one module you already built</h2>
+<table class="t" style="width:1664px"><tr><th style="">Question</th><th style="">Module</th><th style="">From</th></tr><tr data-step><td style="">Is it real?</td><td style="">Deepfake + edit detection</td><td style="">Stage 4</td></tr><tr data-step><td style="">Who took it?</td><td style="">Camera fingerprint + EXIF</td><td style="">Stage 1, 4</td></tr><tr data-step><td style="">Who is in it?</td><td style="">Detection + tracking</td><td style="">Stage 2</td></tr><tr data-step><td style="">What happened?</td><td style="">Behavior timeline</td><td style="">Stage 3</td></tr><tr data-step><td style="">Was the system attacked?</td><td style="">Adversarial patch check</td><td style="">Stage 2</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 5.1 · PIPELINE</p>
+<h2>Input to report</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Input</p><p>Image or video file</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Integrity</p><p>Real? Who took it? Run first</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Content</p><p>Who is in it, what happened, any attack</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Report</p><p style="color:#0A0A0A">Timeline + evidence + confidence</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Integrity runs first: if the file is fake, everything found later must carry that warning</p>
+</section>
+<section>
+<p class="eye">LESSON 5.1 · REPOSITORY</p>
+<h2>One folder per module, one runner</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p>evidence/<br>&nbsp;&nbsp;modules/<br>&nbsp;&nbsp;&nbsp;&nbsp;integrity.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># ELA, EXIF, AI score, deepfake</span><br>&nbsp;&nbsp;&nbsp;&nbsp;source.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># camera fingerprint</span><br>&nbsp;&nbsp;&nbsp;&nbsp;people.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># YOLO + ByteTrack</span><br>&nbsp;&nbsp;&nbsp;&nbsp;behavior.py&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># loitering, abandoned object</span><br>&nbsp;&nbsp;&nbsp;&nbsp;attack.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># patch check</span><br>&nbsp;&nbsp;report/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># HTML report template</span><br>&nbsp;&nbsp;run.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># runs all modules in order</span><br>&nbsp;&nbsp;tests/videos/&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># your 10 test files</span></p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Contract</p><p>Every module takes a path and returns a dict of findings</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Why</p><p>You can test and improve each module alone</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 5.1 · THE CONTRACT</p>
+<h2>Make every module speak the same language</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Input: a file path and shared settings</li><li>Output: a dict with <b>findings</b>, <b>confidence</b> and <b>evidence images</b></li><li>Errors never crash the run: the module reports that it failed</li><li>The report reads only these dicts</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Example</p><p>{"module": "people", "unique": 4, "confidence": 0.82, "evidence": ["frame_120.jpg"]}</p></div></div></div>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What is the right order of the modules, and why?</li><li>What does each module take, and what does it return?</li><li>Which module worries you most?</li><li>Which 10 test files will you use?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>5.1 Project structure with one folder per module and a runner that calls them in order</li></ul></div></div>
+<aside>Next week: connecting the modules and running them on your test files.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m5">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

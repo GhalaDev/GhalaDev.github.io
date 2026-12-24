@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 1.3 · Training Networks Well</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><path d="M80 260 C260 180 460 340 660 260" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 246 L668 260 L640 274" fill="#3a3a3a"/><path d="M80 380 C260 300 460 460 660 380" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 366 L668 380 L640 394" fill="#FFB547"/><path d="M80 500 C260 420 460 580 660 500" stroke="#FF6A1A" stroke-width="6" fill="none" opacity=".8"/><path d="M640 486 L668 500 L640 514" fill="#FF6A1A"/><path d="M80 620 C260 540 460 700 660 620" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 606 L668 620 L640 634" fill="#FFB547"/><path d="M80 740 C260 660 460 820 660 740" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 726 L668 740 L640 754" fill="#3a3a3a"/></svg>
+<p class="eye">STAGE 1 · WEEK 3</p>
+<h1 style="width:1050px;font-size:108px">Training networks well</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Activations, initialization, normalization, augmentation and fighting overfitting</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Choose</p><p>An activation and a weight initialization that let gradients flow</p></div><div class="card in d1" style="width:816px"><p class="k">Read</p><p>Training curves and tell overfitting from underfitting</p></div><div class="card in d2" style="width:816px"><p class="k">Apply</p><p>Batch norm, data augmentation and dropout, and say what each fixes</p></div><div class="card in d3" style="width:816px"><p class="k">Run</p><p>Controlled experiments, one change at a time, in a results table</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 1.5</p>
+<h1 style="width:1600px">Training neural networks</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">The tricks that turn a model that runs into a model that works</p>
+<aside>Main source: CS231n Lectures 6 and 7.</aside></section>
+<section>
+<p class="eye">LESSON 1.5 · ACTIVATIONS</p>
+<h2>Why ReLU replaced sigmoid</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Sigmoid</h3><ul class="pts"><li style="font-size:30px">Squashes to 0 to 1</li><li style="font-size:30px">Flat at both ends, so gradients vanish</li><li style="font-size:30px">Outputs are never centered on zero</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">ReLU</h3><ul class="pts"><li style="font-size:30px">max(0, x): no squashing for positive inputs</li><li style="font-size:30px">Gradient is 1 when active: deep networks train</li><li style="font-size:30px">Watch out: neurons that are always negative "die"</li></ul></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · INITIALIZATION</p>
+<h2>Start the weights at the right size</h2>
+<div class="row"><div class="col"><ul class="pts"><li>All zeros: every neuron learns the same thing</li><li>Too small: activations shrink to 0 layer after layer</li><li>Too large: activations explode</li><li>Use <b>Kaiming (He) init</b> with ReLU: PyTorch layers already default to a sensible init</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Goal</p><p>Keep the spread of activations similar from layer to layer</p></div><div class="card" style="margin-bottom:24px"><p class="k">Sign of trouble</p><p>Loss does not move at all in the first epoch</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · BATCH NORMALIZATION</p>
+<h2>Re-center every layer during training</h2>
+<div class="row"><div class="col"><ul class="pts"><li>For each mini-batch: subtract the mean, divide by the standard deviation</li><li>Then learn a scale and shift so the layer can undo it if needed</li><li>Trains faster and is less sensitive to initialization</li><li>At test time it uses running averages: remember <b>model.eval()</b></li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Where</p><p>Usually after Conv, before ReLU: Conv → BN → ReLU</p></div><div class="card" style="margin-bottom:24px"><p class="k">PyTorch</p><p>nn.BatchNorm2d(channels)</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · READING CURVES</p>
+<h2>Overfitting vs underfitting</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Underfitting</h3><ul class="pts"><li style="font-size:30px">Train and validation accuracy both low</li><li style="font-size:30px">Model too small or trained too little</li><li style="font-size:30px">Fix: bigger model, longer training, higher learning rate</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Overfitting</h3><ul class="pts"><li style="font-size:30px">Train accuracy keeps rising, validation stalls or falls</li><li style="font-size:30px">The model memorizes the training images</li><li style="font-size:30px">Fix: more data, augmentation, dropout, weight decay</li></ul></div></div>
+</section>
+<section data-anim="overfit">
+<p class="eye">LESSON 1.5 · SEE IT MOVE</p>
+<h2>Watching a model overfit</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · REGULARIZATION</p>
+<h2>Three ways to stop memorizing</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:528px"><p class="num">1</p><p class="k">Data augmentation</p><p>Random flips, crops and color jitter create new training images for free</p></div><div class="card" data-step style="width:528px"><p class="num">2</p><p class="k">Dropout</p><p>Randomly turn off neurons during training so no single path is relied on</p></div><div class="card" data-step style="width:528px"><p class="num">3</p><p class="k">Weight decay</p><p>L2 penalty on weights, set in the optimizer</p></div></div>
+</section>
+<section data-anim="dropout">
+<p class="eye">LESSON 1.5 · SEE IT MOVE</p>
+<h2>Dropout during training</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · CODE</p>
+<h2>Augmentation in torchvision</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> torchvision <span class="f">import</span> transforms <span class="f">as</span> T<br>&nbsp;<br>train_tf = T.Compose([<br>&nbsp;&nbsp;&nbsp;&nbsp;T.RandomCrop(32, padding=4),<br>&nbsp;&nbsp;&nbsp;&nbsp;T.RandomHorizontalFlip(),<br>&nbsp;&nbsp;&nbsp;&nbsp;T.ColorJitter(0.2, 0.2, 0.2),<br>&nbsp;&nbsp;&nbsp;&nbsp;T.ToTensor(),<br>&nbsp;&nbsp;&nbsp;&nbsp;T.Normalize((0.5,)*3, (0.5,)*3)])<br>&nbsp;<br>test_tf = T.Compose([T.ToTensor(), T.Normalize((0.5,)*3, (0.5,)*3)])</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Train only</p><p>Never augment the validation or test set</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">Think first</p><p>A vertical flip is fine for drone views, wrong for street scenes</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.5 · OPTIMIZERS</p>
+<h2>Better than plain SGD</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:528px"><p class="k">SGD + momentum</p><p>Keeps a running velocity, rolls through small bumps</p></div><div class="card" data-step style="width:528px"><p class="k">Adam</p><p>Adapts the step for each weight. A safe default: lr = 3e-4</p></div><div class="card" data-step style="width:528px"><p class="k">LR schedule</p><p>Lower the learning rate as training goes on, like step decay or cosine</p></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 1.5 · EXPERIMENTS</p>
+<h2>Change one thing at a time and write it down</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Run</th><th style="color:#C2410C;border-color:#c9c2b4">Change</th><th style="color:#C2410C;border-color:#c9c2b4">Val acc</th><th style="color:#C2410C;border-color:#c9c2b4">Note</th></tr><tr data-step><td style="border-color:#d6cfc1">A</td><td style="border-color:#d6cfc1">Baseline CNN from week 2</td><td style="border-color:#d6cfc1">62%</td><td style="border-color:#d6cfc1">Overfits after epoch 6</td></tr><tr data-step><td style="border-color:#d6cfc1">B</td><td style="border-color:#d6cfc1">+ augmentation</td><td style="border-color:#d6cfc1">68%</td><td style="border-color:#d6cfc1">Curves stay closer</td></tr><tr data-step><td style="border-color:#d6cfc1">C</td><td style="border-color:#d6cfc1">+ batch norm</td><td style="border-color:#d6cfc1">72%</td><td style="border-color:#d6cfc1">Trains faster</td></tr><tr data-step><td style="border-color:#d6cfc1">D</td><td style="border-color:#d6cfc1">+ dropout 0.3</td><td style="border-color:#d6cfc1">73%</td><td style="border-color:#d6cfc1">Small gain</td></tr></table>
+<aside>These numbers are an example of the format. Your own table is the deliverable.</aside></section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Four bugs everyone hits this week</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Symptom</th><th style="color:#C2410C;border-color:#c9c2b4">Cause</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr data-step><td style="border-color:#d6cfc1">Validation worse than expected</td><td style="border-color:#d6cfc1">Forgot model.eval()</td><td style="border-color:#d6cfc1">eval() for validation, train() for training</td></tr><tr data-step><td style="border-color:#d6cfc1">Augmented test images</td><td style="border-color:#d6cfc1">Same transform for both sets</td><td style="border-color:#d6cfc1">Separate train_tf and test_tf</td></tr><tr data-step><td style="border-color:#d6cfc1">Loss flat from the start</td><td style="border-color:#d6cfc1">Learning rate or init wrong</td><td style="border-color:#d6cfc1">Try Adam with 3e-4</td></tr><tr data-step><td style="border-color:#d6cfc1">Cannot say what helped</td><td style="border-color:#d6cfc1">Changed two things at once</td><td style="border-color:#d6cfc1">One change per run</td></tr></table>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Why does ReLU train deep networks better than sigmoid?</li><li>What do overfitting curves look like?</li><li>Name 3 ways to fight overfitting and how each works</li><li>What does batch norm do, and what changes at test time?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>1.5 Improve your CNN with three experiments and record each one in a table</li></ul></div></div>
+<aside>Next week: famous CNN architectures, transfer learning and the camera fingerprint project.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

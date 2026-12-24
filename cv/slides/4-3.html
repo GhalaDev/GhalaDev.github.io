@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 4.3 · AI-Generated Images and Deepfakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><g stroke="#FFB547" stroke-width="3" opacity=".55"><line x1="120" y1="200" x2="370" y2="260"/><line x1="120" y1="200" x2="370" y2="470"/><line x1="120" y1="200" x2="370" y2="680"/><line x1="120" y1="380" x2="370" y2="260"/><line x1="120" y1="380" x2="370" y2="470"/><line x1="120" y1="380" x2="370" y2="680"/><line x1="120" y1="560" x2="370" y2="260"/><line x1="120" y1="560" x2="370" y2="470"/><line x1="120" y1="560" x2="370" y2="680"/><line x1="120" y1="740" x2="370" y2="260"/><line x1="120" y1="740" x2="370" y2="470"/><line x1="120" y1="740" x2="370" y2="680"/><line x1="370" y1="260" x2="620" y2="380"/><line x1="370" y1="260" x2="620" y2="560"/><line x1="370" y1="470" x2="620" y2="380"/><line x1="370" y1="470" x2="620" y2="560"/><line x1="370" y1="680" x2="620" y2="380"/><line x1="370" y1="680" x2="620" y2="560"/></g><circle cx="120" cy="200" r="38" fill="#262626"/><circle cx="120" cy="380" r="38" fill="#262626"/><circle cx="120" cy="560" r="38" fill="#262626"/><circle cx="120" cy="740" r="38" fill="#262626"/><circle cx="370" cy="260" r="38" fill="#FFB547"/><circle cx="370" cy="470" r="38" fill="#FFB547"/><circle cx="370" cy="680" r="38" fill="#FFB547"/><circle cx="620" cy="380" r="38" fill="#FF6A1A"/><circle cx="620" cy="560" r="38" fill="#FF6A1A"/></svg>
+<p class="eye">STAGE 4 · WEEK 3</p>
+<h1 style="width:1050px;font-size:108px">Real or generated?</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Detecting AI-generated images and deepfake videos with deep learning</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Explain</p><p>What traces image generators leave, and why they fade</p></div><div class="card in d1" style="width:816px"><p class="k">Test</p><p>A pretrained detector on real and generated images and log its failures</p></div><div class="card in d2" style="width:816px"><p class="k">Describe</p><p>The main deepfake types in FaceForensics++</p></div><div class="card in d3" style="width:816px"><p class="k">Build</p><p>A frame-level deepfake classifier with transfer learning</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 4.3</p>
+<h1 style="width:1600px">AI-generated images</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Generators leave fingerprints in the frequencies of an image</p>
+<aside>Paper: Wang et al., CNN-generated images are surprisingly easy to spot… for now. Try its code.</aside></section>
+<section>
+<p class="eye">LESSON 4.3 · THE TRACES</p>
+<h2>What gives generated images away</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Upsampling layers leave regular patterns in the frequency domain</li><li>A classifier trained on one generator can catch others, if trained with augmentation</li><li>Blur and JPEG during training make the detector robust</li><li>The paper title says it: "for now". Newer generators get harder</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Not visual</p><p>Do not trust six fingers. Detectors look at statistics you cannot see</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 4.3 · WHAT WEAKENS DETECTION</p>
+<h2>Run these tests on your 40 images</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Change</th><th style="color:#C2410C;border-color:#c9c2b4">Effect</th><th style="color:#C2410C;border-color:#c9c2b4">Why</th></tr><tr data-step><td style="border-color:#d6cfc1">Strong JPEG compression</td><td style="border-color:#d6cfc1">Score drops</td><td style="border-color:#d6cfc1">Fine traces are rounded away</td></tr><tr data-step><td style="border-color:#d6cfc1">Resize smaller</td><td style="border-color:#d6cfc1">Score drops</td><td style="border-color:#d6cfc1">High frequencies are lost</td></tr><tr data-step><td style="border-color:#d6cfc1">Screenshot of the image</td><td style="border-color:#d6cfc1">Often missed</td><td style="border-color:#d6cfc1">A new capture adds new statistics</td></tr><tr data-step><td style="border-color:#d6cfc1">New generator</td><td style="border-color:#d6cfc1">May be missed</td><td style="border-color:#d6cfc1">Never seen in training</td></tr></table>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 4.4</p>
+<h1 style="width:1600px">Deepfake video</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Faces swapped or re-animated in video</p>
+<aside>Paper and data: FaceForensics++. Hard cases: Celeb-DF.</aside></section>
+<section>
+<p class="eye">LESSON 4.4 · TYPES</p>
+<h2>The four manipulations in FaceForensics++</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:386px"><p class="num">1</p><p class="k">Deepfakes</p><p>Neural face swap: someone else's face</p></div><div class="card" data-step style="width:386px"><p class="num">2</p><p class="k">Face2Face</p><p>Expressions transferred to the target face</p></div><div class="card" data-step style="width:386px"><p class="num">3</p><p class="k">FaceSwap</p><p>Graphics-based face swap</p></div><div class="card" data-step style="width:386px"><p class="num">4</p><p class="k">NeuralTextures</p><p>Mouth region re-rendered</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 4.4 · FRAME CLASSIFIER</p>
+<h2>Stage 1 again, on faces</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Frames</p><p>Sample 10 frames per video</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Faces</p><p>Crop the face with a face detector</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Train</p><p>ResNet or EfficientNet with transfer learning: real vs fake</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Video score</p><p style="color:#0A0A0A">Average the frame scores</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Split by video and by person, so the same face is never in train and test</p>
+</section>
+<section data-anim="vscore">
+<p class="eye">LESSON 4.4 · SEE IT MOVE</p>
+<h2>From frame scores to a video score</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 4.4 · GENERALIZATION</p>
+<h2>The big unsolved problem</h2>
+<div class="row"><div class="col"><ul class="pts"><li>A detector trained on one manipulation often fails on another</li><li>Compression on social media hides the traces</li><li>Celeb-DF has fewer visible artifacts, so scores drop</li><li>Always report results on a type the model has <b>not</b> seen</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Link</p><p>Stage 3 pulse lab: physiological signals are another clue</p></div></div></div>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What traces do generators leave?</li><li>Why do compression and resizing weaken detection?</li><li>Name the deepfake types in the dataset</li><li>Why does a detector trained on one type fail on another?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>4.3 Test the detector on 20 real and 20 generated images and log when it is wrong</li><li>4.4 A frame-level deepfake classifier with transfer learning</li></ul></div></div>
+<aside>Next week: project 4A, all your forensics tools in one lab.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m4">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

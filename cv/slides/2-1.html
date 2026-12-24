@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 2.1 · Object Detection and YOLO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="70" y="160" width="600" height="760" rx="30" fill="#1B1B1B"/><circle cx="300" cy="380" r="70" fill="#3a3a3a"/><path d="M190 700 Q300 520 410 700Z" fill="#3a3a3a"/><rect x="200" y="290" width="210" height="440" fill="none" stroke="#FF6A1A" stroke-width="8"/><rect x="200" y="246" width="250" height="44" fill="#FF6A1A"/><text x="212" y="278" font-family="IBM Plex Mono" font-size="28" font-weight="700" fill="#0A0A0A">person 0.94</text><rect x="470" y="600" width="140" height="120" fill="none" stroke="#FFB547" stroke-width="6" stroke-dasharray="14 10"/></svg>
+<p class="eye">STAGE 2 · WEEK 1</p>
+<h1 style="width:1050px;font-size:108px">From "what" to "what and where"</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Object detection, bounding boxes and how YOLO sees the whole image at once</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Distinguish</p><p>Classification, detection and segmentation, and what each one outputs</p></div><div class="card in d1" style="width:816px"><p class="k">Measure</p><p>How well two boxes overlap with IoU</p></div><div class="card in d2" style="width:816px"><p class="k">Explain</p><p>How YOLO splits the image into a grid and predicts boxes in one pass</p></div><div class="card in d3" style="width:816px"><p class="k">Run</p><p>A pretrained YOLO model on a MERSAD simulation video</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 2.1</p>
+<h1 style="width:1600px">Detection and YOLO</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Find every object, draw its box, name it, and say how sure you are</p>
+<aside>Main source: Ultralytics docs. Idea: CS231n Lecture 11. Paper: YOLO v1, abstract and Figure 1.</aside></section>
+<section>
+<p class="eye">LESSON 2.1 · THREE TASKS</p>
+<h2>Same image, three different questions</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:528px"><p class="k">Classification</p><p>One label for the whole image: "person"</p></div><div class="card" data-step style="width:528px"><p class="k">Detection</p><p>A box, a label and a confidence for every object: "person 0.94 at (x, y, w, h)"</p></div><div class="card" data-step style="width:528px"><p class="k">Segmentation</p><p>A label for every pixel: the exact shape of each object</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · A DETECTION</p>
+<h2>What a detector actually returns</h2>
+<div class="row"><div class="col"><ul class="pts"><li>A <b>box</b>: center x, center y, width, height</li><li>A <b>class</b>: which of the known categories</li><li>A <b>confidence</b>: 0 to 1, how sure the model is</li><li>Many boxes per image, from zero to hundreds</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">For MERSAD</p><p>One class matters most: person, seen from above, often tiny</p></div><div class="card" style="margin-bottom:24px"><p class="k">Threshold</p><p>Keep only boxes above a confidence, like 0.25</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · IoU</p>
+<h2>How much do two boxes agree?</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">IoU = area(A ∩ B) / area(A ∪ B)</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">1.0</p><p>The boxes are identical</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.0</p><p>They do not touch</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">0.5</p><p>The classic bar for "a correct detection"</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">A</p><p>The predicted box</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">B</p><p>The ground-truth box a human drew</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">used in</p><p>Evaluation (mAP) and NMS</p></div></div>
+</section>
+<section data-anim="iou">
+<p class="eye">LESSON 2.1 · SEE IT MOVE</p>
+<h2>Computing IoU</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · TWO FAMILIES</p>
+<h2>Two-stage vs one-stage detectors</h2>
+<div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Two-stage: R-CNN family</h3><ul class="pts"><li style="font-size:30px">First propose regions that might hold objects</li><li style="font-size:30px">Then classify each region</li><li style="font-size:30px">Accurate but slower</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">One-stage: YOLO</h3><ul class="pts"><li style="font-size:30px">Predict all boxes and classes in one pass</li><li style="font-size:30px">Fast enough for live video and drones</li><li style="font-size:30px">Modern versions are also very accurate</li></ul></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · HOW YOLO THINKS</p>
+<h2>You Only Look Once</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Grid</p><p>Split the image into S×S cells</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Predict</p><p>Each cell predicts boxes, confidences and class scores</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Filter</p><p>Drop boxes under the confidence threshold</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">NMS</p><p style="color:#0A0A0A">Keep the best box per object</p></div></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">The whole image goes through the network once. That single pass is why YOLO is fast</p>
+</section>
+<section data-anim="grid">
+<p class="eye">LESSON 2.1 · SEE IT MOVE</p>
+<h2>How one grid cell finds a person</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · NMS</p>
+<h2>Non-maximum suppression: one object, one box</h2>
+<div class="row"><div class="col"><ul class="pts"><li>The model often predicts several boxes on the same person</li><li>Sort boxes by confidence</li><li>Keep the best, remove any other box with IoU above 0.45 to 0.7 with it</li><li>Repeat with the next remaining box</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Too strict</p><p>Two people standing close become one box</p></div><div class="card" style="margin-bottom:24px"><p class="k">Too loose</p><p>One person gets two boxes and is counted twice</p></div></div></div>
+</section>
+<section data-anim="nms">
+<p class="eye">LESSON 2.1 · SEE IT MOVE</p>
+<h2>NMS, one decision at a time</h2>
+<div class="anim"></div>
+</section>
+<section>
+<p class="eye">LESSON 2.1 · CODE</p>
+<h2>Your first detection in four lines</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> ultralytics <span class="f">import</span> YOLO<br>&nbsp;<br>model = YOLO(<span class="s">"yolo11n.pt"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># pretrained on COCO</span><br>results = model(<span class="s">"mersad_sim.mp4"</span>, save=<span class="f">True</span>, conf=0.25)<br>&nbsp;<br><span class="f">for</span> r <span class="f">in</span> results[:1]:<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">print</span>(r.boxes.xywh, r.boxes.cls, r.boxes.conf)</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">yolo11n</p><p>n = nano, the smallest and fastest. Also s, m, l, x</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">save=True</p><p>Writes a video with boxes into runs/detect/</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Where a COCO model fails on drone footage</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">What you see</th><th style="color:#C2410C;border-color:#c9c2b4">Why</th><th style="color:#C2410C;border-color:#c9c2b4">What fixes it</th></tr><tr data-step><td style="border-color:#d6cfc1">People from above are missed</td><td style="border-color:#d6cfc1">COCO has few top-down views</td><td style="border-color:#d6cfc1">Train on aerial data: week 2</td></tr><tr data-step><td style="border-color:#d6cfc1">Tiny people are missed</td><td style="border-color:#d6cfc1">Objects of a few pixels</td><td style="border-color:#d6cfc1">Larger input size, better data</td></tr><tr data-step><td style="border-color:#d6cfc1">Rocks labeled as person</td><td style="border-color:#d6cfc1">Similar color and shape</td><td style="border-color:#d6cfc1">More negative examples</td></tr><tr data-step><td style="border-color:#d6cfc1">Boxes flicker frame to frame</td><td style="border-color:#d6cfc1">Each frame is detected alone</td><td style="border-color:#d6cfc1">Tracking: week 4</td></tr></table>
+</section>
+<section class="hot" data-nostep>
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What is the difference between classification and detection?</li><li>What does IoU measure? Compute it for two boxes you draw</li><li>How does YOLO split the image?</li><li>What is NMS and why is it needed?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>2.1 Run pretrained YOLO on a MERSAD simulation video and write where it fails and why</li></ul></div></div>
+<aside>Next week: search and rescue data, labels and splits.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m2">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

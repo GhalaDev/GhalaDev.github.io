@@ -45,3 +45,13 @@ section.light .num{color:#7A2E0E}
 .card .num{font-size:72px;line-height:1;margin-bottom:10px;font-family:'IBM Plex Sans',Arial,sans-serif;font-weight:700;color:#FF6A1A}
 section.light .card .num{color:#7A2E0E}
 aside{display:none}
+
+/* step-by-step builds (deck.js) */
+.fr{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;animation:none!important}
+.fr.shown{opacity:1;transform:none}
+li.fr.cur{color:#FFB547}
+section.light li.fr.cur{color:#C2410C}
+.card.fr.cur{box-shadow:0 0 0 4px #FF6A1A}
+tr.fr.cur td{color:#FFB547}
+section.light tr.fr.cur td{color:#C2410C}
+.anim{position:absolute;left:128px;top:330px;width:1664px;height:600px}
