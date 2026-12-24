@@ -58,7 +58,7 @@ const LIB=[
 
 /* lesson: [id,title,understand,sources[],summary[],apply] */
 const M=[
-{id:'m0',n:'0',t:'الصورة أرقام',en:'Image Foundations',from:'2026-12-30',w:3,main:'boot',
+{id:'m0',n:'0',t:'الصورة أرقام',en:'Image Foundations',from:'2027-01-20',w:3,main:'boot',
  mainHow:'تسجلين حساب مجاني وتمشين على دفاتره بالترتيب، كل دفتر فيديو قصير وكود تشغلينه',
  goal:'تتعاملين مع الصور والفيديو بالكود بثقة، وتفهمين أن الصورة مصفوفة أرقام تقدرين تتحكمين فيها',
  out:['تشرحين كيف تخزن الصورة كمصفوفة: pixels و channels و BGR','تحولين بين أنظمة الألوان وتعرفين ليش HSV أفضل لعزل لون','تطبقين قص وتدوير و masks وعمليات bitwise','تفهمين الفلاتر وكشف الحواف مثل blur و Canny','تقرئين من الكاميرا وتسجلين فيديو بالكود'],
@@ -83,7 +83,7 @@ const M=[
   get:['cloak.py','فيديو قصير للعرض','README يشرح الفكرة بخطوات'],use:'HSV · masks · bitwise · الكاميرا · كتابة الفيديو'},
  deep:['fpcv']},
 
-{id:'m1',n:'1',t:'كيف تتعلم الآلة أن ترى',en:'Deep Learning for Vision',from:'2027-01-20',w:4,main:'cs',
+{id:'m1',n:'1',t:'كيف تتعلم الآلة أن ترى',en:'Deep Learning for Vision',from:'2027-02-10',w:4,main:'cs',
  mainHow:'محاضرة من القائمة، بعدها تقرين ملاحظاتها المكتوبة في Course Notes. تمشين برقم المحاضرة',
  goal:'تفهمين الشبكات العصبية والـ CNN من الداخل، وتدربينها بنفسك وتعرفين تحسنينها',
  out:['تشرحين image classification و kNN و linear classifier','تفهمين loss و gradient descent و backprop خطوة بخطوة','تشرحين طبقات CNN وتحسبين أحجام المخرجات','تدربين موديل بـ PyTorch وتشخصين overfitting وتعالجينه','تطبقين transfer learning على داتا صغيرة','تقرئين ورقة علمية وتلخصينها'],
@@ -109,7 +109,7 @@ const M=[
   get:['دفتر Colab للتدريب','confusion matrix وتحليلها','README بالنتائج'],use:'CNN · transfer learning · تقييم الموديل'},
  deep:['resnet']},
 
-{id:'m2',n:'2',t:'عين مرصاد',en:'Detection & Tracking',from:'2027-02-17',w:5,main:'ul',
+{id:'m2',n:'2',t:'عين مرصاد',en:'Detection & Tracking',from:'2027-03-10',w:5,main:'ul',
  mainHow:'تمشين على صفحات Quickstart ثم Datasets ثم Train و Val ثم Track، بنفس ترتيب الدروس',
  goal:'تدربين موديل كشف خاص لمرصاد وتقيسين أداءه وتضيفين التتبع، وبعدها تهاجمينه وتدافعين عنه',
  out:['تشرحين الفرق بين classification و detection و segmentation','تفهمين فكرة YOLO: grid و boxes و confidence و NMS','تجهزين داتا بصيغة YOLO وتقسمينها train و val و test','تقرئين precision و recall و mAP وتحكمين على موديل','تضيفين tracking وتحسبين عدد الأشخاص الفريد','تشرحين adversarial patch وكيف تدافعين ضده'],
@@ -135,7 +135,7 @@ const M=[
   get:['كود الهجوم والدفاع','جدول النتائج','فيديو عرض'],use:'YOLO · التدريب · التقييم · Adversarial ML'},
  deep:['patch','frcnn']},
 
-{id:'m3',n:'3',t:'الفيديو الذكي',en:'Video Understanding',from:'2027-03-24',w:3,main:'ocv',
+{id:'m3',n:'3',t:'الفيديو الذكي',en:'Video Understanding',from:'2027-04-14',w:3,main:'ocv',
  mainHow:'تفتحين قسم Video Analysis في الدروس الرسمية وتمشين عليه، والتتبع من المرحلة 2 يكمله',
  goal:'تفهمين الحركة في الفيديو، وتحولين مسارات الأشخاص إلى سلوك مفهوم ينبه لما يصير شي مريب',
  out:['تشرحين background subtraction و optical flow','تفرقين بين الكشف في كل فريم وفهم الأحداث عبر الزمن','تصممين قواعد سلوك: مناطق و مدة بقاء و ملكية غرض','تبنين نظام تنبيه وتقيسين الإنذارات الصحيحة والكاذبة'],
@@ -158,7 +158,7 @@ const M=[
   get:['كود النظام','جدول التنبيهات والقياس','فيديو عرض'],use:'Tracking · مناطق · منطق زمني · تقييم'},
  deep:['fc','evm']},
 
-{id:'m4',n:'4',t:'المحقق الرقمي',en:'Image & Video Forensics',from:'2027-04-14',w:4,main:'farid',
+{id:'m4',n:'4',t:'المحقق الرقمي',en:'Image & Video Forensics',from:'2027-05-05',w:4,main:'farid',
  mainHow:'تقرين الدليل فصل فصل حسب الدرس، وتطبقين كل طريقة بالكود قبل ما تنتقلين',
  goal:'تكشفين التلاعب بالصور والفيديو بالطرق الكلاسيكية وبالتعلم العميق، وتبنين أداة تحقيق تطلع تقرير بالأدلة',
  out:['تشرحين كيف يترك الضغط والتعديل آثار قابلة للقياس','تطبقين ELA وقراءة EXIF وتعرفين حدودهم','تكشفين copy-move بمطابقة النقاط المميزة','تشرحين كيف تكشف الصور المولدة والـ deepfake ولماذا تفشل الكواشف أحيانا','تكتبين تقرير جنائي واضح بالأدلة'],
@@ -182,7 +182,7 @@ const M=[
   get:['المختبر شغال','تقرير نموذجي','حزمة تحدي للنادي'],use:'ELA · EXIF · Feature matching · Deep detectors'},
  deep:['cnnd','ffp']},
 
-{id:'m5',n:'★',t:'البيّنة',en:'Final Capstone · EVIDENCE',from:'2027-05-12',w:3,main:null,
+{id:'m5',n:'★',t:'البيّنة',en:'Final Capstone · EVIDENCE',from:'2027-06-02',w:3,main:null,
  goal:'نظام واحد يجمع كل رحلتك: تعطينه فيديو أو صورة، ويطلع تقرير تحقيق كامل يجاوب خمس أسئلة',
  out:['تصممين نظام من عدة مراحل وتربطين موديلات مختلفة','تقيسين النظام كامل مو كل جزء لحاله','تعرضين مشروع احترافي على GitHub بفيديو وتقرير'],
  weeks:[
