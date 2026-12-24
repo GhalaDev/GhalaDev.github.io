@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 3.1 · Motion in Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><path d="M80 260 C260 180 460 340 660 260" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 246 L668 260 L640 274" fill="#3a3a3a"/><path d="M80 380 C260 300 460 460 660 380" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 366 L668 380 L640 394" fill="#FFB547"/><path d="M80 500 C260 420 460 580 660 500" stroke="#FF6A1A" stroke-width="6" fill="none" opacity=".8"/><path d="M640 486 L668 500 L640 514" fill="#FF6A1A"/><path d="M80 620 C260 540 460 700 660 620" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 606 L668 620 L640 634" fill="#FFB547"/><path d="M80 740 C260 660 460 820 660 740" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 726 L668 740 L640 754" fill="#3a3a3a"/></svg>
+<p class="eye">STAGE 3 · WEEK 1</p>
+<h1 style="width:1050px;font-size:108px">Seeing motion</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Background subtraction and optical flow: what moves, and where it goes</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Separate</p><p>Moving foreground from a still background with MOG2</p></div><div class="card in d1" style="width:816px"><p class="k">Clean</p><p>Noisy motion masks with morphology from stage 0</p></div><div class="card in d2" style="width:816px"><p class="k">Explain</p><p>What optical flow measures and its key assumption</p></div><div class="card in d3" style="width:816px"><p class="k">Draw</p><p>Motion arrows on a video of people walking</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 3.1</p>
+<h1 style="width:1600px">Background subtraction</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Learn what the scene looks like when nothing happens, then flag what is different</p>
+<aside>Main source: OpenCV-Python tutorials, Background Subtraction.</aside></section>
+<section>
+<p class="eye">LESSON 3.1 · THE IDEA</p>
+<h2>A fixed camera sees the same background</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Simplest version: subtract an empty frame from the current frame</li><li>Big differences = something moved</li><li>Real scenes change slowly: light, shadows, leaves</li><li>So the background model must <b>keep learning</b></li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Needs</p><p>A fixed camera. A moving drone breaks this idea</p></div><div class="card" style="margin-bottom:24px"><p class="k">Output</p><p>A binary mask: white = moving</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 3.1 · MOG2</p>
+<h2>A small statistical model per pixel</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Each pixel keeps a mix of Gaussian distributions of its usual colors</li><li>A new value that fits none of them is foreground</li><li>The model updates every frame with a learning rate</li><li>detectShadows marks shadows gray (127), so you can drop them</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">history</p><p>How many frames shape the background</p></div><div class="card" style="margin-bottom:24px"><p class="k">varThreshold</p><p>How different a pixel must be to count as moving</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 3.1 · CODE</p>
+<h2>A motion detector in 15 lines</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p style="font-size:18px"><span class="f">import</span> cv2<br>&nbsp;<br>cap = cv2.VideoCapture(<span class="s">"room.mp4"</span>)<br>bg = cv2.createBackgroundSubtractorMOG2(history=300, detectShadows=<span class="f">True</span>)<br>k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))<br><span class="f">while</span> <span class="f">True</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;ok, f = cap.read()<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> <span class="f">not</span> ok: break<br>&nbsp;&nbsp;&nbsp;&nbsp;m = bg.apply(f)<br>&nbsp;&nbsp;&nbsp;&nbsp;m = cv2.threshold(m, 200, 255, cv2.THRESH_BINARY)[1]&nbsp;&nbsp;<span class="c"># drop shadows</span><br>&nbsp;&nbsp;&nbsp;&nbsp;m = cv2.morphologyEx(m, cv2.MORPH_OPEN, k)<br>&nbsp;&nbsp;&nbsp;&nbsp;cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> c <span class="f">in</span> cs:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> cv2.contourArea(c) &gt; 800:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x, y, w, h = cv2.boundingRect(c)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv2.rectangle(f, (x, y), (x+w, y+h), (26, 106, 255), 2)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">Stage 0 tools</p><p>Threshold, morphology and contours all come back</p></div><div class="card" style="margin-bottom:24px"><p class="k">Area filter</p><p>Ignores small noise blobs</p></div></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 3.2</p>
+<h1 style="width:1600px">Optical flow</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">For every point: which way did it move, and how far?</p>
+<aside>Main source: OpenCV tutorial Optical Flow. Deeper: FPCV, Motion section.</aside></section>
+<section>
+<p class="eye">LESSON 3.2 · THE ASSUMPTION</p>
+<h2>Brightness constancy</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">I(x, y, t) = I(x + dx, y + dy, t + dt)</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">I</p><p>Image brightness</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">dx, dy</p><p>How far the point moved between frames</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">meaning</p><p>A point keeps its brightness as it moves</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">breaks when</p><p>Light changes, shiny surfaces, very fast motion</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">Lucas-Kanade</p><p>Also assumes neighbors move together</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">output</p><p>A vector (u, v) per point</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 3.2 · TWO KINDS</p>
+<h2>Sparse vs dense flow</h2>
+<div class="row"><div class="card" style="flex:1"><h3 class="cy">Sparse: Lucas-Kanade</h3><ul class="pts"><li style="font-size:30px">Track a few good corners from frame to frame</li><li style="font-size:30px">Fast</li><li style="font-size:30px">cv2.calcOpticalFlowPyrLK</li></ul></div><div class="card" style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Dense: Farneback</h3><ul class="pts"><li style="font-size:30px">A vector for every pixel</li><li style="font-size:30px">Slower, but shows the whole motion field</li><li style="font-size:30px">cv2.calcOpticalFlowFarneback, show as color: hue = direction</li></ul></div></div>
+</section>
+<section>
+<p class="eye">LESSON 3.2 · CODE</p>
+<h2>Dense flow as arrows</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p>prev = cv2.cvtColor(f0, cv2.COLOR_BGR2GRAY)<br>nxt = cv2.cvtColor(f1, cv2.COLOR_BGR2GRAY)<br>flow = cv2.calcOpticalFlowFarneback(prev, nxt, <span class="f">None</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.5, 3, 15, 3, 5, 1.2, 0)<br><span class="f">for</span> y <span class="f">in</span> range(0, flow.shape[0], 20):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> x <span class="f">in</span> range(0, flow.shape[1], 20):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dx, dy = flow[y, x]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv2.arrowedLine(f1, (x, y), (int(x+dx*3), int(y+dy*3)),<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(26, 106, 255), 1)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">Every 20 px</p><p>One arrow per grid cell keeps it readable</p></div><div class="card" style="margin-bottom:24px"><p class="k">× 3</p><p>Scales the arrows so small motion is visible</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>When motion methods fail</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Situation</th><th style="color:#C2410C;border-color:#c9c2b4">Problem</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr><td style="border-color:#d6cfc1">Lights switch on</td><td style="border-color:#d6cfc1">Whole frame becomes foreground</td><td style="border-color:#d6cfc1">Higher learning rate, or reset the model</td></tr><tr><td style="border-color:#d6cfc1">Shadows</td><td style="border-color:#d6cfc1">Shadow detected as an object</td><td style="border-color:#d6cfc1">detectShadows + threshold at 200</td></tr><tr><td style="border-color:#d6cfc1">Person stands still</td><td style="border-color:#d6cfc1">Absorbed into the background</td><td style="border-color:#d6cfc1">Use detection + tracking for people</td></tr><tr><td style="border-color:#d6cfc1">Camera shakes</td><td style="border-color:#d6cfc1">Everything moves</td><td style="border-color:#d6cfc1">Stabilize first or use a tripod</td></tr></table>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>How does the system learn what the background looks like?</li><li>Why do shadows and lighting cause problems?</li><li>What does optical flow compute exactly?</li><li>Sparse vs dense flow: when would you use each?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>3.1 A motion detector that boxes anything moving in your room</li><li>3.2 Motion arrows on a video of people walking</li></ul></div></div>
+<aside>Next week: from tracks to behavior. Loitering and abandoned objects.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m3">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

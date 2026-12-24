@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 2.4 · Multi-Object Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="80" y="640" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.25"/><rect x="220" y="560" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.45"/><rect x="360" y="470" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.7"/><rect x="500" y="380" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="1"/><path d="M140 740 Q300 640 420 570 T600 480" stroke="#FFB547" stroke-width="6" fill="none" stroke-dasharray="16 12"/><rect x="500" y="336" width="120" height="44" fill="#FF6A1A"/><text x="512" y="368" font-family="IBM Plex Mono" font-size="28" font-weight="700" fill="#0A0A0A">ID 7</text></svg>
+<p class="eye">STAGE 2 · WEEK 4</p>
+<h1 style="width:1050px;font-size:108px">One person, one ID</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Multi-object tracking with ByteTrack, and counting without double counting</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Explain</p><p>Why detection alone cannot follow a person through a video</p></div><div class="card in d1" style="width:816px"><p class="k">Describe</p><p>Tracking by detection: predict, match, update</p></div><div class="card in d2" style="width:816px"><p class="k">Explain</p><p>ByteTrack's key idea: low-confidence boxes are still useful</p></div><div class="card in d3" style="width:816px"><p class="k">Build</p><p>A counter of unique people in the MERSAD simulation</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 2.4</p>
+<h1 style="width:1600px">Tracking with stable IDs</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Detection says "a person is here". Tracking says "this is the same person as before"</p>
+<aside>Main source: Ultralytics Track page. Paper: ByteTrack, abstract and Figure 2.</aside></section>
+<section>
+<p class="eye">LESSON 2.4 · WHY TRACK</p>
+<h2>Detection per frame is not enough</h2>
+<div class="row"><div class="card" style="flex:1"><h3 class="cy">Detection only</h3><ul class="pts"><li style="font-size:30px">Every frame is a fresh start</li><li style="font-size:30px">No way to know two boxes are the same person</li><li style="font-size:30px">Counting people over a video double counts</li></ul></div><div class="card" style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Detection + tracking</h3><ul class="pts"><li style="font-size:30px">Each person keeps an ID: 1, 2, 3 …</li><li style="font-size:30px">You get paths, speed and time in a zone</li><li style="font-size:30px">Count unique IDs, not boxes</li></ul></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.4 · TRACKING BY DETECTION</p>
+<h2>The loop that runs every frame</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div class="card in d0" style="position:absolute;left:0px;top:0;width:374px;height:300px"><p class="k">Detect</p><p>YOLO gives boxes for this frame</p></div><svg style="position:absolute;left:382px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d1" style="position:absolute;left:430px;top:0;width:374px;height:300px"><p class="k">Predict</p><p>A Kalman filter guesses where each old track moved</p></div><svg style="position:absolute;left:812px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d2" style="position:absolute;left:860px;top:0;width:374px;height:300px"><p class="k">Match</p><p>Pair predictions and new boxes by IoU</p></div><svg style="position:absolute;left:1242px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d3" style="position:absolute;left:1290px;top:0;width:374px;height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Update</p><p style="color:#0A0A0A">Matched: same ID. Unmatched box: new ID</p></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">A track that is not matched for some frames is kept for a while, then deleted</p>
+</section>
+<section>
+<p class="eye">LESSON 2.4 · KALMAN FILTER</p>
+<h2>A smart guess of where the box goes next</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Keeps each track's position and velocity</li><li>Predicts the next position before the detector speaks</li><li>Then corrects itself with the real detection</li><li>Lets a track survive one or two frames of missed detection</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Hungarian algorithm</p><p>Finds the best one-to-one pairing between tracks and boxes</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.4 · BYTETRACK</p>
+<h2>Do not throw away low-confidence boxes</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Older trackers dropped boxes under the threshold</li><li>But a person behind a tree often gets a <b>low</b> score, not zero</li><li>ByteTrack matches high-score boxes first</li><li>Then uses low-score boxes to keep existing tracks alive</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Result</p><p>Fewer broken tracks and ID switches when people are partly hidden</p></div><div class="card" style="margin-bottom:24px"><p class="k">Default</p><p>Ultralytics uses ByteTrack or BoT-SORT</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.4 · CODE</p>
+<h2>Track and count unique people</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> ultralytics <span class="f">import</span> YOLO<br>&nbsp;<br>model = YOLO(<span class="s">"best.pt"</span>)<br>seen = set()<br><span class="f">for</span> r <span class="f">in</span> model.track(<span class="s">"mersad_sim.mp4"</span>, stream=<span class="f">True</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; persist=<span class="f">True</span>, tracker=<span class="s">"bytetrack.yaml"</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> r.boxes.id is <span class="f">not</span> <span class="f">None</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seen.update(r.boxes.id.int().tolist())<br><span class="f">print</span>(<span class="s">"unique people:"</span>, len(seen))</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">persist=True</p><p>Keeps tracks between calls</p></div><div class="card" style="margin-bottom:24px"><p class="k">stream=True</p><p>One frame at a time, low memory</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 2.4 · TRACKING ERRORS</p>
+<h2>What goes wrong and what it does to your count</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Error</th><th style="color:#C2410C;border-color:#c9c2b4">What happens</th><th style="color:#C2410C;border-color:#c9c2b4">Effect on count</th></tr><tr><td style="border-color:#d6cfc1">ID switch</td><td style="border-color:#d6cfc1">Two people swap IDs when they cross</td><td style="border-color:#d6cfc1">Count stays right, paths are wrong</td></tr><tr><td style="border-color:#d6cfc1">Fragmentation</td><td style="border-color:#d6cfc1">One person gets a new ID after occlusion</td><td style="border-color:#d6cfc1">Count goes up: double counting</td></tr><tr><td style="border-color:#d6cfc1">Missed track</td><td style="border-color:#d6cfc1">Person never detected well enough</td><td style="border-color:#d6cfc1">Count goes down</td></tr><tr><td style="border-color:#d6cfc1">Ghost track</td><td style="border-color:#d6cfc1">False positive gets an ID</td><td style="border-color:#d6cfc1">Count goes up</td></tr></table>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What is the difference between detection per frame and tracking?</li><li>What does the Kalman filter add?</li><li>How does ByteTrack use low-confidence boxes?</li><li>Why does tracking prevent double counting?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>2.4 Give every person in the simulation a stable ID and show a live counter of unique people</li></ul></div></div>
+<aside>Next week: project 2C. You attack your own model, then defend it.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m2">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

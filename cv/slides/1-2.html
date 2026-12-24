@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 1.2 · Networks and Convolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="110" y="200" width="440" height="90" rx="18" fill="#262626"/><rect x="150" y="320" width="440" height="90" rx="18" fill="#3a3a3a"/><rect x="190" y="440" width="440" height="90" rx="18" fill="#FFB547"/><rect x="230" y="560" width="440" height="90" rx="18" fill="#FF6A1A"/><rect x="270" y="680" width="440" height="90" rx="18" fill="#262626"/><path d="M60 250 V780" stroke="#FFB547" stroke-width="5" stroke-dasharray="10 10"/></svg>
+<p class="eye">STAGE 1 · WEEK 2</p>
+<h1 style="width:1050px;font-size:108px">Networks that learn to see</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Backpropagation, neural networks and convolutional layers</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Trace</p><p>How the chain rule carries the error backward through a computational graph</p></div><div class="card in d1" style="width:816px"><p class="k">Build</p><p>A two-layer neural network and explain why it needs a nonlinearity</p></div><div class="card in d2" style="width:816px"><p class="k">Compute</p><p>The output size of a convolution from kernel, stride and padding</p></div><div class="card in d3" style="width:816px"><p class="k">Train</p><p>Your first CNN on CIFAR-10 with PyTorch</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 1.3</p>
+<h1 style="width:1600px">Backpropagation and neural networks</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">How every weight learns how much it is to blame</p>
+<aside>Main source: CS231n Lecture 4. If it feels heavy, watch 3Blue1Brown Neural Networks chapters 1 to 4 first.</aside></section>
+<section>
+<p class="eye">LESSON 1.3 · COMPUTATIONAL GRAPH</p>
+<h2>Every model is a chain of small operations</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div class="card in d0" style="position:absolute;left:0px;top:0;width:374px;height:300px"><p class="k">x, W</p><p>Inputs and weights</p></div><svg style="position:absolute;left:382px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d1" style="position:absolute;left:430px;top:0;width:374px;height:300px"><p class="k">multiply</p><p>scores = W·x</p></div><svg style="position:absolute;left:812px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d2" style="position:absolute;left:860px;top:0;width:374px;height:300px"><p class="k">loss</p><p>softmax + cross-entropy</p></div><svg style="position:absolute;left:1242px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d3" style="position:absolute;left:1290px;top:0;width:374px;height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">L</p><p style="color:#0A0A0A">One number to make smaller</p></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Forward pass: compute left to right. Backward pass: send gradients right to left, one node at a time</p>
+</section>
+<section>
+<p class="eye">LESSON 1.3 · CHAIN RULE</p>
+<h2>Local gradient × upstream gradient</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">dL/dx = dL/dz · dz/dx</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">dL/dz</p><p>Upstream: how the loss changes with this node's output</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">dz/dx</p><p>Local: how this node's output changes with its input</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">add gate</p><p>Passes the gradient through unchanged</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">multiply gate</p><p>Swaps: each input gets the other input × upstream</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">max gate</p><p>Sends the gradient only to the winner</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">autograd</p><p>PyTorch does all of this when you call loss.backward()</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.3 · NEURAL NETWORK</p>
+<h2>Stack linear layers with a nonlinearity between</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Two layers: <b>f = W2 · max(0, W1 · x)</b></li><li>Without max(0, ·) two linear layers collapse into one linear layer</li><li>The hidden layer can learn many templates, not one per class</li><li>More layers and neurons = more capacity, and more risk of overfitting</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">ReLU</p><p>max(0, x): the default activation, cheap and works well</p></div><div class="card" style="margin-bottom:24px"><p class="k">Neuron</p><p>A weighted sum followed by an activation</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.3 · CODE</p>
+<h2>Backprop without writing a single derivative</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> torch<br>&nbsp;<br>x = torch.randn(64, 3072)<br>y = torch.randint(0, 10, (64,))<br>W1 = torch.randn(3072, 100, requires_grad=<span class="f">True</span>)<br>W2 = torch.randn(100, 10, requires_grad=<span class="f">True</span>)<br>&nbsp;<br>scores = torch.relu(x @ W1) @ W2<br>loss = torch.nn.functional.cross_entropy(scores, y)<br>loss.backward()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># fills W1.grad and W2.grad</span><br><span class="f">print</span>(W1.grad.shape)&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># torch.Size([3072, 100])</span></p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">requires_grad</p><p>Tells PyTorch to track every operation on this tensor</p></div><div class="card" style="margin-bottom:24px"><p class="k">Check yourself</p><p>Do backprop for 2 layers on paper once, then compare with .grad</p></div></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 1.4</p>
+<h1 style="width:1600px">Convolutional neural networks</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Keep the image as a grid, and slide small learned filters over it</p>
+<aside>Main source: CS231n Lecture 5. Then the PyTorch tutorial Training a Classifier.</aside></section>
+<section>
+<p class="eye">LESSON 1.4 · WHY CONVOLUTION</p>
+<h2>A fully connected layer forgets that pixels have neighbors</h2>
+<div class="row"><div class="col"><ul class="pts"><li>A filter is a small weight grid, like 3×3×3, slid across the whole image</li><li>The same filter is reused everywhere: <b>weight sharing</b></li><li>Each filter gives one activation map: where its pattern appears</li><li>Early layers find edges and colors, deeper layers find parts and objects</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Link to Stage 0</p><p>Sobel and blur were hand-made filters. Here the network learns them</p></div><div class="card" style="margin-bottom:24px"><p class="k">Fewer weights</p><p>3×3×3 = 27 weights, not 150,528</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.4 · OUTPUT SIZE</p>
+<h2>How big is the next layer?</h2>
+<p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">out = (N − F + 2P) / S + 1</p>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">N</p><p>Input width, like 32</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">F</p><p>Filter size, like 3 or 5</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">P</p><p>Padding: zeros added around the edge</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">S</p><p>Stride: how many pixels the filter jumps</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">example</p><p>N=32, F=5, P=2, S=1 → out = 32: same size</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">depth</p><p>Output depth = number of filters</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.4 · BUILDING BLOCKS</p>
+<h2>Four blocks build a classic CNN</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card in d0" style="width:386px"><p class="num">1</p><p class="k">CONV</p><p>Learned filters find patterns</p></div><div class="card in d1" style="width:386px"><p class="num">2</p><p class="k">ReLU</p><p>Keep only positive responses</p></div><div class="card in d2" style="width:386px"><p class="num">3</p><p class="k">POOL</p><p>2×2 max pooling halves width and height</p></div><div class="card in d3" style="width:386px"><p class="num">4</p><p class="k">FC</p><p>At the end, a linear layer turns features into class scores</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.4 · CODE</p>
+<h2>A small CNN in PyTorch</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> torch.nn <span class="f">as</span> nn<br>&nbsp;<br>net = nn.Sequential(<br>&nbsp;&nbsp;&nbsp;&nbsp;nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(),<br>&nbsp;&nbsp;&nbsp;&nbsp;nn.MaxPool2d(2),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># 32 -&gt; 16</span><br>&nbsp;&nbsp;&nbsp;&nbsp;nn.Conv2d(16, 32, 3, padding=1), nn.ReLU(),<br>&nbsp;&nbsp;&nbsp;&nbsp;nn.MaxPool2d(2),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># 16 -&gt; 8</span><br>&nbsp;&nbsp;&nbsp;&nbsp;nn.Flatten(),<br>&nbsp;&nbsp;&nbsp;&nbsp;nn.Linear(32 * 8 * 8, 10))</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">Conv2d(3, 16, 3)</p><p>3 input channels, 16 filters, each 3×3</p></div><div class="card" style="margin-bottom:24px"><p class="k">32 * 8 * 8</p><p>Depth × height × width after two pools</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 1.4 · CODE</p>
+<h2>The training loop you will reuse all term</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">for</span> epoch <span class="f">in</span> range(10):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> x, y <span class="f">in</span> train_loader:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opt.zero_grad()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># clear old gradients</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loss = loss_fn(net(x), y)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loss.backward()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c"># backprop</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opt.step()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<span class="c"># gradient descent step</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">print</span>(epoch, loss.item())</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">opt</p><p>torch.optim.SGD(net.parameters(), lr=0.01, momentum=0.9)</p></div><div class="card" style="margin-bottom:24px"><p class="k">Forgot zero_grad?</p><p>Gradients add up across steps and training goes wrong</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Four bugs everyone hits this week</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Symptom</th><th style="color:#C2410C;border-color:#c9c2b4">Cause</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr><td style="border-color:#d6cfc1">Shape mismatch at Linear</td><td style="border-color:#d6cfc1">Wrong flatten size</td><td style="border-color:#d6cfc1">Print x.shape before Flatten</td></tr><tr><td style="border-color:#d6cfc1">Loss stops falling early</td><td style="border-color:#d6cfc1">No ReLU between layers</td><td style="border-color:#d6cfc1">Add the nonlinearity</td></tr><tr><td style="border-color:#d6cfc1">Gradients grow every step</td><td style="border-color:#d6cfc1">Missing opt.zero_grad()</td><td style="border-color:#d6cfc1">Call it at the start of each step</td></tr><tr><td style="border-color:#d6cfc1">Training very slow in Colab</td><td style="border-color:#d6cfc1">Running on CPU</td><td style="border-color:#d6cfc1">Runtime → GPU, then .to("cuda")</td></tr></table>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>What is the chain rule, and how does backprop use it?</li><li>Why does a network need a nonlinearity?</li><li>What does one conv filter do, and why share weights?</li><li>Compute the output size for N=32, F=3, P=1, S=2</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>1.3 Backprop a two-layer network on paper, then check it with PyTorch</li><li>1.4 Train your first CNN on CIFAR-10 and record test accuracy</li></ul></div></div>
+<aside>Next week: training networks well. Activations, batch norm, augmentation and dropout.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

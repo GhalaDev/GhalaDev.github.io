@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 2.5 · Project: Hack Your Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="70" y="160" width="600" height="760" rx="30" fill="#1B1B1B"/><circle cx="300" cy="380" r="70" fill="#3a3a3a"/><path d="M190 700 Q300 520 410 700Z" fill="#3a3a3a"/><rect x="200" y="290" width="210" height="440" fill="none" stroke="#FF6A1A" stroke-width="8"/><rect x="200" y="246" width="250" height="44" fill="#FF6A1A"/><text x="212" y="278" font-family="IBM Plex Mono" font-size="28" font-weight="700" fill="#0A0A0A">person 0.94</text><rect x="470" y="600" width="140" height="120" fill="none" stroke="#FFB547" stroke-width="6" stroke-dasharray="14 10"/></svg>
+<p class="eye">STAGE 2 · WEEK 5</p>
+<h1 style="width:1050px;font-size:108px">Hack your own model</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Adversarial patches against person detectors, and how to defend MERSAD</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Explain</p><p>How a printed patch can make a detector miss a person</p></div><div class="card in d1" style="width:816px"><p class="k">Attack</p><p>Optimize a patch that lowers your own model's person confidence</p></div><div class="card in d2" style="width:816px"><p class="k">Prove</p><p>That the attack works better than a random patch of the same size</p></div><div class="card in d3" style="width:816px"><p class="k">Defend</p><p>With adversarial training, and report before and after</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 2.5</p>
+<h1 style="width:1600px">Project: hack your model</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Play the attacker, then the defender, on your own MERSAD model only</p>
+<aside>Paper: Fooling Automated Surveillance Cameras (Thys et al., 2019). Read the abstract, Figure 1 and results.</aside></section>
+<section>
+<p class="eye">LESSON 2.5 · THE ATTACK</p>
+<h2>A picture that hides a person</h2>
+<div class="row"><div class="col"><ul class="pts"><li>The patch pixels are the only thing we change</li><li>Freeze the detector, compute the gradient of the person score <b>with respect to the patch</b></li><li>Step the patch to make that score smaller</li><li>Add rules so it still works after printing: smooth colors, printable colors, random rotation and light</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Stage 1 link</p><p>Same backprop, but we update the input instead of the weights</p></div><div class="card" style="margin-bottom:24px"><p class="k">Ethics</p><p>Only on your own model and your own images</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.5 · OPTIMIZATION LOOP</p>
+<h2>Train a patch, not a network</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div class="card in d0" style="position:absolute;left:0px;top:0;width:374px;height:300px"><p class="k">Paste</p><p>Put the patch on each person in a batch of SARD images</p></div><svg style="position:absolute;left:382px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d1" style="position:absolute;left:430px;top:0;width:374px;height:300px"><p class="k">Detect</p><p>Run the frozen YOLO</p></div><svg style="position:absolute;left:812px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d2" style="position:absolute;left:860px;top:0;width:374px;height:300px"><p class="k">Loss</p><p>Person confidence + smoothness + printability</p></div><svg style="position:absolute;left:1242px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d3" style="position:absolute;left:1290px;top:0;width:374px;height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Update</p><p style="color:#0A0A0A">Gradient step on the patch pixels only</p></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Random scale, rotation and brightness at every step make the patch robust in the real world</p>
+</section>
+<section class="light">
+<p class="eye">LESSON 2.5 · PROVE IT</p>
+<h2>An attack needs a control</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Condition</th><th style="color:#C2410C;border-color:#c9c2b4">Recall on test</th><th style="color:#C2410C;border-color:#c9c2b4">Reads as</th></tr><tr><td style="border-color:#d6cfc1">No patch</td><td style="border-color:#d6cfc1">0.86</td><td style="border-color:#d6cfc1">Your baseline</td></tr><tr><td style="border-color:#d6cfc1">Random noise patch</td><td style="border-color:#d6cfc1">0.83</td><td style="border-color:#d6cfc1">Covering part of a person hurts a little</td></tr><tr><td style="border-color:#d6cfc1">Adversarial patch</td><td style="border-color:#d6cfc1">0.31</td><td style="border-color:#d6cfc1">The attack is real</td></tr><tr><td style="border-color:#d6cfc1">After defense</td><td style="border-color:#d6cfc1">0.74</td><td style="border-color:#d6cfc1">Adversarial training recovers most of it</td></tr></table>
+<aside>Example numbers showing the table format. Your measured values are the result of the project.</aside></section>
+<section>
+<p class="eye">LESSON 2.5 · DEFENSES</p>
+<h2>Three ways to fight back</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card in d0" style="width:528px"><p class="num">1</p><p class="k">Adversarial training</p><p>Add images with patches to training, labeled as person. The project's main defense</p></div><div class="card in d1" style="width:528px"><p class="num">2</p><p class="k">Input checks</p><p>Flag regions with unnatural, high-frequency texture</p></div><div class="card in d2" style="width:528px"><p class="num">3</p><p class="k">Tracking</p><p>A person who suddenly disappears mid-track is suspicious: stage 3 rules</p></div></div>
+</section>
+<section>
+<p class="eye">LESSON 2.5 · WHY IT MATTERS</p>
+<h2>Security for vision systems</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Surveillance, self-driving cars and rescue drones all trust a detector</li><li>An attacker can be invisible without touching the system</li><li>Robustness is now part of evaluating any model</li><li>This connects your cyber security background to computer vision</li></ul></div></div>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>How can a sticker change a model's decision?</li><li>Why compare with a random patch?</li><li>Why is this dangerous for surveillance and rescue?</li><li>How well did adversarial training defend, and what did it cost in clean accuracy?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>2.5 Finish project 2C: attack code, defense code, before/after table and a short video</li></ul></div></div>
+<aside>Do the after-stage check on the roadmap. Next stage: understanding video and behavior.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m2">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

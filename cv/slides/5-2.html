@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Capstone 5.2 · Connecting the Modules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><path d="M80 260 C260 180 460 340 660 260" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 246 L668 260 L640 274" fill="#3a3a3a"/><path d="M80 380 C260 300 460 460 660 380" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 366 L668 380 L640 394" fill="#FFB547"/><path d="M80 500 C260 420 460 580 660 500" stroke="#FF6A1A" stroke-width="6" fill="none" opacity=".8"/><path d="M640 486 L668 500 L640 514" fill="#FF6A1A"/><path d="M80 620 C260 540 460 700 660 620" stroke="#FFB547" stroke-width="6" fill="none" opacity=".8"/><path d="M640 606 L668 620 L640 634" fill="#FFB547"/><path d="M80 740 C260 660 460 820 660 740" stroke="#3a3a3a" stroke-width="6" fill="none" opacity=".8"/><path d="M640 726 L668 740 L640 754" fill="#3a3a3a"/></svg>
+<p class="eye">CAPSTONE · WEEK 2</p>
+<h1 style="width:1050px;font-size:108px">Make it one system</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Moving your stage tools into EVIDENCE and testing on 10 files</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Port</p><p>Your code from stages 1 to 4 into modules that follow the contract</p></div><div class="card in d1" style="width:816px"><p class="k">Run</p><p>All modules on the same file in one command</p></div><div class="card in d2" style="width:816px"><p class="k">Test</p><p>On 10 files with known answers</p></div><div class="card in d3" style="width:816px"><p class="k">Log</p><p>Every failure and the fix you made</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 5.2</p>
+<h1 style="width:1600px">Connecting the modules</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">The hardest part of any real project is the glue</p>
+<aside>Work module by module. Do not move on until one runs end to end.</aside></section>
+<section>
+<p class="eye">LESSON 5.2 · RUNNER</p>
+<h2>run.py</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">import</span> json, sys<br><span class="f">from</span> modules <span class="f">import</span> integrity, source, people, behavior, attack<br>&nbsp;<br>path = sys.argv[1]<br>results = []<br><span class="f">for</span> mod <span class="f">in</span> [integrity, source, people, behavior, attack]:<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">try</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;results.append(mod.run(path))<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">except</span> Exception <span class="f">as</span> e:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;results.append({<span class="s">"module"</span>: mod.__name__, <span class="s">"error"</span>: str(e)})<br>json.dump(results, open(<span class="s">"out/results.json"</span>, <span class="s">"w"</span>), indent=2)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">try / except</p><p>One broken module never stops the report</p></div><div class="card" style="margin-bottom:24px"><p class="k">results.json</p><p>The report reads only this file</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 5.2 · TEST SET</p>
+<h2>10 files with known answers</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">File</th><th style="color:#C2410C;border-color:#c9c2b4">Truth</th><th style="color:#C2410C;border-color:#c9c2b4">Tests</th></tr><tr><td style="border-color:#d6cfc1">3 normal videos</td><td style="border-color:#d6cfc1">Real, no events</td><td style="border-color:#d6cfc1">False alarms</td></tr><tr><td style="border-color:#d6cfc1">2 behavior videos</td><td style="border-color:#d6cfc1">Loitering, abandoned bag</td><td style="border-color:#d6cfc1">Behavior module</td></tr><tr><td style="border-color:#d6cfc1">2 edited images</td><td style="border-color:#d6cfc1">Clone, splice</td><td style="border-color:#d6cfc1">Integrity module</td></tr><tr><td style="border-color:#d6cfc1">1 generated image</td><td style="border-color:#d6cfc1">AI-made</td><td style="border-color:#d6cfc1">AI detector</td></tr><tr><td style="border-color:#d6cfc1">1 patch video</td><td style="border-color:#d6cfc1">Person holds your patch</td><td style="border-color:#d6cfc1">Attack check</td></tr><tr><td style="border-color:#d6cfc1">1 phone photo</td><td style="border-color:#d6cfc1">Known phone</td><td style="border-color:#d6cfc1">Source module</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 5.2 · COMMON GLUE PROBLEMS</p>
+<h2>Expect these</h2>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card in d0" style="width:386px"><p class="num">1</p><p class="k">Different inputs</p><p>One tool wants frames, another a file path. Convert at the module edge</p></div><div class="card in d1" style="width:386px"><p class="num">2</p><p class="k">Speed</p><p>Run heavy models on sampled frames, not every frame</p></div><div class="card in d2" style="width:386px"><p class="num">3</p><p class="k">Versions</p><p>Pin your libraries in requirements.txt</p></div><div class="card in d3" style="width:386px"><p class="num">4</p><p class="k">Paths</p><p>Never hard-code your laptop's folders</p></div></div>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Where was the hardest connection point?</li><li>Which module was slowest, and how did you speed it up?</li><li>How many of your 10 files gave the right answer?</li><li>What failed, and what did you change?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>5.2 All modules running on the same video and producing their results</li></ul></div></div>
+<aside>Next week: the report, the demo and the launch.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m5">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

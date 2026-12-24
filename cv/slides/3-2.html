@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 3.2 · From Tracks to Behavior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="80" y="640" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.25"/><rect x="220" y="560" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.45"/><rect x="360" y="470" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="0.7"/><rect x="500" y="380" width="120" height="200" fill="none" stroke="#FF6A1A" stroke-width="6" opacity="1"/><path d="M140 740 Q300 640 420 570 T600 480" stroke="#FFB547" stroke-width="6" fill="none" stroke-dasharray="16 12"/><rect x="500" y="336" width="120" height="44" fill="#FF6A1A"/><text x="512" y="368" font-family="IBM Plex Mono" font-size="28" font-weight="700" fill="#0A0A0A">ID 7</text></svg>
+<p class="eye">STAGE 3 · WEEK 2</p>
+<h1 style="width:1050px;font-size:108px">From paths to behavior</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">Zones, timers and rules for loitering and abandoned objects</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Test</p><p>Whether a tracked person is inside a polygon zone</p></div><div class="card in d1" style="width:816px"><p class="k">Measure</p><p>How long each ID stays in a zone, in seconds</p></div><div class="card in d2" style="width:816px"><p class="k">Design</p><p>An abandoned object rule from simple conditions</p></div><div class="card in d3" style="width:816px"><p class="k">Reduce</p><p>False alarms with time windows and distance thresholds</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 3.3</p>
+<h1 style="width:1600px">Loitering inside a zone</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">Someone stays in one place much longer than normal</p>
+<aside>Main source: Ultralytics Solutions page. Reuse Track from stage 2.</aside></section>
+<section>
+<p class="eye">LESSON 3.3 · INSIDE THE ZONE</p>
+<h2>Which point of the box decides?</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Draw the zone as a polygon of points on the frame</li><li>Use the <b>bottom-center</b> of the box: where the feet touch the ground</li><li>cv2.pointPolygonTest returns positive inside, negative outside</li><li>The box center can be inside while the person is outside, because of perspective</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Zone tool</p><p>Click points on a frame and save them as a list</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 3.3 · CODE</p>
+<h2>A timer per ID</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p style="font-size:21px"><span class="f">import</span> cv2, numpy <span class="f">as</span> np<br>zone = np.array([[400, 300], [900, 300], [950, 700], [350, 700]])<br>enter, alerted = {}, set()<br>&nbsp;<br><span class="f">for</span> r <span class="f">in</span> model.track(src, stream=<span class="f">True</span>, persist=<span class="f">True</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;t = frame_index / fps<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> (x1, y1, x2, y2), i <span class="f">in</span> zip(r.boxes.xyxy.tolist(), r.boxes.id.int().tolist()):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;feet = ((x1 + x2) / 2, y2)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> cv2.pointPolygonTest(zone, feet, <span class="f">False</span>) &gt;= 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter.setdefault(i, t)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> t - enter[i] &gt; 30 <span class="f">and</span> i <span class="f">not</span> <span class="f">in</span> alerted:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alerted.add(i); <span class="f">print</span>(<span class="s">"loitering"</span>, i, round(t))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">else</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter.pop(i, <span class="f">None</span>)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">Video time</p><p>Use frame index ÷ fps, not the wall clock</p></div><div class="card" style="margin-bottom:24px"><p class="k">alerted</p><p>One alert per person, not one per frame</p></div></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 3.4</p>
+<h1 style="width:1600px">Abandoned object</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">A bag stays still after its owner walks away</p>
+<aside>You design this rule yourself, using tracking from stage 2.</aside></section>
+<section>
+<p class="eye">LESSON 3.4 · THE RULE</p>
+<h2>Four conditions, all must hold</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div class="card in d0" style="position:absolute;left:0px;top:0;width:374px;height:300px"><p class="k">Static</p><p>A bag track barely moves for N seconds</p></div><svg style="position:absolute;left:382px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d1" style="position:absolute;left:430px;top:0;width:374px;height:300px"><p class="k">Owner</p><p>The person nearest when the bag first appeared</p></div><svg style="position:absolute;left:812px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d2" style="position:absolute;left:860px;top:0;width:374px;height:300px"><p class="k">Distance</p><p>Owner is farther than D pixels away</p></div><svg style="position:absolute;left:1242px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d3" style="position:absolute;left:1290px;top:0;width:374px;height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Alert</p><p style="color:#0A0A0A">For longer than T seconds</p></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Each condition removes a kind of false alarm. Tune N, D and T on your own videos</p>
+</section>
+<section class="light">
+<p class="eye">LESSON 3.4 · FALSE ALARMS</p>
+<h2>What fools the rule and how to fix it</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">False alarm</th><th style="color:#C2410C;border-color:#c9c2b4">Why</th><th style="color:#C2410C;border-color:#c9c2b4">Fix</th></tr><tr><td style="border-color:#d6cfc1">Owner sits down next to the bag</td><td style="border-color:#d6cfc1">Bag is static</td><td style="border-color:#d6cfc1">Distance condition</td></tr><tr><td style="border-color:#d6cfc1">Bag detected once, then lost</td><td style="border-color:#d6cfc1">Track too short</td><td style="border-color:#d6cfc1">Require N seconds of track</td></tr><tr><td style="border-color:#d6cfc1">Owner hidden behind a pillar</td><td style="border-color:#d6cfc1">Owner track broken</td><td style="border-color:#d6cfc1">Wait T seconds before alerting</td></tr><tr><td style="border-color:#d6cfc1">Chair detected as bag</td><td style="border-color:#d6cfc1">Detector error</td><td style="border-color:#d6cfc1">Only bag classes, higher confidence</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 3.4 · MEASURING IT</p>
+<h2>A rule is only as good as its numbers</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Write down every true event in your test videos with its time</li><li>Run the system and list every alert</li><li>An alert within a few seconds of a true event = correct</li><li>Report: correct alerts, false alarms, missed events</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Goal</p><p>No missed events, then as few false alarms as possible</p></div></div></div>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>How do you know a person is inside a zone?</li><li>How do you measure how long they stayed?</li><li>How do you link a bag to its owner?</li><li>What causes false alarms in the abandoned object rule?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>3.3 A timer for each person inside a zone you draw, with an alert after 30 seconds</li><li>3.4 Film a video at home with a bag and test your rule</li></ul></div></div>
+<aside>Next week: project 3C, both rules in one system.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m3">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Lecture 4.1 · Compression and Metadata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:block}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(transparent,#060606cc);color:#F3F1E7;font:600 14px Inter,Arial,sans-serif}
+#bar button,#bar a{background:#161616;color:#F3F1E7;border:0;border-radius:10px;min-width:44px;height:40px;font:600 15px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+#bar .sp{flex:1} #prog{position:fixed;left:0;top:0;height:3px;background:#FF6A1A;transition:width .2s}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section class="cover" data-transition="fade">
+<svg aria-hidden="true" style="position:absolute;left:1180px;top:0;width:740px;height:1080px" width="740" height="1080" viewBox="0 0 740 1080"><rect x="90" y="170" width="560" height="720" rx="16" fill="#1B1B1B"/><rect x="90" y="170" width="80" height="80" fill="#262626"/><rect x="170" y="170" width="80" height="80" fill="#262626"/><rect x="250" y="170" width="80" height="80" fill="#262626"/><rect x="330" y="170" width="80" height="80" fill="#262626"/><rect x="410" y="170" width="80" height="80" fill="#262626"/><rect x="490" y="170" width="80" height="80" fill="#262626"/><rect x="570" y="170" width="80" height="80" fill="#262626"/><rect x="90" y="250" width="80" height="80" fill="#262626"/><rect x="170" y="250" width="80" height="80" fill="#262626"/><rect x="250" y="250" width="80" height="80" fill="#262626"/><rect x="330" y="250" width="80" height="80" fill="#262626"/><rect x="410" y="250" width="80" height="80" fill="#262626"/><rect x="490" y="250" width="80" height="80" fill="#262626"/><rect x="570" y="250" width="80" height="80" fill="#262626"/><rect x="90" y="330" width="80" height="80" fill="#262626"/><rect x="170" y="330" width="80" height="80" fill="#262626"/><rect x="250" y="330" width="80" height="80" fill="#262626"/><rect x="330" y="330" width="80" height="80" fill="#262626"/><rect x="410" y="330" width="80" height="80" fill="#262626"/><rect x="490" y="330" width="80" height="80" fill="#262626"/><rect x="570" y="330" width="80" height="80" fill="#3a3a3a"/><rect x="90" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="170" y="410" width="80" height="80" fill="#FF6A1A"/><rect x="250" y="410" width="80" height="80" fill="#3a3a3a"/><rect x="330" y="410" width="80" height="80" fill="#262626"/><rect x="410" y="410" width="80" height="80" fill="#262626"/><rect x="490" y="410" width="80" height="80" fill="#262626"/><rect x="570" y="410" width="80" height="80" fill="#262626"/><rect x="90" y="490" width="80" height="80" fill="#262626"/><rect x="170" y="490" width="80" height="80" fill="#262626"/><rect x="250" y="490" width="80" height="80" fill="#262626"/><rect x="330" y="490" width="80" height="80" fill="#262626"/><rect x="410" y="490" width="80" height="80" fill="#262626"/><rect x="490" y="490" width="80" height="80" fill="#262626"/><rect x="570" y="490" width="80" height="80" fill="#262626"/><rect x="90" y="570" width="80" height="80" fill="#262626"/><rect x="170" y="570" width="80" height="80" fill="#262626"/><rect x="250" y="570" width="80" height="80" fill="#262626"/><rect x="330" y="570" width="80" height="80" fill="#262626"/><rect x="410" y="570" width="80" height="80" fill="#262626"/><rect x="490" y="570" width="80" height="80" fill="#262626"/><rect x="570" y="570" width="80" height="80" fill="#262626"/><rect x="90" y="650" width="80" height="80" fill="#262626"/><rect x="170" y="650" width="80" height="80" fill="#262626"/><rect x="250" y="650" width="80" height="80" fill="#262626"/><rect x="330" y="650" width="80" height="80" fill="#262626"/><rect x="410" y="650" width="80" height="80" fill="#262626"/><rect x="490" y="650" width="80" height="80" fill="#262626"/><rect x="570" y="650" width="80" height="80" fill="#262626"/><rect x="90" y="730" width="80" height="80" fill="#262626"/><rect x="170" y="730" width="80" height="80" fill="#262626"/><rect x="250" y="730" width="80" height="80" fill="#262626"/><rect x="330" y="730" width="80" height="80" fill="#262626"/><rect x="410" y="730" width="80" height="80" fill="#262626"/><rect x="490" y="730" width="80" height="80" fill="#262626"/><rect x="570" y="730" width="80" height="80" fill="#262626"/><rect x="90" y="810" width="80" height="80" fill="#262626"/><rect x="170" y="810" width="80" height="80" fill="#262626"/><rect x="250" y="810" width="80" height="80" fill="#262626"/><rect x="330" y="810" width="80" height="80" fill="#262626"/><rect x="410" y="810" width="80" height="80" fill="#262626"/><rect x="490" y="810" width="80" height="80" fill="#262626"/><rect x="570" y="810" width="80" height="80" fill="#262626"/><circle cx="420" cy="420" r="170" fill="none" stroke="#FFB547" stroke-width="18"/><line x1="540" y1="540" x2="660" y2="660" stroke="#FFB547" stroke-width="30" stroke-linecap="round"/></svg>
+<p class="eye">STAGE 4 · WEEK 1</p>
+<h1 style="width:1050px;font-size:108px">Every edit leaves a trace</h1>
+<p style="font-size:40px;margin-top:40px;width:960px" class="mute">JPEG compression, error level analysis and what EXIF can and cannot prove</p>
+</section>
+<section>
+<p class="eye">THIS WEEK</p>
+<h2>By the end of the week you will be able to</h2>
+<div class="row" style="flex-wrap:wrap;gap:32px"><div class="card in d0" style="width:816px"><p class="k">Explain</p><p>How JPEG compression works in 8×8 blocks and why edits disturb it</p></div><div class="card in d1" style="width:816px"><p class="k">Run</p><p>Error level analysis and read its heatmap carefully</p></div><div class="card in d2" style="width:816px"><p class="k">Read</p><p>EXIF metadata and say what it can and cannot prove</p></div><div class="card in d3" style="width:816px"><p class="k">Test</p><p>Your tools on images you edited yourself</p></div></div>
+</section>
+<section class="hot" data-transition="fade">
+<p class="eye">LESSON 4.1</p>
+<h1 style="width:1600px">Compression and metadata</h1>
+<p style="font-size:40px;margin-top:40px;width:1400px">A photo carries the history of how it was saved</p>
+<aside>Main source: Hany Farid, Digital Image Forensics: the JPEG and compression sections.</aside></section>
+<section>
+<p class="eye">LESSON 4.1 · HOW JPEG SAVES</p>
+<h2>Lossy, block by block</h2>
+<div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div class="card in d0" style="position:absolute;left:0px;top:0;width:374px;height:300px"><p class="k">Color</p><p>Convert to brightness + color, shrink the color</p></div><svg style="position:absolute;left:382px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d1" style="position:absolute;left:430px;top:0;width:374px;height:300px"><p class="k">Blocks</p><p>Cut into 8×8 pixel blocks</p></div><svg style="position:absolute;left:812px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d2" style="position:absolute;left:860px;top:0;width:374px;height:300px"><p class="k">DCT</p><p>Turn each block into frequencies</p></div><svg style="position:absolute;left:1242px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card in d3" style="position:absolute;left:1290px;top:0;width:374px;height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Quantize</p><p style="color:#0A0A0A">Round off fine detail: this is the loss</p></div></div>
+<p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">The quality setting decides how hard the rounding is. Each save rounds again</p>
+</section>
+<section>
+<p class="eye">LESSON 4.1 · WHY EDITS SHOW</p>
+<h2>Pasted regions have a different past</h2>
+<div class="row"><div class="col"><ul class="pts"><li>A pasted region was compressed in another file, at another quality</li><li>Its 8×8 grid may not line up with the rest of the image</li><li>Re-saving affects it differently from the original area</li><li>Forensics looks for these <b>inconsistencies</b>, not for the edit itself</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Double JPEG</p><p>Saving twice leaves a pattern in the DCT values</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 4.1 · ERROR LEVEL ANALYSIS</p>
+<h2>Re-save and compare</h2>
+<div class="row"><div class="col"><ul class="pts"><li>Save the image again at a known quality, like 90</li><li>Subtract it from the original and amplify the difference</li><li>Areas already compressed many times change little</li><li>A recently pasted area can change <b>more</b>: it lights up</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Careful</p><p>Edges, text and high-contrast areas always light up. ELA is a hint, not proof</p></div><div class="card" style="margin-bottom:24px"><p class="k">Fails when</p><p>The image was re-saved many times or resized</p></div></div></div>
+</section>
+<section>
+<p class="eye">LESSON 4.1 · CODE</p>
+<h2>ELA in a few lines</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> PIL <span class="f">import</span> Image, ImageChops, ImageEnhance<br>&nbsp;<br>img = Image.open(<span class="s">"photo.jpg"</span>).convert(<span class="s">"RGB"</span>)<br>img.save(<span class="s">"resaved.jpg"</span>, quality=90)<br>diff = ImageChops.difference(img, Image.open(<span class="s">"resaved.jpg"</span>))<br>mx = max(e[1] <span class="f">for</span> e <span class="f">in</span> diff.getextrema()) <span class="f">or</span> 1<br>ela = ImageEnhance.Brightness(diff).enhance(255 / mx)<br>ela.save(<span class="s">"ela.png"</span>)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">enhance</p><p>Stretches the tiny differences so you can see them</p></div><div class="card" style="margin-bottom:24px"><p class="k">Compare</p><p>Always look at ELA next to the original image</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">LESSON 4.1 · EXIF</p>
+<h2>What metadata says, and how far to trust it</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Field</th><th style="color:#C2410C;border-color:#c9c2b4">Tells you</th><th style="color:#C2410C;border-color:#c9c2b4">But</th></tr><tr><td style="border-color:#d6cfc1">Make, Model</td><td style="border-color:#d6cfc1">Which camera or phone</td><td style="border-color:#d6cfc1">Easy to edit or remove</td></tr><tr><td style="border-color:#d6cfc1">DateTimeOriginal</td><td style="border-color:#d6cfc1">When it was taken</td><td style="border-color:#d6cfc1">Uses the device clock, may be wrong</td></tr><tr><td style="border-color:#d6cfc1">GPS</td><td style="border-color:#d6cfc1">Where it was taken</td><td style="border-color:#d6cfc1">Often stripped by social media</td></tr><tr><td style="border-color:#d6cfc1">Software</td><td style="border-color:#d6cfc1">Last program that saved it</td><td style="border-color:#d6cfc1">Missing EXIF proves nothing either</td></tr></table>
+</section>
+<section>
+<p class="eye">LESSON 4.1 · CODE</p>
+<h2>Reading EXIF</h2>
+<div class="row"><div class="code" style="width:1040px;flex:none"><p><span class="f">from</span> PIL <span class="f">import</span> Image, ExifTags<br>&nbsp;<br>exif = Image.open(<span class="s">"photo.jpg"</span>).getexif()<br><span class="f">for</span> k, v <span class="f">in</span> exif.items():<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">print</span>(ExifTags.TAGS.get(k, k), v)</p></div><div class="col"><div class="card" style="margin-bottom:24px"><p class="k">Empty?</p><p>WhatsApp and most platforms remove EXIF on upload</p></div><div class="card" style="margin-bottom:24px"><p class="k">Stage 1 link</p><p>Camera fingerprint works even when EXIF is gone</p></div></div></div>
+</section>
+<section class="light">
+<p class="eye">REVIEW</p>
+<h2>Mistakes analysts make</h2>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Mistake</th><th style="color:#C2410C;border-color:#c9c2b4">Why it is wrong</th><th style="color:#C2410C;border-color:#c9c2b4">Do instead</th></tr><tr><td style="border-color:#d6cfc1">"ELA is bright, so it is fake"</td><td style="border-color:#d6cfc1">Edges are always bright</td><td style="border-color:#d6cfc1">Compare similar textures</td></tr><tr><td style="border-color:#d6cfc1">"EXIF says iPhone, so it is real"</td><td style="border-color:#d6cfc1">EXIF is editable</td><td style="border-color:#d6cfc1">Treat as a clue</td></tr><tr><td style="border-color:#d6cfc1">Testing only on internet images</td><td style="border-color:#d6cfc1">You do not know the truth</td><td style="border-color:#d6cfc1">Edit your own images first</td></tr><tr><td style="border-color:#d6cfc1">One tool, one verdict</td><td style="border-color:#d6cfc1">Every tool has blind spots</td><td style="border-color:#d6cfc1">Combine evidence: project 4A</td></tr></table>
+</section>
+<section class="hot">
+<p class="eye">YOUR TURN</p>
+<h2>Summarize, then build</h2>
+<div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>Why does an edited region compress differently?</li><li>What can EXIF tell you, and what can it never prove?</li><li>Why do edges light up in ELA?</li><li>Which of your own edits did ELA catch, and which did it miss?</li></ul></div>
+<div class="col"><h3>Apply this week</h3><ul class="pts"><li>4.1 An ELA + EXIF script, tested on images you edited yourself</li></ul></div></div>
+<aside>Next week: finding copied and pasted regions inside one image.</aside></section>
+</div>
+<div id="bar"><a href="../index.html#m4">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();go(i);
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>
