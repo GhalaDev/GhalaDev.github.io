@@ -41,6 +41,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>A small statistical model per pixel</h2>
 <div class="row"><div class="col"><ul class="pts"><li>Each pixel keeps a mix of Gaussian distributions of its usual colors</li><li>A new value that fits none of them is foreground</li><li>The model updates every frame with a learning rate</li><li>detectShadows marks shadows gray (127), so you can drop them</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">history</p><p>How many frames shape the background</p></div><div class="card" style="margin-bottom:24px"><p class="k">varThreshold</p><p>How different a pixel must be to count as moving</p></div></div></div>
 </section>
+<section data-anim="bgs">
+<p class="eye">LESSON 3.1 · SEE IT MOVE</p>
+<h2>From frame to motion mask</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 3.1 · CODE</p>
 <h2>A motion detector in 15 lines</h2>
@@ -62,6 +67,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>Sparse vs dense flow</h2>
 <div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Sparse: Lucas-Kanade</h3><ul class="pts"><li style="font-size:30px">Track a few good corners from frame to frame</li><li style="font-size:30px">Fast</li><li style="font-size:30px">cv2.calcOpticalFlowPyrLK</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Dense: Farneback</h3><ul class="pts"><li style="font-size:30px">A vector for every pixel</li><li style="font-size:30px">Slower, but shows the whole motion field</li><li style="font-size:30px">cv2.calcOpticalFlowFarneback, show as color: hue = direction</li></ul></div></div>
 </section>
+<section data-anim="flow">
+<p class="eye">LESSON 3.2 · SEE IT MOVE</p>
+<h2>Motion vectors between two frames</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 3.2 · CODE</p>
 <h2>Dense flow as arrows</h2>
@@ -80,4 +90,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Next week: from tracks to behavior. Loitering and abandoned objects.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m3">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

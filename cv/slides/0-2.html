@@ -64,6 +64,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 </div>
 <aside>Find your own ranges with trackbars: one slider per value, watch the mask live, write the numbers down.</aside>
 </section>
+<section data-anim="hsv">
+<p class="eye">LESSON 0.4 · SEE IT MOVE</p>
+<h2>Picking a color range in HSV</h2>
+<div class="anim"></div>
+</section>
 
 <section id="morph" class="light">
 <p class="eye">LESSON 0.4 · CLEANING MASKS</p>
@@ -77,6 +82,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 </table>
 <p style="margin-top:32px;font-family:'IBM Plex Mono',monospace;font-size:26px">mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))</p>
 <aside>The 5 by 5 kernel is the brush size. Bigger kernels clean more but eat edges.</aside>
+</section>
+<section data-anim="morph">
+<p class="eye">LESSON 0.4 · SEE IT MOVE</p>
+<h2>Opening and closing a noisy mask</h2>
+<div class="anim"></div>
 </section>
 
 <section id="s5" class="hot" data-transition="fade">
@@ -153,6 +163,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 </div>
 <aside>This sliding window idea is exactly what a convolution layer in a CNN does in Stage 1, except the network learns the numbers itself.</aside>
 </section>
+<section data-anim="blur">
+<p class="eye">LESSON 0.6 · SEE IT MOVE</p>
+<h2>A blur window sliding over the image</h2>
+<div class="anim"></div>
+</section>
 
 <section id="canny" class="light">
 <p class="eye">LESSON 0.6 · CANNY</p>
@@ -209,4 +224,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 
 </div>
 <div id="bar"><a href="../index.html#m0">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

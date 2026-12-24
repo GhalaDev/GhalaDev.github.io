@@ -47,6 +47,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">out = F(x) + x</p>
 <div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">x</p><p>The input, carried by a shortcut</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">F(x)</p><p>Two conv layers learn only the residual</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">+ x</p><p>If F learns 0, the block simply copies its input</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">gradients</p><p>Flow straight back through the shortcut</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">result</p><p>Networks of 100+ layers train well</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">today</p><p>Almost every modern vision model uses shortcuts</p></div></div>
 </section>
+<section data-anim="resid">
+<p class="eye">LESSON 1.6 · SEE IT MOVE</p>
+<h2>The shortcut in a residual block</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 1.6 · TRANSFER LEARNING</p>
 <h2>Reuse what ImageNet already taught</h2>
@@ -87,4 +92,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Do the after-stage check on the roadmap. Next stage: detection and tracking for MERSAD.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

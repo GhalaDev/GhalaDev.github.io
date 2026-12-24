@@ -57,6 +57,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Frames</p><p>Sample 10 frames per video</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Faces</p><p>Crop the face with a face detector</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Train</p><p>ResNet or EfficientNet with transfer learning: real vs fake</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Video score</p><p style="color:#0A0A0A">Average the frame scores</p></div></div></div>
 <p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Split by video and by person, so the same face is never in train and test</p>
 </section>
+<section data-anim="vscore">
+<p class="eye">LESSON 4.4 · SEE IT MOVE</p>
+<h2>From frame scores to a video score</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 4.4 · GENERALIZATION</p>
 <h2>The big unsolved problem</h2>
@@ -70,4 +75,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Next week: project 4A, all your forensics tools in one lab.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m4">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

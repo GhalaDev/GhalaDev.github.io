@@ -37,6 +37,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Color</p><p>Convert to brightness + color, shrink the color</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Blocks</p><p>Cut into 8×8 pixel blocks</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">DCT</p><p>Turn each block into frequencies</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Quantize</p><p style="color:#0A0A0A">Round off fine detail: this is the loss</p></div></div></div>
 <p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">The quality setting decides how hard the rounding is. Each save rounds again</p>
 </section>
+<section data-anim="jpeg">
+<p class="eye">LESSON 4.1 · SEE IT MOVE</p>
+<h2>What JPEG does to one block</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 4.1 · WHY EDITS SHOW</p>
 <h2>Pasted regions have a different past</h2>
@@ -46,6 +51,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <p class="eye">LESSON 4.1 · ERROR LEVEL ANALYSIS</p>
 <h2>Re-save and compare</h2>
 <div class="row"><div class="col"><ul class="pts"><li>Save the image again at a known quality, like 90</li><li>Subtract it from the original and amplify the difference</li><li>Areas already compressed many times change little</li><li>A recently pasted area can change <b>more</b>: it lights up</li></ul></div><div class="col" style="flex:0 0 620px"><div class="card" style="margin-bottom:24px"><p class="k">Careful</p><p>Edges, text and high-contrast areas always light up. ELA is a hint, not proof</p></div><div class="card" style="margin-bottom:24px"><p class="k">Fails when</p><p>The image was re-saved many times or resized</p></div></div></div>
+</section>
+<section data-anim="ela">
+<p class="eye">LESSON 4.1 · SEE IT MOVE</p>
+<h2>What ELA reveals</h2>
+<div class="anim"></div>
 </section>
 <section>
 <p class="eye">LESSON 4.1 · CODE</p>
@@ -75,4 +85,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Next week: finding copied and pasted regions inside one image.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m4">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

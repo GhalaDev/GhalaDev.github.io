@@ -85,6 +85,7 @@ trk(root){
  return{steps:6,set(k){G.forEach((g,i)=>g.style.opacity=i<k?(i===k-1?1:0.35):0);cap.textContent=C[k]}}}
 };
 
+Object.assign(ANIM,window.QANIM||{});
 /* steps */
 const steps=S.map(s=>{if(s.dataset.anim&&ANIM[s.dataset.anim]){const a=ANIM[s.dataset.anim](s.querySelector('.anim'));return{n:a.steps,a}}
  if(s.hasAttribute('data-nostep'))return{n:0};const f=[...s.querySelectorAll('[data-step],ul.pts>li')];f.forEach(e=>e.classList.add('fr'));return{n:f.length,f}});

@@ -47,6 +47,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>kNN: copy the label of the closest images</h2>
 <div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">How it works</h3><ul class="pts"><li style="font-size:30px">Train = memorize every image</li><li style="font-size:30px">Predict = find the k most similar images by L1 or L2 distance</li><li style="font-size:30px">Vote on their labels</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Why nobody uses it on pixels</h3><ul class="pts"><li style="font-size:30px">Training is instant but prediction is slow: it compares with everything</li><li style="font-size:30px">Pixel distance measures color layout, not meaning</li><li style="font-size:30px">A shifted image can look "far" from itself</li></ul></div></div>
 </section>
+<section data-anim="knn">
+<p class="eye">LESSON 1.1 · SEE IT MOVE</p>
+<h2>Voting with the k nearest neighbors</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 1.1 · CODE</p>
 <h2>L1 distance in NumPy</h2>
@@ -79,6 +84,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>Turn scores into probabilities</h2>
 <p style="font-family:'IBM Plex Mono',monospace;font-size:56px;margin:40px 0 64px" class="hl">L_i = −log( e^s_y / Σ e^s_j )</p>
 <div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">e^s</p><p>Makes every score positive</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">divide by sum</p><p>Probabilities that add up to 1</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">−log</p><p>High loss when the correct class gets low probability</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">at start</p><p>With 10 classes the loss is about log(10) ≈ 2.3: a quick sanity check</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">vs SVM</p><p>Softmax is never fully satisfied, SVM stops at the margin</p></div><div class="card" style="width:528px"><p class="k" style="font-family:'IBM Plex Mono',monospace">name</p><p>Also called cross-entropy loss</p></div></div>
+</section>
+<section data-anim="softmax">
+<p class="eye">LESSON 1.2 · SEE IT MOVE</p>
+<h2>From scores to probabilities</h2>
+<div class="anim"></div>
 </section>
 <section>
 <p class="eye">LESSON 1.2 · REGULARIZATION</p>
@@ -114,4 +124,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Tick each step in the roadmap. Next week: backpropagation and convolutional networks.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

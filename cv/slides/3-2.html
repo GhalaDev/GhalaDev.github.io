@@ -41,6 +41,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>A timer per ID</h2>
 <div class="row"><div class="code" style="width:1040px;flex:none"><p style="font-size:21px"><span class="f">import</span> cv2, numpy <span class="f">as</span> np<br>zone = np.array([[400, 300], [900, 300], [950, 700], [350, 700]])<br>enter, alerted = {}, set()<br>&nbsp;<br><span class="f">for</span> r <span class="f">in</span> model.track(src, stream=<span class="f">True</span>, persist=<span class="f">True</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;t = frame_index / fps<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">for</span> (x1, y1, x2, y2), i <span class="f">in</span> zip(r.boxes.xyxy.tolist(), r.boxes.id.int().tolist()):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;feet = ((x1 + x2) / 2, y2)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> cv2.pointPolygonTest(zone, feet, <span class="f">False</span>) &gt;= 0:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter.setdefault(i, t)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">if</span> t - enter[i] &gt; 30 <span class="f">and</span> i <span class="f">not</span> <span class="f">in</span> alerted:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alerted.add(i); <span class="f">print</span>(<span class="s">"loitering"</span>, i, round(t))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f">else</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enter.pop(i, <span class="f">None</span>)</p></div><div class="col"><div class="card" data-step style="margin-bottom:24px"><p class="k">Video time</p><p>Use frame index ÷ fps, not the wall clock</p></div><div class="card" data-step style="margin-bottom:24px"><p class="k">alerted</p><p>One alert per person, not one per frame</p></div></div></div>
 </section>
+<section data-anim="zone">
+<p class="eye">LESSON 3.3 · SEE IT MOVE</p>
+<h2>A loitering alert, second by second</h2>
+<div class="anim"></div>
+</section>
 <section class="hot" data-transition="fade">
 <p class="eye">LESSON 3.4</p>
 <h1 style="width:1600px">Abandoned object</h1>
@@ -51,6 +56,11 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>Four conditions, all must hold</h2>
 <div style="position:absolute;left:128px;top:420px;width:1664px;height:320px"><div data-step style="position:absolute;left:0px;top:0;width:374px;height:300px"><div class="card" style="height:300px"><p class="k">Static</p><p>A bag track barely moves for N seconds</p></div></div><div data-step style="position:absolute;left:430px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Owner</p><p>The person nearest when the bag first appeared</p></div></div><div data-step style="position:absolute;left:860px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px"><p class="k">Distance</p><p>Owner is farther than D pixels away</p></div></div><div data-step style="position:absolute;left:1290px;top:0;width:374px;height:300px"><svg style="position:absolute;left:-48px;top:130px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H30M22 10L34 20L22 30" stroke="#FFB547" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="card" style="height:300px;background:#FF6A1A"><p class="k" style="color:#0A0A0A">Alert</p><p style="color:#0A0A0A">For longer than T seconds</p></div></div></div>
 <p class="mute" style="position:absolute;left:128px;top:820px;width:1664px">Each condition removes a kind of false alarm. Tune N, D and T on your own videos</p>
+</section>
+<section data-anim="aband">
+<p class="eye">LESSON 3.4 · SEE IT MOVE</p>
+<h2>An abandoned bag, step by step</h2>
+<div class="anim"></div>
 </section>
 <section class="light">
 <p class="eye">LESSON 3.4 · FALSE ALARMS</p>
@@ -70,4 +80,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Next week: project 3C, both rules in one system.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m3">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>

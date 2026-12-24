@@ -51,10 +51,20 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <h2>Overfitting vs underfitting</h2>
 <div class="row"><div class="card" data-step style="flex:1"><h3 class="cy">Underfitting</h3><ul class="pts"><li style="font-size:30px">Train and validation accuracy both low</li><li style="font-size:30px">Model too small or trained too little</li><li style="font-size:30px">Fix: bigger model, longer training, higher learning rate</li></ul></div><div class="card" data-step style="flex:1;background:#FF6A1A;color:#0A0A0A"><h3 style="color:#0A0A0A">Overfitting</h3><ul class="pts"><li style="font-size:30px">Train accuracy keeps rising, validation stalls or falls</li><li style="font-size:30px">The model memorizes the training images</li><li style="font-size:30px">Fix: more data, augmentation, dropout, weight decay</li></ul></div></div>
 </section>
+<section data-anim="overfit">
+<p class="eye">LESSON 1.5 · SEE IT MOVE</p>
+<h2>Watching a model overfit</h2>
+<div class="anim"></div>
+</section>
 <section>
 <p class="eye">LESSON 1.5 · REGULARIZATION</p>
 <h2>Three ways to stop memorizing</h2>
 <div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:528px"><p class="num">1</p><p class="k">Data augmentation</p><p>Random flips, crops and color jitter create new training images for free</p></div><div class="card" data-step style="width:528px"><p class="num">2</p><p class="k">Dropout</p><p>Randomly turn off neurons during training so no single path is relied on</p></div><div class="card" data-step style="width:528px"><p class="num">3</p><p class="k">Weight decay</p><p>L2 penalty on weights, set in the optimizer</p></div></div>
+</section>
+<section data-anim="dropout">
+<p class="eye">LESSON 1.5 · SEE IT MOVE</p>
+<h2>Dropout during training</h2>
+<div class="anim"></div>
 </section>
 <section>
 <p class="eye">LESSON 1.5 · CODE</p>
@@ -84,4 +94,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Next week: famous CNN architectures, transfer learning and the camera fingerprint project.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m1">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script src="deck.js"></script></body></html>
+<script src="anims.js"></script><script src="deck.js"></script></body></html>
