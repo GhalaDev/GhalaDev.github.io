@@ -299,7 +299,7 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
 <div class="bot"><span>قَبَس · QABAS</span><span id="sync">التقدم محفوظ على هذا الجهاز</span></div></div></footer>
 <div class="qzm" id="qzm" hidden><div class="qzb glow" role="dialog" aria-modal="true" aria-label="Quiz" dir="ltr" lang="en" id="qzb"></div></div>
 <script src="data.js"></script>
-<script src="quiz/m0.js"></script>
+<script src="quiz/m0.js"></script><script src="quiz/m1.js"></script><script src="quiz/m2.js"></script><script src="quiz/m3.js"></script><script src="quiz/m4.js"></script>
 <script>
 {
 const {R,LIB,M}=window.CVD;
@@ -368,7 +368,7 @@ function lesson(m,l){const [id,t,u,ss,sum,app]=l;const k=x=>m.id+'-'+id+'-'+x;co
  <div class="step">${b('s')}<div><h5>لخصي: جاوبي في دفترك</h5><ol>${sum.map(q=>`<li>${en(q)}</li>`).join('')}</ol></div></div>
  <div class="step">${b('a')}<div><h5>طبقي</h5><p>${en(app)}</p></div></div>${opt?'':qzRow(id)}</div></details>`}
 function qzRow(id){const q=QZ.lessons[id];
- if(!q)return`<div class="qzrow lock"><div><h5>كويز الدرس</h5><p>ينزل مع سلايدات المرحلة</p></div></div>`;
+ if(!q)return`<div class="qzrow lock"><div><h5>كويز الدرس</h5><p>${/^5\./.test(id)?"درس بناء في المشروع النهائي، ما له كويز":"هذا الدرس إضافي، ما له كويز"}</p></div></div>`;
  const best=S['qz-'+id];
  return`<div class="qzrow"><div><h5>كويز الدرس · ${q.length} أسئلة</h5><p>${best==null?'تدريب لك، ما يدخل في الدرجة':'أفضل نتيجة لك '+best+' من '+q.length}</p></div><button class="btn g" data-qz="lesson" data-id="${id}">${best==null?'ابدئي الكويز':'عيدي الكويز'}</button></div>`}
 function ppCard(m){const P=QZ.pre[m.id];if(!P)return'';
