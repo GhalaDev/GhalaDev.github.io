@@ -249,7 +249,7 @@ footer .src2{color:var(--mu);margin-top:10px;font-size:16px}
 <body>
 <nav><div class="wrap"><a class="logo" href="../qabas/" aria-label="قَبَس، الرئيسية"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 14 C58 32 68 44 68 60 A26 26 0 0 1 16 60 C16 46 28 38 30 26 C36 34 38 38 44 14Z" fill="#FF6A1A"/><path d="M78 10 L81 21 L92 24 L81 27 L78 38 L75 27 L64 24 L75 21Z" fill="#FFB547"/></svg><span>قَبَس</span></a>
 <a class="lk" href="#map">المسار</a><a class="lk" href="#ms">المرحلة</a><a class="lk" href="#method">الطريقة</a><a class="lk" href="#lib-s">المكتبة</a>
-<div class="who"><span>غلا</span><i>غ</i></div></div></nav>
+<a class="who" href="../qabas/profile/" aria-label="بروفايلي" style="text-decoration:none"><span>غلا</span><i>غ</i></a></div></nav>
 <header class="hero" id="top"><img src="hero-tint.jpg" alt="" width="1920" height="1080"><div class="wrap">
 <span class="k">PATH · COMPUTER VISION</span>
 <h1>رحلتي في الرؤية الحاسوبية</h1>
@@ -315,6 +315,8 @@ const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="#FF6A1A" stroke-wid
 let S={};
 try{S=JSON.parse(localStorage.getItem('cvr-v1')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('cvr-v1',JSON.stringify(S))}catch(e){}};
+/* activity log for the profile: S._d = {date: actions}, S._t = {key: date done} */
+const today=()=>new Date().toLocaleDateString('en-CA');const logDay=k=>{const d=today();S._d=S._d||{};S._d[d]=(S._d[d]||0)+1;if(k){S._t=S._t||{};S._t[k]=d}};
 
 const lessonsOf=m=>m.weeks.flatMap((w,wi)=>w.ls.filter(l=>l[0]!=='+').map(l=>({l,wi})));
 const keysOf=m=>{const k=[];lessonsOf(m).forEach(({l})=>['u','s','a'].forEach(x=>k.push(m.id+'-'+l[0]+'-'+x)));m.proj.steps.forEach((_,i)=>k.push(m.id+'-p'+i));return k};
@@ -468,11 +470,11 @@ function drawQ(){const it=Z.items[Z.i],graded=Z.kind==='lesson'||Z.kind==='final
   <div class="qzn">${Z.i>0&&!graded?'<button class="btn g" data-qa="back">Back</button>':''}<button class="btn" data-qa="next" ${p==null?'disabled style="opacity:.4"':''}>${last?'Finish':'Next'}</button></div>`;
  const fb=qb.querySelector(p==null?'.qzo button':'[data-qa=next]');fb&&fb.focus()}
 function finish(){const n=Z.items.length,ok=Z.picks.filter(x=>x===0).length;let html;
- if(Z.kind==='lesson'){const k='qz-'+Z.id;S[k]=Math.max(S[k]||0,ok);save();
+ if(Z.kind==='lesson'){const k='qz-'+Z.id;S[k]=Math.max(S[k]||0,ok);logDay();save();
   html=`<div class="qzend"><div class="big">${ok}<small> / ${n}</small></div><p>Best so far: ${S[k]} / ${n}. Practice only, it does not change your grade</p></div>`}
- else if(Z.kind==='final'){const fr=ok/n;if(fr>(+S.fq||0)){S.fq=fr;S.fqn=ok+'/'+n}else if(S.fqn==null){S.fq=fr;S.fqn=ok+'/'+n}save();
+ else if(Z.kind==='final'){const fr=ok/n;if(fr>(+S.fq||0)){S.fq=fr;S.fqn=ok+'/'+n}else if(S.fqn==null){S.fq=fr;S.fqn=ok+'/'+n}logDay();save();
   html=`<div class="qzend"><div class="big">${ok}<small> / ${n}</small></div><p>Your best final quiz counts for 15% of your grade. Best: ${esc(S.fqn)}</p></div>`}
- else{S[Z.kind+'-'+Z.id]=Z.picks.slice();save();
+ else{S[Z.kind+'-'+Z.id]=Z.picks.slice();logDay();save();
   if(Z.kind==='pre')html=`<div class="qzend" dir="rtl"><div class="big" style="font-size:40px">✓</div><p>انحفظت إجاباتك. بعد ما تخلصين المرحلة تحلين نفس الأسئلة وتشوفين وش تغير</p></div>`;
   else{closeQz();openReview(Z_id_hold);return}}
  qb.innerHTML=`<div class="qzh"><span class="k">${esc(Z.title.toUpperCase())}</span><button class="qzx" data-qa="x" aria-label="Close">×</button></div>${html}
@@ -498,7 +500,7 @@ addEventListener('keydown',e=>{if(qm.hidden)return;if(e.key==='Escape'){closeQz(
 document.addEventListener('click',e=>{
  const qz=e.target.closest('[data-qz]');if(qz){const k=qz.dataset.qz,id=qz.dataset.id;lastFocus=qz;if(k==='review')openReview(id);else openQz(k,id);return}
  const st=e.target.closest('[data-m]');if(st){cur=st.dataset.m;history.replaceState(null,'','#'+cur);stage(cur);document.getElementById('ms').scrollIntoView();return}
- const c=e.target.closest('.chk');if(c){const k=c.dataset.k;S[k]=!S[k];if(!S[k])delete S[k];c.setAttribute('aria-pressed',!!S[k]);
+ const c=e.target.closest('.chk');if(c){const k=c.dataset.k;S[k]=!S[k];if(!S[k]){delete S[k];if(S._t)delete S._t[k]}else logDay(k);c.setAttribute('aria-pressed',!!S[k]);
   const d=c.closest('details');if(d){const dots=d.querySelectorAll('.dots i');['u','s','a'].forEach((x,i)=>{const kk=k.replace(/-[usa]$/,'-'+x);dots[i]&&dots[i].classList.toggle('on',!!S[kk])})}
   rail(cur);hero();save();const pp=document.querySelector('#ms .pp'),mm=M.find(x=>x.id===cur);if(pp&&mm){const h=mm.id==='m5'?finalCard():ppCard(mm);if(h)pp.outerHTML=h}return}
  const a=e.target.closest('#nowa');if(a&&a.dataset.l){e.preventDefault();const mid=a.getAttribute('href').slice(1);if(mid!==cur){cur=mid;stage(cur)}history.replaceState(null,'','#'+cur);const d=document.getElementById(a.dataset.l);if(d){d.open=true;d.scrollIntoView()}}
