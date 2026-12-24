@@ -39,19 +39,19 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <section class="light">
 <p class="eye">LESSON 5.3 · DEMO VIDEO</p>
 <h2>Two minutes, in this order</h2>
-<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Time</th><th style="color:#C2410C;border-color:#c9c2b4">Show</th></tr><tr><td style="border-color:#d6cfc1">0:00</td><td style="border-color:#d6cfc1">The problem in one sentence</td></tr><tr><td style="border-color:#d6cfc1">0:15</td><td style="border-color:#d6cfc1">Upload one test video</td></tr><tr><td style="border-color:#d6cfc1">0:30</td><td style="border-color:#d6cfc1">Each module's finding, one by one</td></tr><tr><td style="border-color:#d6cfc1">1:30</td><td style="border-color:#d6cfc1">The final report</td></tr><tr><td style="border-color:#d6cfc1">1:50</td><td style="border-color:#d6cfc1">What you learned and the GitHub link</td></tr></table>
+<table class="t" style="width:1664px"><tr><th style="color:#C2410C;border-color:#c9c2b4">Time</th><th style="color:#C2410C;border-color:#c9c2b4">Show</th></tr><tr data-step><td style="border-color:#d6cfc1">0:00</td><td style="border-color:#d6cfc1">The problem in one sentence</td></tr><tr data-step><td style="border-color:#d6cfc1">0:15</td><td style="border-color:#d6cfc1">Upload one test video</td></tr><tr data-step><td style="border-color:#d6cfc1">0:30</td><td style="border-color:#d6cfc1">Each module's finding, one by one</td></tr><tr data-step><td style="border-color:#d6cfc1">1:30</td><td style="border-color:#d6cfc1">The final report</td></tr><tr data-step><td style="border-color:#d6cfc1">1:50</td><td style="border-color:#d6cfc1">What you learned and the GitHub link</td></tr></table>
 </section>
 <section>
 <p class="eye">LESSON 5.3 · README</p>
 <h2>What every good README has</h2>
-<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card in d0" style="width:386px"><p class="k">One line + one GIF</p><p>What it does, shown in seconds</p></div><div class="card in d1" style="width:386px"><p class="k">How to run</p><p>Install and one command</p></div><div class="card in d2" style="width:386px"><p class="k">Results</p><p>Your test table with honest numbers</p></div><div class="card in d3" style="width:386px"><p class="k">Limits</p><p>What it cannot do yet</p></div></div>
+<div class="row" style="flex-wrap:wrap;gap:40px"><div class="card" data-step style="width:386px"><p class="k">One line + one GIF</p><p>What it does, shown in seconds</p></div><div class="card" data-step style="width:386px"><p class="k">How to run</p><p>Install and one command</p></div><div class="card" data-step style="width:386px"><p class="k">Results</p><p>Your test table with honest numbers</p></div><div class="card" data-step style="width:386px"><p class="k">Limits</p><p>What it cannot do yet</p></div></div>
 </section>
 <section class="hot">
 <p class="eye">THE JOURNEY</p>
 <h1 style="width:1600px;font-size:96px">From "an image is numbers" to a full forensic system</h1>
 <p style="font-size:40px;margin-top:48px;width:1400px">Six stages, 33 lessons, six projects. Every one of them is yours</p>
 </section>
-<section class="hot">
+<section class="hot" data-nostep>
 <p class="eye">YOUR TURN</p>
 <h2>Summarize, then build</h2>
 <div class="row"><div class="col"><h3>Answer in your notebook</h3><ul class="pts"><li>If you had one more month, what would you add?</li><li>Which project are you proudest of?</li><li>What was the hardest concept, and how did you get past it?</li><li>What path comes next for you?</li></ul></div>
@@ -59,14 +59,4 @@ html,body{margin:0;height:100%;background:#060606;overflow:hidden;font-family:In
 <aside>Do the final quiz on the roadmap.</aside></section>
 </div>
 <div id="bar"><a href="../index.html#m5">← Roadmap</a><span class="sp"></span><button id="pv" aria-label="Previous">‹</button><span id="ct"></span><button id="nx" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
-<script>
-const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
-function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
-addEventListener('resize',fit);fit();go(i);
-document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
-document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
-let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
-</script></body></html>
+<script src="deck.js"></script></body></html>
